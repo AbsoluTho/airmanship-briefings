@@ -851,14 +851,14 @@ li.ntli{list-style:none;margin:4px 0 0 -16px;padding:4px 8px;background:var(--bg
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.66.1</span></div>
+    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.66.2</span></div>
   </header>
   <div class="nav"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav><div class="sectors" id="sectors" role="group" aria-label="Sector"></div></div>
   <div class="strip" id="strip" aria-live="polite"></div>
   <div class="bar" id="bar"><span id="barMsg"></span><div class="row"><button class="btn sm" id="clrSec" data-act="clear-sec" type="button">Clear sector</button><button class="btn sm" id="clrAll" data-act="clear-all" type="button">Clear all</button></div></div>
   <div class="cloudbox" id="cloudBox"></div>
   <main id="main"></main>
-  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.66.1.</footer>
+  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.66.2.</footer>
 </div>
 
 <script src="vendor/pdf.min.js"></script>
@@ -1691,7 +1691,6 @@ function rwydbBlockHTML(){
    <p class="note">Saves both ends at once — e.g. entering 34 with L/C/R ticked saves 34L, 34C, 34R, 16L, 16C, 16R for that airport. Leave the parallel runways unticked for a single runway (e.g. 06 saves 06 and 24). This list is kept on this device only, separate from the sector data — “Clear sector” and “Clear all” do not touch it.</p>
    <div id="rwydbList">${list}</div></details>`;
 }
-const cabList=k=>actSecs().filter(i=>state.secs[i].v[k]==='Y').map(i=>'S'+(i+1));
 const CAB_LBL={fit:'Is everyone fit for duty?',docs:'Documents OK',names:'Names and positions',reg:'A/C registration and position',mel:'Cabin technical status: MELs',nsec:'Number of sectors',ftime:'Flight times',fl:'Flight altitudes',refuel:'Refueling operation',refsec:'Refueling sectors',tank:'Tankering sectors',refpax:'Refueling with PAX',taxi:'Taxi time (short, normal or long)',wx:'Expected weather and turbulence',hijack:'Hijack code',entry:'Cockpit entry procedure',unruly:'Unruly passenger',emerg:'Emergency procedures',q:'Questions?'};
 const calc=(id,l,cls)=>`<div class="fld ${cls||''}"><span class="fl">${l}</span><div class="calc" data-calc="${id}">—</div></div>`;
 const mir=(k,l,cls)=>`<div class="fld ${cls||''}"><span class="fl">${l}</span><div class="calc" data-mirror="${k}">—</div></div>`;
@@ -2238,19 +2237,19 @@ function sumCab(){
   L.push('');L.push(ttl('2. AIRCRAFT STATUS'));
   A.forEach(i=>{const s=state.secs[i],v=s.v;L.push('  '+sl(i)+': '+(v.reg||'registration not set')+' — MEL: '+melText(s)+' | Cabin reports: '+(one(v.cab_melnote)||'none'))});
   L.push('');L.push(ttl('3. FLIGHT INFO'));
-  L.push('  Sectors ('+A.length+') and flight times:');
-  A.forEach(i=>{const v=state.secs[i].v;L.push('    '+sl(i)+': '+([v.etd?'ETD '+v.etd:'',v.eta?'ETA '+v.eta:'',v.ftime?'flight time '+v.ftime:''].filter(Boolean).join(', ')||'not set'))});
-  const lst=k=>{const l=cabList(k);return l.length?l.join(', '):'none'};
-  const tk=A.filter(i=>cabTank(state.secs[i])).map(i=>'S'+(i+1));
-  L.push('  Refueling: '+lst('cab_refuel')+' · Tankering: '+(tk.length?tk.join(', '):'none')+' · Refueling with PAX: '+lst('cab_refpax'));
-  L.push('  Taxi times: '+A.map(i=>'S'+(i+1)+' '+({Y:'Short',N:'Normal',L:'Long'}[state.secs[i].v.cab_taxi]||'not set')).join(', '));
-  L.push('  Weather and turbulence:');
+  L.push('  Flight times:');
+  A.forEach(i=>L.push('    '+sl(i)+': '+(state.secs[i].v.ftime||'not set')));
+  L.push('');L.push('  Refueling:');
+  A.forEach(i=>{const s=state.secs[i],o=[];if(s.v.cab_refuel==='Y')o.push('Refueling');if(cabTank(s))o.push('Tankering');if(s.v.cab_refpax==='Y')o.push('Refueling with PAX');L.push('    S'+(i+1)+': '+(o.join(' · ')||'none'))});
+  L.push('');L.push('  Taxi times:');
+  A.forEach(i=>L.push('    S'+(i+1)+': '+({Y:'Short',N:'Normal',L:'Long'}[state.secs[i].v.cab_taxi]||'not set')));
+  L.push('');L.push('  Weather and turbulence:');
   A.forEach(i=>L.push('    '+sl(i)+': '+cabWx(state.secs[i])));
   L.push('');L.push(ttl('4. SPECIAL AND EMERGENCY PROCEDURES'));
   L.push('  Special:');
   L.push('    Unruly passenger');L.push('    Hijack code: '+(T.v.hijack||'not set'));L.push('    Cockpit entry');
   if(T.v.special)L.push('    '+one(T.v.special));
-  L.push('  Emergency:');
+  L.push('');L.push('  Emergency:');L.push('');
   const eq=String(emq()||'').split('\n').map(y=>y.trimEnd()).filter(y=>y.trim());if(eq.length){L.push('    RTO:');eq.forEach(x=>L.push('      '+x))}
   const cp=lines(cpq());if(cp.length){L.push('    Loss of cabin pressure: '+cp[0]);cp.slice(1).forEach(x=>L.push('      '+x))}
   const tq=lines(T.v.techq);
@@ -3457,7 +3456,7 @@ render();renderCl();
 <script>
 (function(){
   if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
-  /* v1.66.1: ask for the newest sw.js every time (no HTTP cache), and when a new version takes over,
+  /* v1.66.2: ask for the newest sw.js every time (no HTTP cache), and when a new version takes over,
      reload once so the new version shows at the first reopen. A first install (no worker yet) does not reload. */
   var had=!!navigator.serviceWorker.controller,done=false;
   navigator.serviceWorker.addEventListener('controllerchange',function(){if(!had||done)return;done=true;location.reload()});
