@@ -851,14 +851,14 @@ li.ntli{list-style:none;margin:4px 0 0 -16px;padding:4px 8px;background:var(--bg
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.66.1</span></div>
+    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.66.2</span></div>
   </header>
   <div class="nav"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav><div class="sectors" id="sectors" role="group" aria-label="Sector"></div></div>
   <div class="strip" id="strip" aria-live="polite"></div>
   <div class="bar" id="bar"><span id="barMsg"></span><div class="row"><button class="btn sm" id="clrSec" data-act="clear-sec" type="button">Clear sector</button><button class="btn sm" id="clrAll" data-act="clear-all" type="button">Clear all</button></div></div>
   <div class="cloudbox" id="cloudBox"></div>
   <main id="main"></main>
-  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.66.1.</footer>
+  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.66.2.</footer>
 </div>
 
 <script src="vendor/pdf.min.js"></script>
@@ -1467,7 +1467,7 @@ const EX0={flt:'ABC123',dom:'DOM',date:'2026-09-22',reg:'HZ-XXX',ceoneo:'CEO',ac
  lf_pax:'151',lf_payload:'12693',lf_zfm:'55692',lf_tom:'69000',lf_ldm:'65500',lf_taxi:'168',lf_trip:'3500',trip_incl:'3.6',lf_planned:'8129',lf_pextra:'5348',
  ofp_cont:'203',ofp_alt:'3066',alt_time:'1:04',ofp_fres:'1192',ofp_add:'0',ofp_hold:'0',ofp_mintof:'7961',ofp_ramp:'13477',ofp_dom:'42999',lim_mzfm:'62500',lim_tom:'69500',lim_ldm:'66000',
  dsp_rmk:'TNKRG FUEL ADVZD IF ACTUAL PAYLOAD PERMITS. CHK ZFW PRIOR TO REFUELING.',tk_on:'Planned: partial'};
-const EXC0={cab_mel:'N',cab_refuel:'N',cab_tank:'Y',cab_refpax:'N',cab_taxi:'N',cab_wx_dep:'CAVOK, wind 060/08',cab_wx_rte:'Light turbulence FL300 to FL340',cab_wx_arr:'FEW040, wind 280/10'};
+const EXC0={cab_mel:'N',cab_refuel:'N',cab_tank:'Y',cab_refpax:'N',cab_taxi:'N'};
 const EXC1={cab_mel:'N',cab_refuel:'Y',cab_refpax:'Y',cab_tank:'N'};
 const EX1={flt:'ABC124',dom:'DOM',reg:'HZ-XXX',dep_icao:'OETB',dep_iata:'TUU',dest_icao:'OEJN',dest_iata:'JED',etd:'09:40',eta:'10:55',ftime:'1:15',fl:'360',ofp_ramp:'10600'};
 function fresh(ex){const secs=[newSec(),newSec(),newSec(),newSec()];
@@ -1691,7 +1691,6 @@ function rwydbBlockHTML(){
    <p class="note">Saves both ends at once — e.g. entering 34 with L/C/R ticked saves 34L, 34C, 34R, 16L, 16C, 16R for that airport. Leave the parallel runways unticked for a single runway (e.g. 06 saves 06 and 24). This list is kept on this device only, separate from the sector data — “Clear sector” and “Clear all” do not touch it.</p>
    <div id="rwydbList">${list}</div></details>`;
 }
-const cabList=k=>actSecs().filter(i=>state.secs[i].v[k]==='Y').map(i=>'S'+(i+1));
 const CAB_LBL={fit:'Is everyone fit for duty?',docs:'Documents OK',names:'Names and positions',reg:'A/C registration and position',mel:'Cabin technical status: MELs',nsec:'Number of sectors',ftime:'Flight times',fl:'Flight altitudes',refuel:'Refueling operation',refsec:'Refueling sectors',tank:'Tankering sectors',refpax:'Refueling with PAX',taxi:'Taxi time (short, normal or long)',wx:'Expected weather and turbulence',hijack:'Hijack code',entry:'Cockpit entry procedure',unruly:'Unruly passenger',emerg:'Emergency procedures',q:'Questions?'};
 const calc=(id,l,cls)=>`<div class="fld ${cls||''}"><span class="fl">${l}</span><div class="calc" data-calc="${id}">—</div></div>`;
 const mir=(k,l,cls)=>`<div class="fld ${cls||''}"><span class="fl">${l}</span><div class="calc" data-mirror="${k}">—</div></div>`;
@@ -2193,13 +2192,10 @@ const EMQ_DEF='• In case of an RTO: “ATTENTION CREW, AT STATIONS” twice.\n
 const EMQ_OLD='For a rejected takeoff, I will stop on the runway and say “ATTENTION CREW, AT STATIONS” twice. What should you expect after this?\nExpected answer: either “CABIN CREW AND PASSENGERS REMAIN SEATED” or “EVACUATE, EVACUATE”.';
 const emq=()=>('emq' in state.trip.v&&state.trip.v.emq!==EMQ_OLD)?state.trip.v.emq:EMQ_DEF;
 const cabTank=s=>!!(s.c['why.tank']||/^Planned/.test(s.v.tk_on||''));
-function cabWx(s){const c=s.c,v=s.v,o=[];const sw=['ice','cb','turb'].filter(k=>c['sigwx.'+k]);
-  if(sw.length)o.push('SIGWX '+sw.join(', ').toUpperCase()+(v.sigwx_from?' FL'+v.sigwx_from+(v.sigwx_to?'-FL'+v.sigwx_to:''):''));
-  if(v.shear_v)o.push('max shear '+shearTxt(v));
-  if(v.sigmet==='YES')o.push('SIGMET');
-  ['dep','rte','arr'].forEach(k=>{if(v['cab_wx_'+k])o.push(k.toUpperCase()+' '+v['cab_wx_'+k])});
+/* cabin weather line: only the max shear of the flight (where and when), plus the optional note typed in the Cabin tab */
+function cabWx(s){const v=s.v,o=[v.shear_v?'Max shear '+shearTxt(v):'Max shear not set'];
   if(v.cab_wx_note)o.push(v.cab_wx_note);
-  return o.length?o.join('; '):'nothing significant in Dispatch'}
+  return o.join('; ')}
 const CAB_FLOW=["CREW INFO", "ACFT STATUS", "FLIGHT INFO", "SPECIAL AND EMERGENCY"];
 const cabFlowHTML=()=>`<div class="cabflow" aria-label="Short memory flow">${CAB_FLOW.map((x,i)=>`<span class="cf"><b>${i+1}</b>${esc(x)}</span>`).join('<span class="cfa" aria-hidden="true">→</span>')}</div>`;
 const CPQ_DEF='Find the nearest available seat and put on an oxygen mask. Keep it on until I inform you that we have reached a safe altitude.';
@@ -2236,21 +2232,30 @@ function sumCab(){
   L.push('  Names and positions: '+(one(T.v.names)||'not entered'));
   if(T.v.crewnote)L.push('  Training / checks on board: '+one(T.v.crewnote));
   L.push('');L.push(ttl('2. AIRCRAFT STATUS'));
-  A.forEach(i=>{const s=state.secs[i],v=s.v;L.push('  '+sl(i)+': '+(v.reg||'registration not set')+' — MEL: '+melText(s)+' | Cabin reports: '+(one(v.cab_melnote)||'none'))});
+  /* one line per aircraft: a new line only when the registration changes. A MEL or cabin report recorded only on a later sector of the same aircraft is added to its line */
+  const acs=[],rk=r=>String(r||'').toUpperCase().replace(/[^A-Z0-9]/g,'');let cur=null;
+  A.forEach(i=>{const s=state.secs[i],r=rk(s.v.reg),mel=melText(s),rep=one(s.v.cab_melnote);
+    let g=r?acs.find(x=>x.r===r):cur;
+    if(!g&&r&&cur&&!cur.r){g=cur;g.r=r;g.reg=s.v.reg}
+    if(!g){g={i,r,reg:s.v.reg,mel:[mel],rep:rep?[rep]:[],m0:[mel],p0:[rep]};acs.push(g)}
+    else{if(!/^(No MEL|Not recorded)/.test(mel)&&!g.m0.includes(mel)){g.m0.push(mel);g.mel.push('S'+(i+1)+': '+mel)}
+      if(rep&&!g.p0.includes(rep)){g.p0.push(rep);g.rep.push('S'+(i+1)+': '+rep)}}
+    cur=g});
+  acs.forEach(g=>L.push('  '+sl(g.i)+': '+(g.reg||'registration not set')+' — MEL: '+g.mel.join('; ')+' | Cabin reports: '+(g.rep.join('; ')||'none')));
   L.push('');L.push(ttl('3. FLIGHT INFO'));
-  L.push('  Sectors ('+A.length+') and flight times:');
-  A.forEach(i=>{const v=state.secs[i].v;L.push('    '+sl(i)+': '+([v.etd?'ETD '+v.etd:'',v.eta?'ETA '+v.eta:'',v.ftime?'flight time '+v.ftime:''].filter(Boolean).join(', ')||'not set'))});
-  const lst=k=>{const l=cabList(k);return l.length?l.join(', '):'none'};
-  const tk=A.filter(i=>cabTank(state.secs[i])).map(i=>'S'+(i+1));
-  L.push('  Refueling: '+lst('cab_refuel')+' · Tankering: '+(tk.length?tk.join(', '):'none')+' · Refueling with PAX: '+lst('cab_refpax'));
-  L.push('  Taxi times: '+A.map(i=>'S'+(i+1)+' '+({Y:'Short',N:'Normal',L:'Long'}[state.secs[i].v.cab_taxi]||'not set')).join(', '));
-  L.push('  Weather and turbulence:');
+  L.push('  Flight times:');
+  A.forEach(i=>L.push('    '+sl(i)+': '+(state.secs[i].v.ftime||'not set')));
+  L.push('');L.push('  Refueling:');
+  A.forEach(i=>{const s=state.secs[i],o=[];if(s.v.cab_refuel==='Y')o.push('Refueling');if(cabTank(s))o.push('Tankering');if(s.v.cab_refpax==='Y')o.push('Refueling with PAX');L.push('    S'+(i+1)+': '+(o.join(' · ')||'none'))});
+  L.push('');L.push('  Taxi times:');
+  A.forEach(i=>L.push('    S'+(i+1)+': '+({Y:'Short',N:'Normal',L:'Long'}[state.secs[i].v.cab_taxi]||'not set')));
+  L.push('');L.push('  Weather and turbulence:');
   A.forEach(i=>L.push('    '+sl(i)+': '+cabWx(state.secs[i])));
   L.push('');L.push(ttl('4. SPECIAL AND EMERGENCY PROCEDURES'));
   L.push('  Special:');
   L.push('    Unruly passenger');L.push('    Hijack code: '+(T.v.hijack||'not set'));L.push('    Cockpit entry');
   if(T.v.special)L.push('    '+one(T.v.special));
-  L.push('  Emergency:');
+  L.push('');L.push('  Emergency:');L.push('');
   const eq=String(emq()||'').split('\n').map(y=>y.trimEnd()).filter(y=>y.trim());if(eq.length){L.push('    RTO:');eq.forEach(x=>L.push('      '+x))}
   const cp=lines(cpq());if(cp.length){L.push('    Loss of cabin pressure: '+cp[0]);cp.slice(1).forEach(x=>L.push('      '+x))}
   const tq=lines(T.v.techq);
@@ -3457,7 +3462,7 @@ render();renderCl();
 <script>
 (function(){
   if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
-  /* v1.66.1: ask for the newest sw.js every time (no HTTP cache), and when a new version takes over,
+  /* v1.66.2: ask for the newest sw.js every time (no HTTP cache), and when a new version takes over,
      reload once so the new version shows at the first reopen. A first install (no worker yet) does not reload. */
   var had=!!navigator.serviceWorker.controller,done=false;
   navigator.serviceWorker.addEventListener('controllerchange',function(){if(!had||done)return;done=true;location.reload()});
