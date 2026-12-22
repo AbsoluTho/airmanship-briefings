@@ -1467,7 +1467,7 @@ const EX0={flt:'ABC123',dom:'DOM',date:'2026-09-22',reg:'HZ-XXX',ceoneo:'CEO',ac
  lf_pax:'151',lf_payload:'12693',lf_zfm:'55692',lf_tom:'69000',lf_ldm:'65500',lf_taxi:'168',lf_trip:'3500',trip_incl:'3.6',lf_planned:'8129',lf_pextra:'5348',
  ofp_cont:'203',ofp_alt:'3066',alt_time:'1:04',ofp_fres:'1192',ofp_add:'0',ofp_hold:'0',ofp_mintof:'7961',ofp_ramp:'13477',ofp_dom:'42999',lim_mzfm:'62500',lim_tom:'69500',lim_ldm:'66000',
  dsp_rmk:'TNKRG FUEL ADVZD IF ACTUAL PAYLOAD PERMITS. CHK ZFW PRIOR TO REFUELING.',tk_on:'Planned: partial'};
-const EXC0={cab_mel:'N',cab_refuel:'N',cab_tank:'Y',cab_refpax:'N',cab_taxi:'N',cab_wx_dep:'CAVOK, wind 060/08',cab_wx_rte:'Light turbulence FL300 to FL340',cab_wx_arr:'FEW040, wind 280/10'};
+const EXC0={cab_mel:'N',cab_refuel:'N',cab_tank:'Y',cab_refpax:'N',cab_taxi:'N'};
 const EXC1={cab_mel:'N',cab_refuel:'Y',cab_refpax:'Y',cab_tank:'N'};
 const EX1={flt:'ABC124',dom:'DOM',reg:'HZ-XXX',dep_icao:'OETB',dep_iata:'TUU',dest_icao:'OEJN',dest_iata:'JED',etd:'09:40',eta:'10:55',ftime:'1:15',fl:'360',ofp_ramp:'10600'};
 function fresh(ex){const secs=[newSec(),newSec(),newSec(),newSec()];
@@ -2192,13 +2192,10 @@ const EMQ_DEF='• In case of an RTO: “ATTENTION CREW, AT STATIONS” twice.\n
 const EMQ_OLD='For a rejected takeoff, I will stop on the runway and say “ATTENTION CREW, AT STATIONS” twice. What should you expect after this?\nExpected answer: either “CABIN CREW AND PASSENGERS REMAIN SEATED” or “EVACUATE, EVACUATE”.';
 const emq=()=>('emq' in state.trip.v&&state.trip.v.emq!==EMQ_OLD)?state.trip.v.emq:EMQ_DEF;
 const cabTank=s=>!!(s.c['why.tank']||/^Planned/.test(s.v.tk_on||''));
-function cabWx(s){const c=s.c,v=s.v,o=[];const sw=['ice','cb','turb'].filter(k=>c['sigwx.'+k]);
-  if(sw.length)o.push('SIGWX '+sw.join(', ').toUpperCase()+(v.sigwx_from?' FL'+v.sigwx_from+(v.sigwx_to?'-FL'+v.sigwx_to:''):''));
-  if(v.shear_v)o.push('max shear '+shearTxt(v));
-  if(v.sigmet==='YES')o.push('SIGMET');
-  ['dep','rte','arr'].forEach(k=>{if(v['cab_wx_'+k])o.push(k.toUpperCase()+' '+v['cab_wx_'+k])});
+/* cabin weather line: only the max shear of the flight (where and when), plus the optional note typed in the Cabin tab */
+function cabWx(s){const v=s.v,o=[v.shear_v?'Max shear '+shearTxt(v):'Max shear not set'];
   if(v.cab_wx_note)o.push(v.cab_wx_note);
-  return o.length?o.join('; '):'nothing significant in Dispatch'}
+  return o.join('; ')}
 const CAB_FLOW=["CREW INFO", "ACFT STATUS", "FLIGHT INFO", "SPECIAL AND EMERGENCY"];
 const cabFlowHTML=()=>`<div class="cabflow" aria-label="Short memory flow">${CAB_FLOW.map((x,i)=>`<span class="cf"><b>${i+1}</b>${esc(x)}</span>`).join('<span class="cfa" aria-hidden="true">→</span>')}</div>`;
 const CPQ_DEF='Find the nearest available seat and put on an oxygen mask. Keep it on until I inform you that we have reached a safe altitude.';
