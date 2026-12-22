@@ -2232,7 +2232,16 @@ function sumCab(){
   L.push('  Names and positions: '+(one(T.v.names)||'not entered'));
   if(T.v.crewnote)L.push('  Training / checks on board: '+one(T.v.crewnote));
   L.push('');L.push(ttl('2. AIRCRAFT STATUS'));
-  A.forEach(i=>{const s=state.secs[i],v=s.v;L.push('  '+sl(i)+': '+(v.reg||'registration not set')+' — MEL: '+melText(s)+' | Cabin reports: '+(one(v.cab_melnote)||'none'))});
+  /* one line per aircraft: a new line only when the registration changes. A MEL or cabin report recorded only on a later sector of the same aircraft is added to its line */
+  const acs=[],rk=r=>String(r||'').toUpperCase().replace(/[^A-Z0-9]/g,'');let cur=null;
+  A.forEach(i=>{const s=state.secs[i],r=rk(s.v.reg),mel=melText(s),rep=one(s.v.cab_melnote);
+    let g=r?acs.find(x=>x.r===r):cur;
+    if(!g&&r&&cur&&!cur.r){g=cur;g.r=r;g.reg=s.v.reg}
+    if(!g){g={i,r,reg:s.v.reg,mel:[mel],rep:rep?[rep]:[],m0:[mel],p0:[rep]};acs.push(g)}
+    else{if(!/^(No MEL|Not recorded)/.test(mel)&&!g.m0.includes(mel)){g.m0.push(mel);g.mel.push('S'+(i+1)+': '+mel)}
+      if(rep&&!g.p0.includes(rep)){g.p0.push(rep);g.rep.push('S'+(i+1)+': '+rep)}}
+    cur=g});
+  acs.forEach(g=>L.push('  '+sl(g.i)+': '+(g.reg||'registration not set')+' — MEL: '+g.mel.join('; ')+' | Cabin reports: '+(g.rep.join('; ')||'none')));
   L.push('');L.push(ttl('3. FLIGHT INFO'));
   L.push('  Flight times:');
   A.forEach(i=>L.push('    '+sl(i)+': '+(state.secs[i].v.ftime||'not set')));
