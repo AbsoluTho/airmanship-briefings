@@ -1,5 +1,5 @@
-/* Airmanship Briefings service worker (fresh files on update, v1.66.2). Change CACHE_VERSION on every release so devices drop the old files. */
-const CACHE_VERSION='1.66.2';
+/* Airmanship Briefings service worker (fresh files on update, v1.67.0). Change CACHE_VERSION on every release so devices drop the old files. */
+const CACHE_VERSION='1.67.0';
 const CACHE='airmanship-briefings-'+CACHE_VERSION;
 const ASSETS=[
   "./",
