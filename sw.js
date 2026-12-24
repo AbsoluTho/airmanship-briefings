@@ -1,10 +1,10 @@
-/* Airmanship Briefings service worker (fresh files on update, v1.72.0). Change CACHE_VERSION on every release so devices drop the old files. */
-const CACHE_VERSION='1.72.0';
+/* Airmanship Briefings service worker (fresh files on update, v1.73.0). Change CACHE_VERSION on every release so devices drop the old files. */
+const CACHE_VERSION='1.73.0';
 const CACHE='airmanship-briefings-'+CACHE_VERSION;
 /* Priority topic pages live in their own cache, so an app update does not download them again. Change PAGES_VERSION when any page image changes. */
 const PAGES_VERSION='1';
 const PAGES='airmanship-pages-'+PAGES_VERSION;
-const PAGE_FILES=[["sec", 12], ["lvo", 17], ["wx", 13], ["a3", 16], ["cht", 14], ["gnd", 19], ["a1", 20], ["a2", 4], ["rwy", 19], ["wsu", 13]].flatMap(([f,n])=>Array.from({length:n},(_,i)=>'annex/'+f+'-'+String(i+1).padStart(2,'0')+'.webp'));
+const PAGE_FILES=[["atl", 16], ["mel", 16], ["wx", 13], ["a1", 20], ["a2", 4], ["cht", 14], ["a3", 16], ["lvo", 17], ["gnd", 19], ["rwy", 19], ["gps", 9], ["wsu", 13], ["sec", 12], ["dsp", 16], ["app", 14], ["alt", 12], ["aut", 15], ["nav", 11], ["com", 11], ["cmd", 12], ["acd", 15], ["orl", 26]].flatMap(([f,n])=>Array.from({length:n},(_,i)=>'annex/'+f+'-'+String(i+1).padStart(2,'0')+'.webp'));
 const ASSETS=[
   "./",
   "index.html",
