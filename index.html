@@ -237,6 +237,34 @@ table.fltbl tr.best td{color:var(--ok);font-weight:600}
 .att-i .row{padding:0 12px 10px}
 .sum .sr2{color:var(--bad);font-weight:700}
 
+/* route map and route weather */
+#rwInfo,#rwWx{margin-bottom:14px}
+.rwm{display:block;width:100%;height:auto;border:1px solid var(--line);font-family:var(--f-body)}
+.rws{fill:var(--rwsea)}.rwl{fill:var(--rwland);stroke:var(--rwedge);stroke-width:.6}.rws[d]{stroke:var(--rwedge);stroke-width:.5}.rwbg{fill:var(--surface)}
+:root{--rwsea:#C9DCE8;--rwland:#EEF0EC;--rwedge:#9FB0BD}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rwsea:#0F2331;--rwland:#22303B;--rwedge:#41566A}}
+:root[data-theme="dark"]{--rwsea:#0F2331;--rwland:#22303B;--rwedge:#41566A}
+.rwm path,.rwm polyline{stroke-linejoin:round}
+.rwcase{fill:none;stroke:var(--surface);stroke-width:7}.rwline{fill:none;stroke:var(--mag);stroke-width:3.2}
+.rwalt{fill:none;stroke:var(--warn);stroke-width:2.2;stroke-dasharray:6 4}
+.rwr{fill:var(--accent);fill-opacity:.07;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 4}
+.rwend{fill:var(--surface);stroke:var(--ink);stroke-width:2}.rwap{fill:var(--accent);stroke:var(--surface);stroke-width:1.5}.rwetp{fill:var(--surface);stroke:var(--accent);stroke-width:2}.rwalta{fill:var(--warn);stroke:var(--surface);stroke-width:1.5}
+.rwt{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}.rwt2{fill:var(--ink2)}.rwtc{fill:var(--accent)}.rwta{fill:var(--warn)}.rwtm{fill:var(--ink)}
+.rwp{fill:none;stroke-width:4}.rwp.g{stroke:var(--ok)}.rwp.a{stroke:var(--warn)}.rwp.r{stroke:var(--bad)}.rwp.n{stroke:var(--ink3);stroke-dasharray:4 3}
+.rwa-mod{fill:var(--warn);fill-opacity:.17;stroke:var(--warn);stroke-width:1.4;stroke-dasharray:6 3}.rwa-sev{stroke:var(--bad);stroke-width:1.6}.rwhb{fill:var(--bad);fill-opacity:.15}.rwhl{stroke:var(--bad);stroke-width:2.4;stroke-opacity:.55}
+.rwa-ice{fill:var(--accent);fill-opacity:.13;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:1.5 3.5}.rwa-cb{fill:var(--mag);fill-opacity:.14;stroke:var(--mag);stroke-width:1.6}
+.rwj{fill:none;stroke:var(--ink2);stroke-width:2.2;stroke-opacity:.75}
+.rwgrid{stroke:var(--line);stroke-width:1;fill:none}.rwax{fill:var(--ink2);font-size:10.5px}.rwax.rwtc{fill:var(--accent)}
+.rwb-mod{fill:var(--warn);fill-opacity:.17;stroke:var(--warn);stroke-width:1.2}.rwb-sev{fill:var(--bad);fill-opacity:.3;stroke:var(--bad);stroke-width:1.2}.rwb-ice{fill:var(--accent);fill-opacity:.16;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:2 3}.rwb-cb{fill:var(--mag);fill-opacity:.16;stroke:var(--mag);stroke-width:1.2}
+.rwt-mod{fill:var(--warn)}.rwt-sev{fill:var(--bad)}.rwt-ice{fill:var(--accent)}.rwt-cb{fill:var(--mag)}
+.rwmo{fill:#A08A5B;fill-opacity:.55;stroke:#8D7751;stroke-width:.8}.rwtr{fill:none;stroke:var(--mag);stroke-width:1.6;stroke-dasharray:5 4}.rwfl{fill:none;stroke:var(--ink);stroke-width:2.6}.rwev{stroke:var(--accent);stroke-width:1;stroke-dasharray:3 3}
+.rwk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px;margin:8px 0 12px;font-size:13px;color:var(--ink2)}
+.rwk span{display:flex;align-items:center;gap:7px}.rwk i{flex:0 0 auto;width:16px;height:8px;background:var(--ink)}
+.rwk .k-g{background:var(--ok)}.rwk .k-s{background:var(--bad)}.rwk .k-m,.rwk .k-al{background:var(--warn)}.rwk .k-i,.rwk .k-ap{background:var(--accent)}.rwk .k-c,.rwk .k-t{background:var(--mag)}.rwk .k-j{background:var(--ink2);height:3px}.rwk .k-n{background:var(--ink3)}.rwk .k-mo{background:#A08A5B}.rwk .k-r{background:none;border:1.5px dashed var(--accent);height:10px}.rwk .k-etp{background:var(--surface);border:2px solid var(--accent);width:10px;height:10px;border-radius:50%}.rwk .k-ap{width:10px;height:10px;border-radius:50%}
+.rwx{border:1px solid var(--line);border-left:4px solid var(--ink3);background:var(--surface);padding:8px 12px;margin-bottom:6px}
+.rwx span{display:block;font:600 13px var(--f-display);letter-spacing:.06em}.rwx b{font-weight:600}.rwx ul{margin:2px 0 0;padding-left:18px;color:var(--ink2);font-size:14px}
+.rwx.g{border-left-color:var(--ok)}.rwx.a{border-left-color:var(--warn)}.rwx.r{border-left-color:var(--bad)}.rwx.g span{color:var(--ok)}.rwx.a span{color:var(--warn)}.rwx.r span{color:var(--bad)}
+
 /* derived + tankering */
 .derive{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--surface)}
 .dr{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 12px;border-bottom:1px dashed var(--line);flex-wrap:wrap}
@@ -893,14 +921,14 @@ li.ntli{list-style:none;margin:4px 0 0 -16px;padding:4px 8px;background:var(--bg
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.74.0</span></div>
+    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.75.0</span></div>
   </header>
   <div class="nav"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav><div class="sectors" id="sectors" role="group" aria-label="Sector"></div></div>
   <div class="strip" id="strip" aria-live="polite"></div>
   <div class="bar" id="bar"><span id="barMsg"></span><div class="row"><button class="btn sm" id="clrSec" data-act="clear-sec" type="button">Clear sector</button><button class="btn sm" id="clrAll" data-act="clear-all" type="button">Clear all</button></div></div>
   <div class="cloudbox" id="cloudBox"></div>
   <main id="main"></main>
-  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.74.0.</footer>
+  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.75.0.</footer>
 </div>
 
 <script src="vendor/pdf.min.js"></script>
@@ -1696,7 +1724,10 @@ function cloudPush(immediate){
     try{
       cloudStatus='syncing';renderCloud();
       const at=Date.now();lastRemoteAt=at;
-      await fbSdk.setDoc(fbSdk.doc(fbDb,'users',fbUid),{state:cloudBlob(),savedAt:at});
+      /* one cloud document holds about 1 MB: with several full packages the coastlines, which only decorate
+         the maps, are left out before that limit is reached */
+      let blob=cloudBlob();if(JSON.stringify(blob).length>900000)blob=Object.assign({},blob,{secs:blob.secs.map(x=>x.pkg&&x.pkg.rw?Object.assign({},x,{pkg:Object.assign({},x.pkg,{rw:Object.assign({},x.pkg.rw,{ld:[]})})}):x)});
+      await fbSdk.setDoc(fbSdk.doc(fbDb,'users',fbUid),{state:blob,savedAt:at});
       cloudStatus='synced';cloudSyncedAt=at;
     }catch(e){cloudStatus='error';cloudErr=String((e&&e.message)||e)}
     renderCloud();
@@ -2269,7 +2300,7 @@ function attCheck(i){
   const s=state.secs[i],v=s.v,pk=s.pkg||{},red=[],amb=[],info=[],miss=[],not=[],H=3600000;
   const add=(a,t,when,sec,li)=>a.push({t,when:when||'',sec,li:(li||[]).filter(Boolean)});
   const w=ntCore(v,'dep'),a=ntCore(v,'arr'),etd=w?w[0]:null,eta=a?a[0]:null;
-  const ft=hours(v.ftime),altH=hours(v.alt_time),off=eta!=null&&ft!=null?eta-ft*H:etd;
+  const altH=hours(v.alt_time),off=rwOff(s);
   const nm=k=>v[k+'_iata']||v[k+'_icao']||'';
   /* the documents must be for the same flight */
   const mm=[],LBL={wx:'Weather',ntm:'NOTAM',atc:'ATC flight plan'},dd=etd!=null?new Date(etd):null,std=dd?pad(dd.getUTCDate())+pad(dd.getUTCHours())+pad(dd.getUTCMinutes()):'';
@@ -2349,7 +2380,17 @@ function attCheck(i){
   }
   if(pk.full&&!crewOf(i))miss.push('Crew names (they stay on the device that imported the package)');
   if(pk.wxBad)miss.push('Weather pages: the two columns could not be separated');
-  if((pk.sigwx||[]).length)not.push('Significant weather charts: look at PDF page'+(pk.sigwx.length>1?'s ':' ')+pk.sigwx.join(' and '));
+  const rw=pk.rw,C=rw&&!rw.err?rwCalc(i):null,pgs=(pk.sigwx||[]).join(' and ');
+  if(C){
+    const z=t=>attZ(C.off+t*60000);
+    C.runs.filter(r=>r.l===2).forEach(r=>add(red,rwName(r.top[0])+' on your route',z(r.a),'dsp.wx',[z(r.a)+' to '+z(r.b)+', '+rwBand(r.top[0])].concat(r.li)));
+    const m=C.runs.filter(r=>r.l===1);if(m.length)add(amb,m.length>1?m.length+' moderate weather areas on your route':rwName(m[0].top[0])+' on your route',z(m[0].a),'dsp.wx',m.map(r=>z(r.a)+' to '+z(r.b)+': '+r.t));
+    if(C.runs.some(r=>r.nc))add(amb,'No weather chart for part of the flight','Route','dsp.wx',C.runs.filter(r=>r.nc).map(r=>z(r.a)+' to '+z(r.b)));
+    if(!m.length&&!C.runs.some(r=>r.l===2||r.nc))info.push('No significant weather area at your level on the charts');
+    if(rw.warn.length)add(amb,'Weather charts read only in part','Route','dsp.wx',rw.warn.concat(['Look at PDF pages '+pgs]));
+    if(rw.ch.some(c=>c.va))add(amb,'Volcanic ash or tropical cyclone box on the chart','Route','dsp.wx',['Look at PDF pages '+pgs]);
+    info.push('Significant weather charts read, PDF page'+(rw.ch.length>1?'s ':' ')+rw.ch.map(c=>c.pg).join(' and ')+'. Compare them with the route weather');
+  }else if((pk.sigwx||[]).length)not.push('Significant weather charts: look at PDF page'+(pk.sigwx.length>1?'s ':' ')+pk.sigwx.join(' and '));
   else not.push('Significant weather charts');
   if(s.nt&&s.nt.secs&&s.nt.secs.some(x=>x.key==='alt'&&x.icao!==v.alt_icao))not.push('En-route (ETP) airports: weather and NOTAMs');
   not.push('En-route NOTAMs that do not name your route');
@@ -2370,6 +2411,299 @@ function attHTML(i){
 }
 function renderAtt(){const e=$('#attOut');if(!e)return;const v=S().v,on=!!(v.dep_icao&&v.dest_icao);e.hidden=!on;const h=on?attHTML(state.sec):'';if(e._h!==h){e._h=h;e.innerHTML=h}}
 
+/*RW_START*/
+/* ---------- route map and route weather ----------
+   The significant weather charts in the package are line drawings, so their areas can be measured. The
+   flight log gives the position and time of every waypoint; fitting it to the route line printed on the
+   chart gives the chart's projection, and from then on every area can be placed on the route in time.
+   Anything that cannot be read with confidence is reported as not read. It is never shown as clear. */
+const rwPt=a=>a.map(p=>(Math.round(p[0]*10)/10)+','+(Math.round(p[1]*10)/10)).join(' ');
+const rwUn=s=>String(s||'').split(' ').filter(Boolean).map(p=>p.split(',').map(Number));
+const rwHyp=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function rwSegD(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L)):0;return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}
+const rwLineD=(p,l)=>{let m=1e9;for(let i=1;i<l.length;i++)m=Math.min(m,rwSegD(p,l[i-1],l[i]));return m};
+function rwSimp(p,tol){if(p.length<4)return p;const keep=new Uint8Array(p.length),st=[[0,p.length-1]];keep[0]=keep[p.length-1]=1;
+  while(st.length){const [a,b]=st.pop();let m=0,k=-1;for(let i=a+1;i<b;i++){const d=rwSegD(p[i],p[a],p[b]);if(d>m){m=d;k=i}}if(m>tol){keep[k]=1;st.push([a,k],[k,b])}}
+  return p.filter((x,i)=>keep[i])}
+/* cut a polygon to a box, so that coastlines far from the route are not stored */
+function rwClip(p,b){[[0,b[0],1],[0,b[2],-1],[1,b[1],1],[1,b[3],-1]].forEach(([k,v,d])=>{const o=[];p.forEach((q,i)=>{const r=p[(i+p.length-1)%p.length],a=(q[k]-v)*d>=0,c=(r[k]-v)*d>=0;if(a!==c){const f=(v-r[k])/(q[k]-r[k]);o.push([r[0]+(q[0]-r[0])*f,r[1]+(q[1]-r[1])*f])}if(a)o.push(q)});p=o});return p}
+function rwIn(p,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+/* flight log and ETOPS pages of the OFP */
+function parseRoute(ofp){
+  const T=String(ofp||''),L=T.split(/\r?\n/),out={wp:[],al:[],etp:[],win:[],ed:null,tx:null};let alt=false,step='';
+  const pos=l=>{const m=l.match(/\b([NS])(\d{2}):(\d{2}\.\d)\s+([EW])(\d{3}):(\d{2}\.\d)/);return m?{la:(m[1]==='S'?-1:1)*(+m[2]+m[3]/60),lo:(m[4]==='W'?-1:1)*(+m[5]+m[6]/60),i:m.index+m[0].length}:null};
+  for(let i=0;i<L.length;i++){
+    const l=L[i];if(/ROUTE TO ALTERNATE/.test(l)){alt=true;continue}
+    if(/^\s*(WPT WIND|ETOPS MORA|EQUAL TIME POINT)/.test(l))break;
+    if(!out.wp.length){const d=l.match(/\bWS\s+([A-Z]{4})\s+(-?\d+)\s*ft\b/i),p=d&&[1,2,3].map(k=>pos(L[i+k]||'')).find(Boolean);if(p)out.wp.push({id:d[1],t:0,la:p.la,lo:p.lo,fl:Math.round(+d[2]/100),k:'',mora:0,ws:0,wd:''});continue}
+    const a=l.match(/^\s*(\S+)\s+(\d{1,3})\s+(\S+)\s+(.*?)___\/___\s+\d+\s*(CLB|DSC|\d{2,3})?\s/);if(!a)continue;
+    const n=L[i+1]||'',p=pos(n),t=p&&n.slice(p.i).match(/^\s+(\d{1,2}):(\d{2})(?:\s+(\S+))?/);if(!p||!t)continue;
+    const ws=n.match(/^\s*(?:[A-Z]{4}\s+)?(\d{1,2})\s+[NS]\d{2}:/),w={id:a[3],t:+t[1]*60+(+t[2]),la:p.la,lo:p.lo};
+    if(alt){out.al.push(w);continue}
+    if(a[5])step=a[5];
+    out.wp.push(Object.assign(w,{fl:/^\d/.test(a[5]||'')?+a[5]:0,k:/^\d/.test(a[5]||'')?'':(a[5]||''),mora:+a[2],ws:ws?+ws[1]:0,wd:/^\d{3}\/\d{3}$/.test(t[3]||'')?t[3]:''}));
+  }
+  let m=T.match(/Single engine DIST\s*:\s*(\d+)\s*NM/i);if(m){const q=T.match(/single engine MIN\s*:\s*(\d+)/i);out.ed={nm:+m[1],min:q?+q[1]:0}}
+  let e=null;const from=L.findIndex(l=>/ETOPS MORA/.test(l));
+  if(from>=0)for(let i=from;i<L.length&&!/^EQUAL TIME POINT/.test(L[i]);i++){const l=L[i];
+    m=l.match(/^\s*(ETP-\d+)\s+(\d+):(\d{2})\s+Fuel rem=\s*(\d+)\s+Fuel min req=\s*(\d+)/);
+    if(m){const p=pos(L[i+1]||'');e=p?{id:m[1],m:+m[2]*60+(+m[3]),la:p.la,lo:p.lo,rem:+m[4],min:+m[5],a:[]}:null;if(e)out.etp.push(e);continue}
+    m=l.match(/^\s*([A-Z]{4})\s+\d+\s+FL\d+\s+(\d+)\s+(\d+)\s+(\d+):(\d{2})\b/);if(m&&e){e.a.push({ic:m[1],trk:+m[2],d:+m[3],m:+m[4]*60+(+m[5])});continue}
+    m=l.match(/^\s*([A-Z]{4})\s+([A-Z]{3})\b.*\s(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})\s*$/);if(m){e=null;out.win.push({ic:m[1],ia:m[2],a:pad(m[3].split(':')[0])+m[3].slice(-3),b:pad(m[4].split(':')[0])+m[4].slice(-3)});continue}
+    /* take-off time used by the OFP: ETP ETA minus its elapsed time, against the STD */
+    m=l.match(/^\s*(ETP-\d+)\s+(\d+):(\d{2})\s+(\d{1,2}):(\d{2})\s+[NS]\d/);if(m&&out.tx===null){const s=T.match(/STD ZULU\s*:\s*(\d{1,2})\s*:\s*(\d{2})/);if(s){const x=(((+m[4]*60+(+m[5]))-(+m[2]*60+(+m[3]))-(+s[1]*60+(+s[2])))%1440+1440)%1440;if(x<=60)out.tx=x}}
+  }
+  return out;
+}
+/* Lambert conformal, up to one unknown (the cone constant n): departure and destination fix the rest */
+const rwU=(n,l0,la,lo)=>{const r=Math.pow(Math.tan(Math.PI/4-la*Math.PI/360),n),a=n*(lo-l0)*Math.PI/180;return [r*Math.sin(a),r*Math.cos(a)]};
+const rwP=(j,la,lo)=>{const u=rwU(j.n,j.l0,la,lo);return [j.a*u[0]-j.b*u[1]+j.x,j.b*u[0]+j.a*u[1]+j.y]};
+const rwInv=(j,p)=>{const d=j.a*j.a+j.b*j.b,X=p[0]-j.x,Y=p[1]-j.y,u=(j.a*X+j.b*Y)/d,w=(j.a*Y-j.b*X)/d;return [90-2*Math.atan(Math.pow(Math.hypot(u,w),1/j.n))*180/Math.PI,j.l0+Math.atan2(u,w)*180/Math.PI/j.n]};
+function rwFix(n,l0,A,B,p,q){const u=rwU(n,l0,A.la,A.lo),w=rwU(n,l0,B.la,B.lo),dx=w[0]-u[0],dy=w[1]-u[1],ex=q[0]-p[0],ey=q[1]-p[1],d=dx*dx+dy*dy,a=(ex*dx+ey*dy)/d,b=(ey*dx-ex*dy)/d;return {n,l0,a,b,x:p[0]-a*u[0]+b*u[1],y:p[1]-b*u[0]-a*u[1]}}
+function rwFit(wp,line){
+  if(wp.length<3||line.length<5)return null;
+  const l0=wp.reduce((s,w)=>s+w.lo,0)/wp.length,A=wp[0],B=wp[wp.length-1];let best=null;
+  [line,line.slice().reverse()].forEach(l=>{
+    const cost=n=>{const j=rwFix(n,l0,A,B,l[0],l[l.length-1]);return {j,e:Math.max(...wp.map(w=>rwLineD(rwP(j,w.la,w.lo),l)))}};
+    let n=.5,st=.1,c=null;for(let x=.1;x<=.96;x+=.05){const r=cost(x);if(!c||r.e<c.e){c=r;n=x}}
+    for(let k=0;k<14;k++){[n-st/2,n+st/2].forEach(x=>{if(x<.05||x>.99)return;const r=cost(x);if(r.e<c.e){c=r;n=x}});st*=.7}
+    if(!best||c.e<best.e)best=c});
+  const j=best.j,mid=wp[Math.floor(wp.length/2)],nm=rwHyp(rwP(j,mid.la,mid.lo),rwP(j,mid.la+1,mid.lo))/60;
+  best.nm=best.e/nm;return best.nm<=8?best:null;
+}
+/* the lines of a chart page, in points from the top left */
+function rwGeom(ol,OPS,view){
+  const H=view[3],strokes=[],fills=[],st=[];let M=[1,0,0,1,0,0],S='',F='',W=1,D='',subs=[];
+  const tf=(x,y)=>[M[0]*x+M[2]*y+M[4]-view[0],H-(M[1]*x+M[3]*y+M[5])],mul=(a,b)=>[a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]];
+  const hex=a=>typeof a[0]==='string'?a[0].toLowerCase():'#'+[a[0],a[1],a[2]].map(v=>('0'+Math.round(v).toString(16)).slice(-2)).join('');
+  const paint=(s,f)=>{const w=W*Math.sqrt(Math.abs(M[0]*M[3]-M[1]*M[2]));subs.forEach(x=>{if(s)strokes.push({c:S,w,d:D,k:x.k,p:x.p});if(f&&x.p.length>3)fills.push({c:F,p:x.p})});subs=[]};
+  ol.fnArray.forEach((fn,i)=>{const a=ol.argsArray[i];
+    if(fn===OPS.save)st.push([M,S,F,W,D]);else if(fn===OPS.restore){if(st.length)[M,S,F,W,D]=st.pop()}
+    else if(fn===OPS.transform)M=mul(M,a);else if(fn===OPS.setLineWidth)W=a[0];else if(fn===OPS.setDash)D=Array.from(a[0]||[]).join(' ');
+    else if(fn===OPS.setStrokeRGBColor)S=hex(a);else if(fn===OPS.setFillRGBColor)F=hex(a);
+    else if(fn===OPS.constructPath){const c=a[1];let j=0,cur=null;
+      Array.from(a[0]).forEach(o=>{
+        if(o===OPS.moveTo){cur={k:'l',p:[tf(c[j++],c[j++])]};subs.push(cur)}
+        else if(o===OPS.lineTo){if(cur)cur.p.push(tf(c[j],c[j+1]));j+=2}
+        else if(o===OPS.curveTo){if(cur){cur.k='c';cur.p.push(tf(c[j+4],c[j+5]))}j+=6}
+        else if(o===OPS.curveTo2||o===OPS.curveTo3){if(cur){cur.k='c';cur.p.push(tf(c[j+2],c[j+3]))}j+=4}
+        else if(o===OPS.rectangle){const x=c[j],y=c[j+1],w=c[j+2],h=c[j+3];j+=4;cur={k:'l',p:[tf(x,y),tf(x+w,y),tf(x+w,y+h),tf(x,y+h),tf(x,y)]};subs.push(cur)}
+        else if(o===OPS.closePath&&cur)cur.p.push(cur.p[0])})}
+    else if(fn===OPS.stroke||fn===OPS.closeStroke)paint(1,0);
+    else if(fn===OPS.fill||fn===OPS.eoFill)paint(0,1);
+    else if(fn===OPS.fillStroke||fn===OPS.eoFillStroke||fn===OPS.closeFillStroke||fn===OPS.closeEOFillStroke)paint(1,1);
+    else if(fn===OPS.endPath)subs=[]});
+  return {strokes,fills};
+}
+const rwRGB=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)||0),rwNear=(a,b)=>{const x=rwRGB(a),y=rwRGB(b);return Math.abs(x[0]-y[0])+Math.abs(x[1]-y[1])+Math.abs(x[2]-y[2])<24};
+/* one significant weather chart: valid time, areas with kind, severity and levels, jet streams, land */
+function readSigwx(g,items,page){
+  const all=items.map(i=>i.s).join(' '),v=all.match(/VALID\s+(\d{2})(\d{2})\s+UTC\s+(\d{1,2})\s+([A-Z]{3})\s+(\d{4})/),warn=[];
+  if(!v)throw new Error('valid time');
+  const at=Date.UTC(+v[5],MON.indexOf(v[4]),+v[3],+v[1],+v[2]);
+  const route=[];g.strokes.forEach(s=>{if(s.d==='1 1'&&rwNear(s.c,'#000080'))s.p.forEach(p=>route.push(p))});if(route.length<5)throw new Error('route line');
+  /* legend: section titles, then one row per numbered area */
+  const heads=[['cb',/CB CLOUD AREAS/],['ice',/ICING AREAS/],['turb',/TURBULENCE AREAS/],['va',/VOLCANIC ERUPTIONS/]].map(h=>{const i=items.find(x=>h[1].test(x.s));return i?{k:h[0],x:i.x,y:i.y}:null}).filter(Boolean).sort((a,b)=>a.y-b.y);
+  if(!heads.some(h=>h.k==='va')||heads.length<2&&!/Not expected/.test(all))throw new Error('legend');
+  const lx=Math.min(...heads.map(h=>h.x))+90,small=g.strokes.filter(s=>s.w<.45&&s.p[0][0]<lx),rows=[];
+  items.filter(i=>i.x<lx&&/\b(\d{3}|XXX)\/(\d{3}|XXX)\b/.test(i.s)).sort((a,b)=>a.y-b.y).forEach(i=>{
+    const h=heads.filter(x=>x.y<i.y).pop();if(!h||h.k==='va')return;
+    const m=i.s.match(/\b(\d{3}|XXX)\/(\d{3}|XXX)\b/),near=items.filter(x=>x.x<lx&&Math.abs(x.y-i.y)<6),num=(near.map(x=>x.s.trim().match(/^(\d{1,2})(\s|$)/)).find(Boolean)||[])[1]||'';
+    const r={k:h.k,n:num,lo:m[1]==='XXX'?0:+m[1],hi:m[2]==='XXX'?999:+m[2],s:0,c:'',tx:''};
+    const sy=small.filter(s=>s.p.every(p=>Math.abs(p[1]-(i.y-3))<9)&&!rwNear(s.c,'#000000')&&!rwNear(s.c,'#ffffff'));
+    if(h.k==='turb'){r.c=(sy[0]||{}).c||'';const n=sy.filter(s=>rwNear(s.c,r.c||'#ffffff')).length;r.s=n===4?1:n===6?2:0}
+    else if(h.k==='ice'){r.c=(sy[0]||{}).c||'';const n=sy.filter(s=>s.p.length===2&&Math.abs(s.p[0][0]-s.p[1][0])<.1&&Math.abs(s.p[0][1]-s.p[1][1])>2).length;r.s=n===2?1:n===3?2:0}
+    else{const q=g.strokes.find(s=>s.k==='c'&&s.p[0][0]<lx&&s.p[0][1]>h.y-4&&s.p[0][1]<h.y+16);r.c=q?q.c:'#008000';r.s=1;r.tx=(near.map(x=>x.s).join(' ').match(/\b(ISOL|OCNL|FRQ)?\s*(EMBD)?\s*CB\b/)||[''])[0].trim()}
+    if(!r.c)warn.push('a legend row on page '+page);else rows.push(r)});
+  /* outlines: dashes of one colour in drawing order, joined into closed areas */
+  const nums=items.filter(i=>/^\d{1,2}$/.test(i.s.trim())&&i.x>lx),areas=[],cols=[...new Set(rows.map(r=>(r.k==='cb'?'c':'l')+r.c))];
+  const y0=heads[0].y-4,y1=heads[heads.length-1].y+4;
+  cols.forEach(key=>{const kind=key[0],c=key.slice(1),chains=[];let cur=null;
+    g.strokes.forEach(s=>{if(s.k!==kind||!rwNear(s.c,c)||Math.abs(s.w-1)>.15||s.d)return;
+      if(!cur||rwHyp(cur[cur.length-1],s.p[0])>12){cur=[];chains.push(cur)}s.p.forEach(p=>cur.push(p))});
+    chains.forEach(p=>{
+      if(p.every(q=>q[0]<lx&&q[1]>y0&&q[1]<y1))return;if(p.length<16)return;
+      let cand=rows.filter(r=>(r.k==='cb')===(kind==='c')&&rwNear(r.c,c));
+      if(cand.length>1){const o=p.concat([p[0]]),hit=nums.map(i=>({n:i.s.trim(),d:rwLineD([i.x+1.5,i.y-3],o)})).filter(x=>x.d<9&&cand.some(r=>r.n===x.n)).sort((a,b)=>a.d-b.d)[0];if(hit)cand=cand.filter(r=>r.n===hit.n)}
+      const r=cand[0];areas.push({k:r.k,s:cand.some(x=>x.s===0)?0:Math.max(...cand.map(x=>x.s)),lo:Math.min(...cand.map(x=>x.lo)),hi:Math.max(...cand.map(x=>x.hi)),tx:r.tx,n:cand.map(x=>x.n).join(' or '),o:rwHyp(p[0],p[p.length-1])>15?1:0,p});
+      cand.forEach(x=>{x.used=1})})});
+  rows.filter(r=>!r.used).forEach(r=>warn.push(({turb:'turbulence',ice:'icing',cb:'CB'})[r.k]+' area '+r.n+' on page '+page));
+  if(!rows.length&&heads.length>1)throw new Error('legend rows');
+  const jets=[];{let cur=null;g.strokes.forEach(s=>{if(!rwNear(s.c,'#8b0000')||Math.abs(s.w-2)>.2||s.k!=='l')return;if(!cur||rwHyp(cur[cur.length-1],s.p[0])>12){cur=[];jets.push(cur)}s.p.forEach(p=>cur.push(p))})}
+  const land=g.fills.filter(f=>rwNear(f.c,'#fff7dc')||rwNear(f.c,'#fff8dc')||rwNear(f.c,'#add8e6')).map(f=>({f:rwNear(f.c,'#add8e6')?0:1,p:f.p}));
+  const lv=all.match(/\bFL\s*(\d{2,3})-(\d{3})\b/);
+  return {pg:page,at,route,areas,jets:jets.filter(j=>j.length>5),land,warn,va:/Not expected on the chart/.test(all)?0:1,lo:lv?+lv[1]:100,hi:lv?+lv[2]:450};
+}
+/* tropopause heights from the vertical cross section: one value above each named waypoint */
+function readTrop(items,wp){
+  const tr=items.map(i=>({x:i.x,m:i.s.match(/TR:\s*FL(?:>=)?(\d{3})/)})).filter(x=>x.m).sort((a,b)=>a.x-b.x),seen=new Set(),nm=[];
+  items.slice().sort((a,b)=>a.x-b.x).forEach(i=>{const id=i.s.trim(),k=wp.findIndex((w,n)=>w.id===id||(n===wp.length-1&&w.id.indexOf(id)===0&&id.length===4));if(k>=0&&!seen.has(k)){seen.add(k);nm.push(wp[k].t)}});
+  return tr.length>1&&tr.length===nm.length&&nm.every((t,i)=>!i||t>=nm[i-1])?tr.map((x,i)=>({t:nm[i],fl:+x.m[1]})):[];
+}
+/* everything together, compact enough to be saved and synced with the sector */
+function buildRw(wp,charts){
+  const rw={pj:null,ch:[],ld:[],tr:[],warn:[],err:''};
+  if(wp.length<3){rw.err='The flight log could not be read';return rw}
+  charts.filter(c=>c.sig).forEach(c=>{try{
+    const r=readSigwx(c.g,c.items,c.page),fit=rwFit(wp,r.route);if(!fit)throw new Error('route does not match the flight log');
+    const same=!rw.pj||rwHyp(rwP(rw.pj,wp[0].la,wp[0].lo),r.route[0])<.5&&rwHyp(rwP(rw.pj,wp[wp.length-1].la,wp[wp.length-1].lo),r.route[r.route.length-1])<.5&&Math.abs(rw.pj.n-fit.j.n)<.02;
+    if(!rw.pj)rw.pj=fit.j;
+    const cv=p=>same?p:p.map(q=>{const g=rwInv(fit.j,q);return rwP(rw.pj,g[0],g[1])});
+    if(!rw.ld.length){const X=wp.map(w=>rwP(rw.pj,w.la,w.lo)),b=[Math.min(...X.map(q=>q[0]))-170,Math.min(...X.map(q=>q[1]))-170,Math.max(...X.map(q=>q[0]))+170,Math.max(...X.map(q=>q[1]))+170];
+      rw.ld=r.land.filter(l=>l.p.some(q=>q[0]>b[0]&&q[0]<b[2]&&q[1]>b[1]&&q[1]<b[3])).map(l=>({f:l.f,p:rwPt(rwSimp(rwClip(l.p,b),.8))})).filter(l=>l.p.split(' ').length>4)}
+    rw.warn.push(...r.warn);
+    rw.ch.push({pg:r.pg,at:r.at,va:r.va,lo:r.lo,hi:r.hi,ar:r.areas.map(a=>({k:a.k,s:a.s,lo:a.lo,hi:a.hi,tx:a.tx,n:a.n,o:a.o,p:rwPt(rwSimp(cv(a.p),.3))})),je:r.jets.map(j=>rwPt(rwSimp(cv(j),.4)))});
+  }catch(e){rw.warn.push('chart on page '+c.page+' ('+(e&&e.message||e)+')')}});
+  charts.filter(c=>c.vcs).slice(0,1).forEach(c=>{try{rw.tr=readTrop(c.items,wp)}catch(e){}});
+  if(!rw.ch.length)rw.err=charts.some(c=>c.sig)?'The significant weather charts could not be read':'No significant weather chart in this PDF';
+  rw.ch.sort((a,b)=>a.at-b.at);return rw;
+}
+/* chart pages of a PDF, kept only while the file is being imported */
+async function readChartPage(pg,p,its,L){
+  const t=its.map(i=>i.s).join(' '),sig=/SIGNIFICANT WEATHER/.test(t)&&/PROGNOSTIC CHART/.test(t),vcs=/VERTICAL CROSS SECTION/.test(t);if(!sig&&!vcs)return null;
+  const o={page:p,sig,vcs,items:its.map(i=>({s:i.s,x:i.x-pg.view[0],y:pg.view[3]-i.y}))};
+  if(sig)o.g=rwGeom(await pg.getOperatorList(),L.OPS,pg.view);
+  return o;
+}
+/* ---------- reading the stored geometry against this sector's times ---------- */
+const rwOff=s=>{const v=s.v,w=ntCore(v,'dep'),a=ntCore(v,'arr'),f=hours(v.ftime),r=s.pkg&&s.pkg.rt;if(w&&r&&r.tx!=null)return w[0]+r.tx*60000;return a&&f!=null?a[0]-f*3600000:w?w[0]:null};
+function rwAlt(wp){
+  const P=[[0,wp[0].fl]],n=wp.length,end=wp[n-1].t,tc=wp.findIndex(w=>w.id==='-TOC-'),td=wp.findIndex(w=>w.id==='-TOD-');
+  const c0=tc>=0?tc:wp.findIndex(w=>w.fl>50)-1,d0=td>=0?td:n-1;let fl=(wp.slice(Math.max(c0,0)+1).find(w=>w.fl)||{}).fl||0;
+  if(c0>0)P.push([wp[c0].t,fl]);
+  for(let i=Math.max(c0,0)+1;i<=d0;i++)if(wp[i].fl&&wp[i].fl!==fl){P.push([wp[i-1].t,fl]);fl=wp[i].fl;P.push([wp[i-1].t+.01,fl])}
+  if(td>=0){P.push([wp[td].t,fl]);wp.slice(td+1).forEach(w=>{if(w.fl)P.push([w.t,w.fl])})}
+  P.push([end,0]);
+  const at=t=>{for(let i=1;i<P.length;i++)if(t<=P[i][0]){const a=P[i-1],b=P[i];return b[0]===a[0]?b[1]:a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0])}return 0};
+  return {P,at,toc:c0>0?wp[c0].t:0,tod:td>=0?wp[td].t:end,end};
+}
+const RW_KIND={turb:'turbulence',ice:'icing',cb:'CB'};
+const rwName=a=>a.k==='cb'?(a.tx||'CB')+' area':(a.s===2?'Severe ':a.s===1?'Moderate ':'')+RW_KIND[a.k]+' area'+(a.s===0?', severity not read':'');
+const rwBand=a=>a.lo&&a.hi<999?'FL'+pad3(a.lo)+' to FL'+pad3(a.hi):a.lo?'above FL'+pad3(a.lo):a.hi<999?'up to FL'+pad3(a.hi):'levels not given';
+const pad3=n=>('00'+n).slice(-3);
+/* a severity symbol that could not be read counts as the strongest */
+const rwLvl=a=>a.k==='cb'||a.s!==1?2:1;
+const RWC=new Map();
+function rwCalc(i){
+  const s=state.secs[i],pk=s.pkg,rw=pk&&pk.rw,wp=pk&&pk.rt&&pk.rt.wp;if(!rw||!rw.pj||!rw.ch.length||!wp||wp.length<3)return null;
+  const off=rwOff(s);if(off==null)return null;
+  const key=i+'|'+off+'|'+(s.v.flt||'')+(s.v.date||'')+(s.v.shear_v||'')+(s.v.shear_w||'')+rw.ch.map(c=>c.at+':'+c.ar.length).join();if(RWC.has(key)&&RWC.get(key).src===rw)return RWC.get(key);
+  const X=wp.map(w=>rwP(rw.pj,w.la,w.lo)),alt=rwAlt(wp),H=3600000;
+  const at=t=>{let k=1;while(k<wp.length-1&&wp[k].t<t)k++;const a=wp[k-1],b=wp[k],f=b.t>a.t?Math.max(0,Math.min(1,(t-a.t)/(b.t-a.t))):1;return [X[k-1][0]+(X[k][0]-X[k-1][0])*f,X[k-1][1]+(X[k][1]-X[k-1][1])*f]};
+  const near=t=>wp.reduce((b,w)=>Math.abs(w.t-t)<Math.abs(b.t-t)?w:b,wp[0]);
+  const ch=rw.ch.map(c=>({c,ar:c.ar.map(a=>Object.assign({},a,{q:rwUn(a.p)}))}));
+  const min=[];
+  for(let t=0;t<=alt.end;t++){
+    const p=at(t),ms=off+t*60000,fl=alt.at(t),tol=t<alt.toc||t>alt.tod?20:0,o=ch.map(c=>({c,d:Math.abs(c.c.at-ms)})).sort((a,b)=>a.d-b.d);
+    const read=c=>{const hit=[],oth=[];c.ar.forEach(a=>{if(rwIn(p,a.q))(fl+tol>=a.lo&&fl-tol<=a.hi?hit:oth).push(a)});return {hit,oth}};
+    /* a fixed-time chart speaks for about 3 h either side */
+    const m={t,ms,fl,p,nc:!o.length||o[0].d>3*H+60000,hit:[],oth:[],alt2:null,c:null};
+    if(!m.nc){Object.assign(m,read(o[0].c));m.c=o[0].c;if(o[1]&&o[1].d<=5*H){const r=read(o[1].c);m.alt2={c:o[1].c,hit:r.hit}}}
+    m.l=m.nc?-1:m.hit.reduce((x,a)=>Math.max(x,rwLvl(a)),0);
+    /* only the strongest area of each kind counts */
+    const top={};m.hit.forEach(a=>{const b=top[a.k];if(!b||rwLvl(a)>rwLvl(b)||a.s===0&&b.s===1)top[a.k]=a});m.top=Object.values(top).sort((a,b)=>rwLvl(b)-rwLvl(a));
+    m.key=m.nc?'nc':m.top.map(a=>rwName(a)+rwBand(a)).join('+');min.push(m)}
+  const runs=[];min.forEach(m=>{const r=runs[runs.length-1];if(r&&r.key===m.key)r.b=m.t;else if(r&&!m.key&&m.t<alt.end-3&&min.slice(m.t,m.t+3).some(x=>x.key===r.key))r.b=m.t;else runs.push({a:m.t,b:m.t,key:m.key,l:m.l,top:m.top,nc:m.nc})});
+  const jets=[];ch.forEach(c=>{c.c.je.forEach(j=>{const q=rwUn(j);for(let t=1;t<=alt.end;t++){if(min[t].c!==c)continue;const a=min[t-1].p,b=min[t].p;for(let k=1;k<q.length;k++){const d=(x,y,z)=>(y[0]-x[0])*(z[1]-x[1])-(y[1]-x[1])*(z[0]-x[0]);if(d(a,b,q[k-1])*d(a,b,q[k])<0&&d(q[k-1],q[k],a)*d(q[k-1],q[k],b)<0){jets.push(t);break}}}})});
+  runs.forEach(r=>{const li=[],M=min.slice(r.a,r.b+1),W=wp.filter(w=>w.t>=r.a&&w.t<=r.b),nn=w=>w.id.replace(/^-|-$/g,''),n1=nn(near(r.a)),n2=nn(near(r.b)),z=t=>attZ(off+t*60000);
+    if(r.b<=alt.toc)li.push('In the climb');else if(r.a>=alt.tod)li.push('In the descent');
+    li.push(n1===n2?'Near '+n1:'From about '+n1+' to '+n2);
+    r.top.slice(1).forEach(a=>li.push('Also: '+rwName(a)+', '+rwBand(a)));
+    const ot={};M.forEach(m=>m.oth.forEach(a=>{const k=rwName(a)+', '+rwBand(a);(ot[k]=ot[k]||{a:m.t,b:m.t}).b=m.t}));Object.keys(ot).forEach(k=>li.push('Not at your level: '+k+' ('+z(ot[k].a)+' to '+z(ot[k].b)+')'));
+    const hi=M.filter(m=>m.alt2&&m.alt2.hit.some(a=>rwLvl(a)>Math.max(r.l,0)));if(hi.length&&!r.nc){const x=hi[0].alt2,g=x.hit.reduce((p,a)=>rwLvl(a)>rwLvl(p)?a:p);li.push('The chart valid '+attZ(x.c.c.at)+' also shows here: '+rwName(g)+', from '+z(hi[0].t))}
+    const mw=W.filter(w=>w.wd&&w.t>=alt.toc&&w.t<=alt.tod).reduce((b,w)=>!b||+w.wd.slice(4)>+b.wd.slice(4)?w:b,null);if(mw&&+mw.wd.slice(4)>=50)li.push('Strongest wind '+mw.wd+' at '+mw.id+', '+z(mw.t));
+    jets.filter((t,k)=>jets.indexOf(t)===k&&t>=r.a&&t<=r.b).forEach(t=>li.push('Jet stream crosses your route near '+near(t).id+', '+z(t)));
+    const sw=W.find(w=>w.id===String(s.v.shear_w||'').toUpperCase());if(sw&&num(s.v.shear_v)!=null&&num(s.v.shear_v)>=6)li.push('Max shear '+s.v.shear_v+' at '+sw.id+', '+z(sw.t));
+    const mo=W.reduce((b,w)=>!b||w.mora>b.mora?w:b,null);if(mo&&mo.mora>=100)li.push('High terrain: MORA up to '+n0(mo.mora*100)+' ft, near '+mo.id);
+    r.li=li;r.t=r.nc?'No chart covers this time':r.top.length?rwName(r.top[0])+', '+rwBand(r.top[0]):'No area on the chart at your level'});
+  const out={src:rw,off,wp,X,alt,min,runs,ch,jets,at,shown:ch.map(c=>c.ar.filter(a=>min.some(m=>m.c===c&&rwIn(m.p,a.q))))};
+  if(RWC.size>12)RWC.clear();RWC.set(key,out);return out;
+}
+/* position of an airport: flight log ends, the NOTAM Q line, or the crossing of its distances from two ETPs */
+const rwDist=(a,b)=>{const r=Math.PI/180,h=Math.sin((b.la-a.la)*r/2)**2+Math.cos(a.la*r)*Math.cos(b.la*r)*Math.sin((b.lo-a.lo)*r/2)**2;return 2*3440.065*Math.asin(Math.sqrt(h))};
+const rwDest=(a,brg,d)=>{const r=Math.PI/180,D=d/3440.065,l1=a.la*r,b=brg*r,l2=Math.asin(Math.sin(l1)*Math.cos(D)+Math.cos(l1)*Math.sin(D)*Math.cos(b));return {la:l2/r,lo:a.lo+Math.atan2(Math.sin(b)*Math.sin(D)*Math.cos(l1),Math.cos(D)-Math.sin(l1)*Math.sin(l2))/r}};
+function rwAp(s,ic){
+  const rt=s.pkg.rt,v=s.v,wp=rt.wp,ds=rt.etp.map(e=>({e,x:e.a.find(a=>a.ic===ic)})).filter(q=>q.x),ok=p=>p&&ds.every(q=>Math.abs(rwDist(q.e,p)-q.x.d)<=8)?p:null;
+  if(ic===v.dep_icao)return {la:wp[0].la,lo:wp[0].lo};if(ic===v.dest_icao)return {la:wp[wp.length-1].la,lo:wp[wp.length-1].lo};
+  if(ic===v.alt_icao&&rt.al.length){const a=rt.al[rt.al.length-1];if(a.id===ic)return {la:a.la,lo:a.lo}}
+  const sc=s.nt&&s.nt.secs&&s.nt.secs.filter(x=>x.icao===ic&&x.key!=='fir')||[];
+  for(const x of sc)for(const it of x.items){const m=String(it.raw||'').match(/Q\)[^\n]*\/(\d{2})(\d{2})([NS])(\d{3})(\d{2})([EW])(\d{3})/);if(m&&+m[7]<=10){const p=ok({la:(m[3]==='S'?-1:1)*(+m[1]+m[2]/60),lo:(m[6]==='W'?-1:1)*(+m[4]+m[5]/60)});if(p)return p}}
+  if(!ds.length)return null;
+  let best=null;for(let k=-15;k<=15;k+=.25){const p=rwDest(ds[0].e,ds[0].x.trk+k,ds[0].x.d),e=ds.reduce((m,q)=>Math.max(m,Math.abs(rwDist(q.e,p)-q.x.d)),0)+Math.abs(k)*.01;if(!best||e<best.e)best={e,p}}
+  return ds.length>1?ok(best.p):null;
+}
+/* ---------- drawing ---------- */
+const rwW=()=>Math.max(300,Math.min(900,(($('#main')||{}).clientWidth||360)-30));
+function rwLabels(o,W,H,line){
+  const put=[],out=[],hitBox=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];
+  o.forEach(l=>{const f=l.f||12,w=Math.max(...l.s.map((x,i)=>x.length*(i?f-1:f)*.58)),h=l.s.length*f*1.15,x=l.x,y=l.y,g=9,
+    c=[[x+g,y-h/2],[x-g-w,y-h/2],[x-w/2,y+g],[x-w/2,y-g-h],[x+g,y+g-4],[x-g-w,y+g-4],[x+g,y-h-4],[x-g-w,y-h-4],[x-w/2,y+30],[x-w/2,y-30-h]].map((p,k)=>{const b=[p[0],p[1],p[0]+w,p[1]+h];let e=k*.3;
+      if(b[0]<2||b[1]<2||b[2]>W-2||b[3]>H-2)e+=60;put.forEach(q=>{if(hitBox(b,q))e+=25});line.forEach(q=>{if(q[0]>b[0]&&q[0]<b[2]&&q[1]>b[1]&&q[1]<b[3])e+=1.2});return {p,b,e}}).sort((a,b)=>a.e-b.e)[0];
+    put.push(c.b);out.push(l.s.map((t,i)=>`<text x="${c.p[0].toFixed(1)}" y="${(c.p[1]+f*.9+i*f*1.12).toFixed(1)}" class="rwt ${i?'rwt2':l.c||''}" font-size="${i?f-1:f}">${esc(t)}</text>`).join(''))});
+  return out.join('');
+}
+function rwFrame(pts,W,m,maxR){let x0=Math.min(...pts.map(p=>p[0])),x1=Math.max(...pts.map(p=>p[0])),y0=Math.min(...pts.map(p=>p[1])),y1=Math.max(...pts.map(p=>p[1]));
+  const g=Math.max(x1-x0,y1-y0)*m+4;x0-=g;x1+=g;y0-=g;y1+=g;let w=x1-x0,h=y1-y0;if(h<w*.6){const d=(w*.6-h)/2;y0-=d;y1+=d;h=y1-y0}if(h>w*maxR){const d=(h/maxR-w)/2;x0-=d;x1+=d;w=x1-x0}
+  const k=W/w;return {H:Math.round(h*k),f:p=>[(p[0]-x0)*k,(p[1]-y0)*k],k}}
+const rwPath=(p,f,z)=>'M'+p.map(q=>{const r=f(q);return r[0].toFixed(1)+' '+r[1].toFixed(1)}).join('L')+(z?'Z':'');
+const rwLand=(rw,F)=>rw?rw.ld.map(l=>`<path d="${rwPath(rwUn(l.p),F.f,1)}" class="${l.f?'rwl':'rws'}"/>`).join(''):'';
+/* Flight information: the route, the alternate and the ETP airports with their diversion circles */
+function rwInfoHTML(i){
+  const s=state.secs[i],v=s.v,pk=s.pkg||{},rt=pk.rt;if(!rt||!rt.wp||rt.wp.length<3)return '';
+  const wp=rt.wp,off=rwOff(s),W=rwW(),rw=pk.rw&&pk.rw.pj?pk.rw:null,l0=wp.reduce((a,w)=>a+w.lo,0)/wp.length,la0=wp.reduce((a,w)=>a+w.la,0)/wp.length;
+  const u0=rwU(Math.max(.1,Math.sin(Math.abs(la0)*Math.PI/180)),l0,la0,l0),n=Math.max(.1,Math.sin(Math.abs(la0)*Math.PI/180)),pj=rw?rw.pj:{n,l0,a:500/u0[1],b:0,x:0,y:0},P=p=>rwP(pj,p.la,p.lo);
+  const nmOf=ic=>{const w=rt.win.find(x=>x.ic===ic);return w?w.ia:ic===v.dep_icao?v.dep_iata:ic===v.dest_icao?v.dest_iata:ic===v.alt_icao?v.alt_iata:ic};
+  const ics=[...new Set(rt.etp.flatMap(e=>e.a.map(a=>a.ic)))],aps=ics.map(ic=>({ic,p:rwAp(s,ic)})),lost=aps.filter(a=>!a.p).map(a=>a.ic),good=aps.filter(a=>a.p);
+  const ring=rt.ed?good.map(a=>{const r=[];for(let b=0;b<360;b+=5)r.push(P(rwDest(a.p,b,rt.ed.nm)));return r}):[];
+  const line=wp.map(P),al=rt.al.length?[line[line.length-1]].concat(rt.al.map(P)):[],F=rwFrame(line.concat(al,...ring),W,.03,1.15),f=F.f;
+  const lab=[],dot=(p,c,r)=>{const q=f(p);return `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${r}" class="${c}"/>`};
+  const L=(p,t,c,fs)=>{const q=f(p);lab.push({x:q[0],y:q[1],s:t.filter(Boolean),c,f:fs})};
+  L(line[0],[v.dep_iata||v.dep_icao,off!=null?attZ(off):''],'',14);L(line[line.length-1],[v.dest_iata||v.dest_icao,off!=null?attZ(off+wp[wp.length-1].t*60000):''],'',14);
+  if(al.length)L(al[al.length-1],[v.alt_iata||v.alt_icao||'ALTN'],'rwta',13);
+  good.filter(a=>[v.dep_icao,v.dest_icao,v.alt_icao].indexOf(a.ic)<0).forEach(a=>L(P(a.p),[nmOf(a.ic)],'rwtc',13));
+  rt.etp.forEach(e=>L(P(e),[e.id.replace('ETP-','E')],'rwtm',12));
+  const tight=[];line.forEach((q,k)=>{if(k)for(let j=0;j<6;j++)tight.push(f([line[k-1][0]+(q[0]-line[k-1][0])*j/6,line[k-1][1]+(q[1]-line[k-1][1])*j/6]))});
+  const svg=`<svg viewBox="0 0 ${W} ${F.H}" class="rwm" role="img" aria-label="Route map from ${esc(v.dep_icao)} to ${esc(v.dest_icao)}${good.length?' with '+good.length+' ETP airports':''}"><rect width="${W}" height="${F.H}" class="rws"/>${rwLand(rw,F)}${ring.map(r=>`<path d="${rwPath(r,f,1)}" class="rwr"/>`).join('')}${al.length?`<path d="${rwPath(al,f)}" class="rwalt"/>`:''}<path d="${rwPath(line,f)}" class="rwcase"/><path d="${rwPath(line,f)}" class="rwline"/>${good.map(a=>dot(P(a.p),'rwap',4.5)).join('')}${rt.etp.map(e=>dot(P(e),'rwetp',4)).join('')}${al.length?dot(al[al.length-1],'rwalta',5):''}${dot(line[0],'rwend',5.5)}${dot(line[line.length-1],'rwend',5.5)}${rwLabels(lab,W,F.H,tight)}</svg>`;
+  const row=(a,b)=>b?`<div class="dr"><span>${esc(a)}</span><b>${esc(b)}</b></div>`:'';
+  return `<h3 class="blk">Route</h3>${svg}<div class="rwk">${rt.ed&&ring.length?`<span><i class="k-r"></i>${rt.ed.min?rt.ed.min+' min, ':''}${rt.ed.nm} NM circle</span>`:''}${good.length?'<span><i class="k-ap"></i>ETP airport</span>':''}${rt.etp.length?'<span><i class="k-etp"></i>E = equal time point</span>':''}${al.length?'<span><i class="k-al"></i>To the alternate</span>':''}</div>
+   <div class="derive">${row('Flight time '+(v.dep_iata||v.dep_icao||'')+' to '+(v.dest_iata||v.dest_icao||''),v.ftime)}${row('Time to the alternate '+(v.alt_iata||v.alt_icao||''),v.alt_time)}${rt.etp.map(e=>row(e.id+(off!=null?', '+attZ(off+e.m*60000):'')+': '+e.a.map(a=>nmOf(a.ic)).join(' or '),e.a.length?eteFmt(Math.floor(e.a[0].m/60)+':'+pad(e.a[0].m%60))+' on one engine':'')).join('')}</div>
+   ${lost.length?`<p class="note">Not on the map, position not found: ${esc(lost.join(', '))}.</p>`:''}${rw?'':'<p class="note">No coastline: it comes from the weather charts of the full package.</p>'}`;
+}
+const RWCL=['g','a','r'];
+function rwWxHTML(i){
+  const s=state.secs[i],v=s.v,pk=s.pkg||{},rw=pk.rw;if(!pk.full||!rw)return '';
+  const pages=(pk.sigwx||[]).join(' and '),head='<h3 class="blk">Route weather</h3>',look=pages?' Look at PDF page'+((pk.sigwx||[]).length>1?'s ':' ')+pages+'.':'';
+  if(rw.err)return head+`<p class="wxmarg">${esc(rw.err)}. No route weather is shown.${esc(look)}</p>`;
+  const C=rwCalc(i);if(!C)return head+`<p class="wxmarg">Set the date, ETD, ETA and flight time to place the weather on the route.${esc(look)}</p>`;
+  const W=rwW(),wp=C.wp,F=rwFrame(C.X,W,.09,1.15),f=F.f,id='rwh'+i,z=t=>attZ(C.off+t*60000);
+  const area=(a)=>`<path d="${rwPath(a.q,f,1)}" class="rwa-${a.k==='turb'?(a.s!==1?'sev':'mod'):a.k}"${a.k==='turb'&&a.s!==1?` fill="url(#${id})"`:''}/>`;
+  const ord=a=>a.k==='ice'?0:a.k==='turb'&&a.s===1?1:2,ars=C.shown.flat().sort((a,b)=>ord(a)-ord(b));
+  const segs=C.runs.map(r=>`<path d="${rwPath(C.min.slice(Math.max(r.a-1,0),r.b+1).map(m=>m.p),f)}" class="rwp ${r.nc?'n':RWCL[r.l]}"/>`).join('');
+  const lab=[],L=(t,x,c,fs)=>{const q=f(C.at(t));lab.push({x:q[0],y:q[1],s:x,c,f:fs})};
+  L(0,[v.dep_iata||v.dep_icao,z(0)],'',14);L(C.alt.end,[v.dest_iata||v.dest_icao,z(C.alt.end)],'',14);
+  const etp=(pk.rt.etp||[]).map(e=>({id:e.id,t:e.m}));etp.forEach(e=>L(e.t,[e.id,z(e.t)],'rwtc',12));
+  const mw=wp.filter(w=>w.wd&&w.t>=C.alt.toc&&w.t<=C.alt.tod).reduce((b,w)=>!b||+w.wd.slice(4)>+b.wd.slice(4)?w:b,null);if(mw)L(mw.t,['Max wind '+mw.wd,mw.id+' '+z(mw.t)],'',11.5);
+  const dot=(t,c,r)=>{const q=f(C.at(t));return `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${r}" class="${c}"/>`};
+  const map=`<svg viewBox="0 0 ${W} ${F.H}" class="rwm" role="img" aria-label="Weather areas along the route"><defs><pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" class="rwhb"/><path d="M0 0V8" class="rwhl"/></pattern></defs><rect width="${W}" height="${F.H}" class="rws"/>${rwLand(rw,F)}${ars.map(area).join('')}${C.ch.map((c,k)=>C.shown[k].length||C.min.some(m=>m.c===c)?c.c.je.filter(j=>{const q=rwUn(j);return C.jets.some(t=>C.min[t].c===c&&rwLineD(C.min[t].p,q)<6)}).map(j=>`<path d="${rwPath(rwUn(j),f)}" class="rwj"/>`).join(''):'').join('')}<path d="${rwPath(C.min.map(m=>m.p),f)}" class="rwcase"/>${segs}${etp.map(e=>dot(e.t,'rwetp',4)).join('')}${mw?dot(mw.t,'rwend',3):''}${dot(0,'rwend',5.5)}${dot(C.alt.end,'rwend',5.5)}${rwLabels(lab,W,F.H,C.min.map(m=>f(m.p)))}</svg>`;
+  /* side view */
+  const ph=Math.round(Math.max(200,Math.min(300,W*.42))),l=30,r=8,t0=24,b0=24,end=C.alt.end||1,x=t=>l+(W-l-r)*t/end,y=q=>ph-b0-(ph-b0-t0)*Math.min(q,470)/470;
+  let box='';const kinds={};C.min.forEach(m=>[...m.hit,...m.oth].forEach(a=>{const k=a.k+a.s+a.lo+a.hi+a.tx;const g=(kinds[k]=kinds[k]||{a,r:[]}).r,u=g[g.length-1];if(u&&m.t-u[1]<=1)u[1]=m.t;else g.push([m.t,m.t])}));
+  Object.values(kinds).sort((p,q)=>ord(p.a)-ord(q.a)).forEach(g=>g.r.forEach(u=>{const a=g.a,xa=x(Math.max(u[0]-.5,0)),w=Math.max(x(Math.min(u[1]+.5,end))-xa,2),ya=y(a.hi===999?470:a.hi),c=a.k==='turb'?(a.s!==1?'sev':'mod'):a.k,tx=a.k==='turb'?(a.s===2?'SEV':a.s===1?'MOD':'TURB'):a.k==='ice'?(a.s===2?'SEV ICE':'ICE'):'CB';
+    box+=`<rect x="${xa.toFixed(1)}" y="${ya.toFixed(1)}" width="${w.toFixed(1)}" height="${(y(a.lo)-ya).toFixed(1)}" class="rwb-${c}"/>`+(w>tx.length*6?`<text x="${(xa+w/2).toFixed(1)}" y="${(ya+(a.k==='ice'||c==='sev'?13:a.k==='turb'?-4:12)).toFixed(1)}" text-anchor="middle" class="rwt rwt-${c}" font-size="10.5">${tx}</text>`:'')}));
+  let mo='M'+x(0)+' '+y(0);wp.slice(1).forEach(w=>{mo+='V'+y(w.mora).toFixed(1)+'H'+x(w.t).toFixed(1)});mo+='V'+y(0)+'Z';
+  const hr=[];if(C.off!=null)for(let h=Math.ceil(C.off/3600000)*3600000,k=end>420?2:1;h<=C.off+end*60000;h+=3600000){if(new Date(h).getUTCHours()%k)continue;const q=x((h-C.off)/60000);hr.push(`<text x="${q.toFixed(1)}" y="${ph-7}" text-anchor="middle" class="rwax">${pad(new Date(h).getUTCHours())}Z</text><path d="M${q.toFixed(1)} ${y(0)}v4" class="rwgrid"/>`)}
+  const side=`<svg viewBox="0 0 ${W} ${ph}" class="rwm" role="img" aria-label="Weather, terrain and flight level along the route"><rect width="${W}" height="${ph}" class="rwbg"/>${[100,200,300,400].map(q=>`<path d="M${l} ${y(q).toFixed(1)}H${W-r}" class="rwgrid"/><text x="${l-4}" y="${(y(q)+4).toFixed(1)}" text-anchor="end" class="rwax">${q}</text>`).join('')}${box}<path d="${mo}" class="rwmo"/>${rw.tr.length?`<polyline points="${rw.tr.map(q=>x(q.t).toFixed(1)+','+y(q.fl).toFixed(1)).join(' ')}" class="rwtr"/>`:''}${etp.map(e=>`<path d="M${x(e.t).toFixed(1)} 16V${y(0)}" class="rwev"/><text x="${x(e.t).toFixed(1)}" y="12" text-anchor="middle" class="rwax rwtc">${e.id}</text>`).join('')}<polyline points="${C.alt.P.map(q=>x(q[0]).toFixed(1)+','+y(q[1]).toFixed(1)).join(' ')}" class="rwfl"/>${hr.join('')}</svg>`;
+  const has=k=>ars.some(k),key=(c,t)=>`<span><i class="${c}"></i>${t}</span>`;
+  const warn=rw.warn.length?`<p class="wxmarg">Not everything on the charts was read: ${esc(rw.warn.join('; '))}.${esc(look)}</p>`:'';
+  return head+warn+map+`<div class="rwk">${key('k-g','No area at your level')}${has(a=>a.k==='turb'&&a.s!==1)?key('k-s',ars.some(a=>a.k==='turb'&&a.s===0)?'Severe or not read':'Severe turbulence'):''}${has(a=>a.k==='turb'&&a.s===1)?key('k-m','Moderate turbulence'):''}${has(a=>a.k==='ice')?key('k-i','Icing'):''}${has(a=>a.k==='cb')?key('k-c','CB'):''}${C.jets.length?key('k-j','Jet stream'):''}${C.runs.some(q=>q.nc)?key('k-n','No chart for this time'):''}</div>
+   <h3 class="blk">Along the route</h3>${side}<div class="rwk">${key('k-f','Your flight level')}${rw.tr.length?key('k-t','Tropopause'):''}${key('k-mo','Grid MORA')}</div>
+   <h3 class="blk">What to expect</h3>${C.runs.map(q=>`<div class="rwx ${q.nc?'n':RWCL[q.l]}"><span>${z(q.a)} to ${z(q.b)}</span><b>${esc(q.t)}</b><ul>${q.li.map(y=>`<li>${esc(y)}</li>`).join('')}</ul></div>`).join('')}
+   <p class="note">Read from the charts valid ${esc(rw.ch.map(c=>attZ(c.at)).join(' and '))}, PDF page${rw.ch.length>1?'s':''} ${esc(rw.ch.map(c=>c.pg).join(' and '))}, for take-off at ${z(0)}. Each part of the route uses the chart nearest in time. The charts cover FL${pad3(rw.ch[0].lo)} to FL${pad3(rw.ch[0].hi)}. Climb and descent levels are estimated. Check it against the original charts.</p>`;
+}
+function renderRw(){[['#rwInfo',rwInfoHTML],['#rwWx',rwWxHTML]].forEach(([q,fn])=>{const e=$(q);if(!e)return;let h='';try{h=fn(state.sec)}catch(x){h='<p class="wxmarg">The route map could not be drawn for this flight. Use the original charts.</p>'}e.hidden=!h;if(e._h!==h){e._h=h;e.innerHTML=h}})}
+let rwT=0;window.addEventListener('resize',()=>{clearTimeout(rwT);rwT=setTimeout(renderRw,200)});
+/*RW_END*/
+
 /* ---------- views ---------- */
 /* a "Minimize" button at the end of every Dispatch section — same action as the section's own chevron,
    just easier to reach after reading through a long section without scrolling back up */
@@ -2381,7 +2715,7 @@ function dspHTML(){applyClrSuggest(S());
    <div class="status${state.impWarn?' warn':''}" id="impStatus" role="status">${state.impMsg||''}</div>
    <details class="rawbox" id="rawBox"${state.raw[state.sec]?'':' hidden'}><summary>Text read from the PDF (use it to tune the import)</summary><div class="inner"><pre class="sum" id="rawTxt" style="width:100%">${esc((state.raw[state.sec]||'').slice(0,24000))}</pre><button class="btn" type="button" data-act="copyraw">Copy text</button></div></details></section>`;
   const melRows=[1,2,3].map(i=>`<div class="mel-row">${fld('mel'+i+'_ref','ATA ref',{ph:'xx-xx-xx'})}${fld('mel'+i+'_cat','CAT')}${fld('mel'+i+'_title','Title')}${seg('mel'+i+'_o','(O)',[['Y','Y'],['N','N']])}</div>`).join('');
-  const info=`<div class="gr c4">${calc('sector','Sector')}${fld('flt','Flight number',{ph:'ABC123'})}${seg('dom','Flight type',[['DOM','DOM'],['INT','INT']])}${fld('date','Date',{type:'date'})}</div>
+  const info=`<div id="rwInfo" hidden></div><div class="gr c4">${calc('sector','Sector')}${fld('flt','Flight number',{ph:'ABC123'})}${seg('dom','Flight type',[['DOM','DOM'],['INT','INT']])}${fld('date','Date',{type:'date'})}</div>
    <div class="gr c4">${fld('reg','Aircraft reg',{ph:'HZ-XXX'})}${mir('ceoneo','Aircraft type')}${fld('stand','Parking stand')}</div>
    <div class="gr c6">${fld('dep_icao','From ICAO')}${fld('dep_iata','From IATA')}${fld('dest_icao','To ICAO')}${fld('dest_iata','To IATA')}${fld('alt_icao','Alt ICAO')}${fld('alt_iata','Alt IATA')}</div>
    ${rwydbBlockHTML()}
@@ -2402,7 +2736,7 @@ function dspHTML(){applyClrSuggest(S());
    <p class="note">Downloads the latest METAR and TAF straight from CheckWX for the ICAOs above. Get a free key (no card, 200 lookups a day) at <a href="https://www.checkwxapi.com/signup" target="_blank" rel="noopener">checkwxapi.com/signup</a>, then paste it here once. It is saved only in this browser, never in the app’s files.</p>
    <div class="fld"><label for="wxApiKey"><span class="fl">CheckWX API key</span></label><input id="wxApiKey" type="password" autocomplete="off" value="${esc(wxApiKey)}" placeholder="Paste your key"></div></div></details>`;
   const wxTools=`${wxKeyBox}<div class="row"><button type="button" class="btn" data-act="wx-dl" data-wx="all">Download all weather (DEP · ARR · ALT)</button></div><div class="status" id="wxMsg" role="status"></div>`;
-  const wxb=wxTools+[['dep','DEP','dep_icao'],['arr','ARR','dest_icao'],['alt','ALT','alt_icao']].map(x=>`<h3 class="blk">${x[1]} <span class="mir" data-mirror="${x[2]}"></span><button type="button" class="chip wxb" data-act="wx-dl" data-wx="${x[0]}">Download</button></h3>
+  const wxb='<div id="rwWx" hidden></div>'+wxTools+[['dep','DEP','dep_icao'],['arr','ARR','dest_icao'],['alt','ALT','alt_icao']].map(x=>`<h3 class="blk">${x[1]} <span class="mir" data-mirror="${x[2]}"></span><button type="button" class="chip wxb" data-act="wx-dl" data-wx="${x[0]}">Download</button></h3>
    <div class="wxmarg" data-wxmarg="${x[0]}" role="status" hidden></div>
    <div class="gr c4">${fld('wx_'+x[0]+'_t','Time (day / UTC)',{ph:'dd/hhmm'})}${fld('wx_'+x[0]+'_rwy','RWY',{rwy:x[2]})}${calc('wxwind_'+x[0],'Wind component','wide')}</div>${fld('wx_'+x[0]+'_metar','METAR',{area:1,rows:2,cls:'wide'})}${fld('wx_'+x[0]+'_taf','TAF',{area:1,rows:2,cls:'wide'})}
    <div class="fld wide"><label for="v_wx_${x[0]}_tempo"><span class="fl">BECMG / TEMPO relevant to your ${x[0]==='dep'?'ETD':'ETA'}<button type="button" class="chip" data-act="wx-tempo" data-wx="${x[0]}">Work out from TAF</button></span></label><textarea id="v_wx_${x[0]}_tempo" data-v="wx_${x[0]}_tempo" rows="3" placeholder="Filled automatically after a TAF download, or tap “Work out from TAF” after pasting one">${esc(V('wx_'+x[0]+'_tempo'))}</textarea></div>`).join('')+minBtn;
@@ -3295,16 +3629,16 @@ function sumDsp(i){
   const s=state.secs[i],v=s.v,c=s.c,L=[];const add=(l,x)=>{if(x)L.push(l+': '+x)};
   L.push(ttl(`DISPATCH BRIEFING | SECTOR ${i+1} | ${v.flt||'---'} ${(v.dep_icao||'----')}-${(v.dest_icao||'----')} ${fmtDate(v.date)}`.trim()));
   {const cr=crewOf(i);if(cr){add('Captain',cr.pic);add('First officer',cr.fo);add('Dispatcher',cr.dsp)}}
-  if(v.dep_icao&&v.dest_icao){const A=attCheck(i);if(A.red.length||A.amb.length){L.push('');L.push(ttl('ATTENTION'));A.red.forEach(x=>L.push(redT('  CHECK: '+x.t)));A.amb.forEach(x=>L.push(amb('  Review: '+x.t)));L.push('')}}
-  /* order: aircraft, type, MEL/CDL, OEB, ETD/ETA, flight time, alternate, alternate flight time */
-  add('Aircraft',[v.reg,v.acft].filter(Boolean).join(' '));
-  add('Type',v.ceoneo);
-  L.push('MEL / CDL: '+(c['mel.no']?'none':([1,2,3].map(n=>{const ref=v['mel'+n+'_ref'],cat=v['mel'+n+'_cat'],title=v['mel'+n+'_title'],o=v['mel'+n+'_o'];if(!ref&&!cat&&!title)return '';return (ref||'')+(cat?' CAT '+cat:'')+(title?' '+title:'')+(o?' (O) '+o:'')}).filter(Boolean).join('; ')||'not recorded')));
-  add('OEB',v.oeb_sel?v.oeb_n+' ('+v.oeb+', ECAM entry: '+(v.oeb_ecam||'—')+')':'No OEB');
   add('ETD / ETA',[v.etd,v.eta].filter(Boolean).join(' / '));
   add('Flight time',v.ftime);
   add('Alternate',[v.alt_icao,v.alt_iata].filter(Boolean).join(' '));
   add('Alt flight time',v.alt_time);
+  if(v.dep_icao&&v.dest_icao){const A=attCheck(i);if(A.red.length||A.amb.length){L.push('');L.push(ttl('ATTENTION'));A.red.forEach(x=>L.push(redT('  CHECK: '+x.t)));A.amb.forEach(x=>L.push(amb('  Review: '+x.t)))}}
+  L.push('');L.push(ttl('AIRCRAFT TECHNICAL CONDITIONS'));
+  add('  Aircraft',[v.reg,v.acft].filter(Boolean).join(' '));
+  add('  Type',v.ceoneo);
+  L.push('  MEL / CDL: '+(c['mel.no']?'none':([1,2,3].map(n=>{const ref=v['mel'+n+'_ref'],cat=v['mel'+n+'_cat'],title=v['mel'+n+'_title'],o=v['mel'+n+'_o'];if(!ref&&!cat&&!title)return '';return (ref||'')+(cat?' CAT '+cat:'')+(title?' '+title:'')+(o?' (O) '+o:'')}).filter(Boolean).join('; ')||'not recorded')));
+  add('  OEB',v.oeb_sel?v.oeb_n+' ('+v.oeb+', ECAM entry: '+(v.oeb_ecam||'—')+')':'No OEB');
   L.push('');L.push(ttl('ROUTE PLANNING'));add('  Route',v.route);add('  Alt route',v.altroute);
   /* wind, ISA and CI as bare values on one line ("TL 11 kt | ISA +10 | CI 20"), no label in front;
      ISA always carries its sign */
@@ -3481,7 +3815,7 @@ function refreshLive(){
   const lo=$('#loadOut');if(lo)lo.innerHTML=loadPanelHTML(i);
   const to=$('#tankOut');if(to)to.innerHTML=tankHTML(i);
   const fo=$('#fltblOut');if(fo)fo.innerHTML=fltblHTML(s);
-  renderAtt();
+  renderAtt();renderRw();
   const dd=$('#deriveDsp');if(dd)dd.innerHTML=deriveHTML(s);
   $$('[data-derive]').forEach(e=>{e.innerHTML=deriveHTML(s)});
   $$('.sec').forEach(el=>{const b=el.querySelector('.scount'),mode=el.dataset.count;let d=0,n=0;
@@ -3500,13 +3834,14 @@ function refreshLive(){
 
 /* ---------- PDF reading and import ---------- */
 const joinParts=p=>{let s='';for(let i=0;i<p.length;i++){if(i){const gap=p[i].x-(p[i-1].x+p[i-1].w);s+=gap>12?'  ':(gap>1.5?' ':'')}s+=p[i].s}return s};
-function readPdf(file){
+function readPdf(file,charts){
   if(!window.pdfjsLib)return Promise.reject(new Error('pdf.js not loaded'));
   window.pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdf.worker.min.js';
   return file.arrayBuffer().then(buf=>window.pdfjsLib.getDocument({data:buf}).promise).then(pdf=>{
     const pages=[];for(let p=1;p<=pdf.numPages;p++)pages.push(p);
-    return pages.reduce((chain,p)=>chain.then(acc=>pdf.getPage(p).then(pg=>pg.getTextContent().then(tc=>({pg,tc}))).then(({pg,tc})=>{
+    return pages.reduce((chain,p)=>chain.then(acc=>pdf.getPage(p).then(pg=>pg.getTextContent().then(tc=>({pg,tc}))).then(async({pg,tc})=>{
       const items=tc.items.filter(i=>i.str&&i.str.trim()!=='').map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],w:i.width||0}));
+      if(charts)try{const c=await readChartPage(pg,p,items,window.pdfjsLib);if(c)charts.push(c)}catch(e){charts.push({page:p,sig:/SIGNIFICANT WEATHER/.test(items.map(i=>i.s).join(' ')),items:[],g:{strokes:[],fills:[]}})}
       items.sort((a,b)=>b.y-a.y||a.x-b.x);
       const rows=its=>{const lines=[];let cur=null;its.forEach(it=>{if(!cur||Math.abs(cur.y-it.y)>2.5){cur={y:it.y,p:[]};lines.push(cur)}cur.p.push(it)});
         lines.forEach(l=>l.p.sort((a,b)=>a.x-b.x));return lines.map(l=>joinParts(l.p)).join('\n')};
@@ -3569,7 +3904,7 @@ function applyParsed(idx,p,text){
   /* package data belongs to one flight: a new OFP always starts it again, and weather that came with the
      previous package is dropped */
   Object.keys(s.src).forEach(k=>{if(s.src[k]==='pkg'){delete s.v[k];delete s.src[k]}});
-  s.pkg=parseOfpExtra(text,'');
+  s.pkg=parseOfpExtra(text,'');s.pkg.rt=parseRoute(text);
   const cw=parseCrew(text);if(cw.pic||cw.fo||cw.dsp)crewDb[idx]=Object.assign({flt:s.v.flt||'',date:s.v.date||''},cw);else delete crewDb[idx];saveCrew();
   state.raw[idx]=text;
   applyClrSuggest(s);
@@ -3586,9 +3921,9 @@ function applyNotam(idx,p){
   return p.secs.reduce((a,sc)=>a+sc.items.length,0);
 }
 /* the rest of a full package, after its OFP has filled the sector. Returns message lines. */
-function applyPack(idx,k){
-  const s=state.secs[idx],v=s.v,out=[];
-  s.pkg=Object.assign(parseOfpExtra(k.ofp,k.atc),{full:true,sigwx:k.sigwx,sig:[],snow:[],heads:[packHead('wx',k.wx),packHead('ntm',k.ntm),packHead('atc',k.atc)].filter(Boolean)});
+function applyPack(idx,k,charts){
+  const s=state.secs[idx],v=s.v,out=[],rt=parseRoute(k.ofp);
+  s.pkg=Object.assign(parseOfpExtra(k.ofp,k.atc),{rt,rw:buildRw(rt.wp,charts||[]),full:true,sigwx:k.sigwx,sig:[],snow:[],heads:[packHead('wx',k.wx),packHead('ntm',k.ntm),packHead('atc',k.atc)].filter(Boolean)});
   s.nt=k.ntm&&s.nt&&s.nt.flt===v.flt?s.nt:null;
   if(k.ntm){const p=parseNotams(k.ntm),n=applyNotam(idx,p),t=k.ntm.match(/Total number of NOTAMs:\s*(\d+)/i);
     s.pkg.ntRead=n;s.pkg.ntTotal=t?+t[1]:0;out.push('NOTAMs: '+n+' read'+(t?' of '+t[1]:'')+'.')}
@@ -3607,6 +3942,7 @@ function applyPack(idx,k){
       if(a.metar||a.taf)got.push(a.icao)});
     out.push(w.bad?'<b>The weather pages could not be read safely.</b> Download or paste the weather.':'Weather: '+(esc(got.join(', '))||'nothing found')+(w.at?', as of '+w.at+'Z':'')+'. SIGMET: '+w.sig.length+'.')}
   else out.push('<b>No weather pages in this PDF.</b>');
+  {const r=s.pkg.rw;out.push(r.err?(k.sigwx.length?'<b>'+esc(r.err)+'.</b> Use the original charts.':esc(r.err)+'.'):(r.warn.length?'<b>Route weather read in part.</b> Use the original charts.':'Route weather: '+r.ch.length+' chart'+(r.ch.length>1?'s':'')+' read.'))}
   return out;
 }
 const isNotam=t=>/NOTAMs for flight/i.test(t)||(/\|#\d+\|/.test(t)&&/\bNOTAM[NRC]\b/.test(t));
@@ -3622,7 +3958,7 @@ function importTexts(items){
   /* a full package is split first; each part then goes through the same readers as the separate PDFs */
   good.forEach(x=>{x.pack=splitPack(x.text)});
   const nots=good.filter(x=>!x.pack&&isNotam(x.text)).map(x=>({name:x.name,p:parseNotams(x.text)})).filter(x=>x.p.secs.length);
-  const parsed=good.filter(x=>x.pack||!isNotam(x.text)).map(x=>{const t=x.pack?x.pack.ofp:x.text;return {name:x.name,text:t,pack:x.pack,p:parseOFP(t)}}).filter(x=>Object.keys(x.p.v).length);
+  const parsed=good.filter(x=>x.pack||!isNotam(x.text)).map(x=>{const t=x.pack?x.pack.ofp:x.text;return {name:x.name,text:t,pack:x.pack,charts:x.charts,p:parseOFP(t)}}).filter(x=>Object.keys(x.p.v).length);
   if(!parsed.length&&!nots.length){setMsg('No fields were recognised. Open “Text read from the PDF”, copy it, and send it to have the import tuned to your layout.',true);const t=items[0]&&items[0].text;if(t){state.raw[state.sec]=t;render()}return}
   if(state.example){const tab=state.tab,sec=state.sec;state=fresh(false);state.tab=tab;state.sec=sec}
   parsed.sort((a,b)=>((a.p.v.date||'')+(a.p.v.etd||'')).localeCompare((b.p.v.date||'')+(b.p.v.etd||'')));
@@ -3632,7 +3968,7 @@ function importTexts(items){
     msgs.push('<span>NOTAMs, sector '+(idx+1)+': '+esc(x.p.flt||x.name)+' '+esc((x.p.dep||'?')+' → '+(x.p.dest||'?'))+', '+n+' NOTAMs read ('+x.p.secs.map(sc=>esc(sc.icao)+' '+sc.items.length).join(', ')+').</span>')});
   parsed.forEach((x,n)=>{const idx=state.sec+n;if(idx>3){msgs.push('<span>Skipped '+esc(x.name)+': only four sectors are available.</span>');warn=true;return}
     applyParsed(idx,x.p,x.text);
-    const extra=x.pack?applyPack(idx,x.pack):[];
+    const extra=x.pack?applyPack(idx,x.pack,x.charts):[];
     const miss=EXPECT.filter(e=>!x.p.v[e[0]]);
     msgs.push('<span>Sector '+(idx+1)+': '+esc(x.p.v.flt||x.name)+' '+esc((x.p.v.dep_icao||'?')+' → '+(x.p.v.dest_icao||'?'))+', '+Object.keys(x.p.v).length+' fields filled'+(x.p.page3?' from the Computer Flight Plan.':'. The Computer Flight Plan page was not found, so results may be incomplete.')+'</span>'+(miss.length?'<span class="miss">'+miss.map(e=>'<em>'+esc(e[1])+'</em>').join('')+'</span>':''));
     extra.forEach(t=>msgs.push('<span>'+t+'</span>'));if(extra.some(t=>/^<b>/.test(t)))warn=true;
@@ -3650,7 +3986,7 @@ function importTexts(items){
 function handleFiles(files){
   files=Array.from(files||[]).slice(0,4);if(!files.length)return;
   setMsg('Reading '+files.length+' PDF'+(files.length>1?'s':'')+'…',false);
-  Promise.all(files.map(f=>readPdf(f).then(t=>({name:f.name,text:t})).catch(()=>({name:f.name,error:true})))).then(res=>{
+  Promise.all(files.map(f=>{const charts=[];return readPdf(f,charts).then(t=>({name:f.name,text:t,charts})).catch(()=>({name:f.name,error:true}))})).then(res=>{
     const ok=res.filter(r=>!r.error);
     if(!ok.length){setMsg('Could not read the PDF here. Open the OFP, copy its text, and paste it into the box below.',true);const p=$('#paste');if(p)p.open=true;return}
     importTexts(ok)});
