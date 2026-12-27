@@ -238,7 +238,7 @@ table.fltbl tr.best td{color:var(--ok);font-weight:600}
 .sum .sr2{color:var(--bad);font-weight:700}
 
 /* route map and route weather */
-#rwInfo,#rwWx{margin-bottom:14px}
+#rwInfo,#rwWx,#rwFuel{margin-bottom:14px}
 .rwm{display:block;width:100%;height:auto;border:1px solid var(--line);font-family:var(--f-body)}
 .rws{fill:var(--rwsea)}.rwl{fill:var(--rwland);stroke:var(--rwedge);stroke-width:.6}.rws[d]{stroke:var(--rwedge);stroke-width:.5}.rwbg{fill:var(--surface)}
 :root{--rwsea:#C9DCE8;--rwland:#EEF0EC;--rwedge:#9FB0BD}
@@ -261,6 +261,12 @@ table.fltbl tr.best td{color:var(--ok);font-weight:600}
 .rwk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px;margin:8px 0 12px;font-size:13px;color:var(--ink2)}
 .rwk span{display:flex;align-items:center;gap:7px}.rwk i{flex:0 0 auto;width:16px;height:8px;background:var(--ink)}
 .rwk .k-g{background:var(--ok)}.rwk .k-s{background:var(--bad)}.rwk .k-m,.rwk .k-al{background:var(--warn)}.rwk .k-i,.rwk .k-ap{background:var(--accent)}.rwk .k-c,.rwk .k-t{background:var(--mag)}.rwk .k-j{background:var(--ink2);height:3px}.rwk .k-n{background:var(--ink3)}.rwk .k-mo{background:#A08A5B}.rwk .k-r{background:none;border:1.5px dashed var(--accent);height:10px}.rwk .k-etp{background:var(--surface);border:2px solid var(--accent);width:10px;height:10px;border-radius:50%}.rwk .k-ap{width:10px;height:10px;border-radius:50%}
+#rwFuel{display:flex;flex-direction:column;gap:8px}#rwFuel[hidden]{display:none}
+.rwfs{display:flex;flex-wrap:wrap;gap:6px}.rwdiv{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 4}.rwtg{fill:var(--ok)}.rwlead{stroke:var(--ink2);stroke-width:1;fill:none}
+.rwfc details>summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font:600 14px var(--f-display);letter-spacing:.05em;color:var(--accent)}.rwfc details>summary::before{content:'+';width:16px}.rwfc details[open]>summary::before{content:'−'}.rwk.one{display:block}
+.rwfc{border:1px solid var(--line);border-left:4px solid var(--ok);background:var(--surface);padding:10px 12px}.rwfc.a{border-left-color:var(--warn)}.rwfc.r{border-left-color:var(--bad)}
+.rwfc h4{margin:0 0 6px;font:700 18px var(--f-display);letter-spacing:.05em}.rwfc h4 small{margin-left:8px;font:500 13px var(--f-mono);color:var(--ink2)}.rwfc h5{margin:10px 0 4px;font:600 14px/1.35 var(--f-display);letter-spacing:.05em;color:var(--accent)}
+.rwfc .dr{padding:6px 10px;flex-wrap:nowrap}.rwfc .dr b{white-space:nowrap}.rwfo{color:var(--warn)}.rwfk{color:var(--ok)}.rwfc b.bad{color:var(--bad)}
 .rwx{border:1px solid var(--line);border-left:4px solid var(--ink3);background:var(--surface);padding:8px 12px;margin-bottom:6px}
 .rwx span{display:block;font:600 13px var(--f-display);letter-spacing:.06em}.rwx b{font-weight:600}.rwx ul{margin:2px 0 0;padding-left:18px;color:var(--ink2);font-size:14px}
 .rwx.g{border-left-color:var(--ok)}.rwx.a{border-left-color:var(--warn)}.rwx.r{border-left-color:var(--bad)}.rwx.g span{color:var(--ok)}.rwx.a span{color:var(--warn)}.rwx.r span{color:var(--bad)}
@@ -921,14 +927,14 @@ li.ntli{list-style:none;margin:4px 0 0 -16px;padding:4px 8px;background:var(--bg
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.75.0</span></div>
+    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.76.0</span></div>
   </header>
   <div class="nav"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav><div class="sectors" id="sectors" role="group" aria-label="Sector"></div></div>
   <div class="strip" id="strip" aria-live="polite"></div>
   <div class="bar" id="bar"><span id="barMsg"></span><div class="row"><button class="btn sm" id="clrSec" data-act="clear-sec" type="button">Clear sector</button><button class="btn sm" id="clrAll" data-act="clear-all" type="button">Clear all</button></div></div>
   <div class="cloudbox" id="cloudBox"></div>
   <main id="main"></main>
-  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.75.0.</footer>
+  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.76.0.</footer>
 </div>
 
 <script src="vendor/pdf.min.js"></script>
@@ -2327,6 +2333,12 @@ function attCheck(i){
   else if(lc.under!=null&&lc.under<ATT_UNDER)add(amb,'Underload only '+n0(lc.under)+' kg','Load','dsp.load',['Limited by '+lc.by+' mass','Little room for more fuel or payload']);
   else if(lc.under!=null)info.push('Underload '+n0(lc.under)+' kg');else miss.push('Mass limits');
   const min=num(v.lf_planned);if(lc.crewTotal!=null&&min!=null&&lc.crewTotal<min)add(red,'Total fuel below the OFP minimum','Fuel','dsp.fuel',['Decided '+n0(lc.crewTotal)+' kg, minimum required '+n0(min)+' kg']);
+  const fq=pk.rt&&rwFuel(i);if(fq&&!fq.old){
+    const sh=fq.st.filter(q=>q.fob<q.min);if(sh.length)add(red,'Fuel below the OFP minimum at an ETP','Fuel','dsp.fuel',sh.map(q=>q.id+': '+n0(q.fob)+' kg on board, minimum '+n0(q.min)+' kg'));
+    if(fq.dest.need!=null&&fq.dest.fob<fq.dest.need)add(red,'Landing fuel below alternate plus final reserve','Fuel','dsp.fuel',['At landing '+n0(fq.dest.fob)+' kg, required '+n0(fq.dest.need)+' kg']);
+    if(fq.dest.af!=null&&fq.dest.fr!=null&&fq.dest.af<fq.dest.fr)add(red,'Fuel at the alternate below final reserve','Fuel','dsp.fuel',['At the alternate '+n0(fq.dest.af)+' kg, final reserve '+n0(fq.dest.fr)+' kg']);
+    const ov=fq.st.filter(q=>q.cs.some(c=>c.lw!=null&&fq.mx!=null&&c.lw>fq.mx));if(ov.length)info.push('A diversion would land above the maximum landing weight at '+ov.map(q=>q.id).join(', ')+'. See the fuel map');
+  }
   const pob=num(pk.pob),pax=num(v.pax);
   if(pob!=null&&pax!=null&&pob<pax+3)add(amb,'Persons on board: check the ATC flight plan','Documents','dsp.info',['ATC flight plan: '+n0(pob)+' persons','OFP: '+n0(pax)+' passengers','That does not leave room for the whole crew']);
   /* weather */
@@ -2435,15 +2447,22 @@ function parseRoute(ofp){
   for(let i=0;i<L.length;i++){
     const l=L[i];if(/ROUTE TO ALTERNATE/.test(l)){alt=true;continue}
     if(/^\s*(WPT WIND|ETOPS MORA|EQUAL TIME POINT)/.test(l))break;
-    if(!out.wp.length){const d=l.match(/\bWS\s+([A-Z]{4})\s+(-?\d+)\s*ft\b/i),p=d&&[1,2,3].map(k=>pos(L[i+k]||'')).find(Boolean);if(p)out.wp.push({id:d[1],t:0,la:p.la,lo:p.lo,fl:Math.round(+d[2]/100),k:'',mora:0,ws:0,wd:''});continue}
+    if(!out.wp.length){const d=l.match(/\bWS\s+([A-Z]{4})\s+(-?\d+)\s*ft\b/i),pl=d&&[1,2,3].map(k=>L[i+k]||'').find(x=>pos(x)),p=pl&&pos(pl);if(p)out.wp.push({rm:(q=>q?+q[1]:null)(pl.slice(p.i).match(/\s(\d{3,6})\s*$/)),id:d[1],t:0,la:p.la,lo:p.lo,fl:Math.round(+d[2]/100),k:'',mora:0,ws:0,wd:''});continue}
     const a=l.match(/^\s*(\S+)\s+(\d{1,3})\s+(\S+)\s+(.*?)___\/___\s+\d+\s*(CLB|DSC|\d{2,3})?\s/);if(!a)continue;
     const n=L[i+1]||'',p=pos(n),t=p&&n.slice(p.i).match(/^\s+(\d{1,2}):(\d{2})(?:\s+(\S+))?/);if(!p||!t)continue;
-    const ws=n.match(/^\s*(?:[A-Z]{4}\s+)?(\d{1,2})\s+[NS]\d{2}:/),w={id:a[3],t:+t[1]*60+(+t[2]),la:p.la,lo:p.lo};
+    const ws=n.match(/^\s*(?:[A-Z]{4}\s+)?(\d{1,2})\s+[NS]\d{2}:/),w={id:a[3],t:+t[1]*60+(+t[2]),la:p.la,lo:p.lo,rm:(q=>q?+q[1]:null)(n.slice(p.i).match(/\s-?\d+\s+(\d{3,6})\s*$/))};
     if(alt){out.al.push(w);continue}
     if(a[5])step=a[5];
     out.wp.push(Object.assign(w,{fl:/^\d/.test(a[5]||'')?+a[5]:0,k:/^\d/.test(a[5]||'')?'':(a[5]||''),mora:+a[2],ws:ws?+ws[1]:0,wd:/^\d{3}\/\d{3}$/.test(t[3]||'')?t[3]:''}));
   }
   let m=T.match(/Single engine DIST\s*:\s*(\d+)\s*NM/i);if(m){const q=T.match(/single engine MIN\s*:\s*(\d+)/i);out.ed={nm:+m[1],min:q?+q[1]:0}}
+  /* ETP fuel, one table per case */
+  out.fs=[];{let g=null,r=null;L.forEach(l=>{let q=l.match(/EQUAL TIME POINT DATA FOR\s*:\s*(.+?)\s*$/);
+    if(q){const k=/DEPRESS/.test(q[1])?'d':/^OEI/.test(q[1])?'o':/^(CI|LRC)/.test(q[1])?'c':'';g=k?{k,e:[]}:null;r=null;if(g)out.fs.push(g);return}
+    if(!g)return;if(/^\s*ETP WAYP\s/.test(l)){r={a:'',b:'',ov:null,bn:null,re:null,mi:null,nd:null};g.e.push(r);return}if(!r)return;
+    q=l.match(/^\s*ETP WAYPOINT TO ([A-Z]{4})\b/);if(q){if(!r.a)r.a=q[1];else r.b=q[1];return}
+    [['ov',/FUEL OVERHEAD ETP WAYPOINT\s+(-?\d+)/],['bn',/FUEL BURN FROM ETP TO ALTN\s+(-?\d+)/],['re',/FUEL REMAINING AT ETP ALTN\s+(-?\d+)/],['mi',/FUEL MIN REQ AT ETP\s+(-?\d+)/],['nd',/TOTAL ETP FUEL REQUIRED\s+(-?\d+)/]].forEach(([k,x])=>{const h=l.match(x);if(h)r[k]=+h[1]})});
+    out.fs.forEach(h=>{h.e=h.e.map(x=>['ov','bn','re','mi','nd'].every(k=>x[k]!=null)?x:null)})}
   let e=null;const from=L.findIndex(l=>/ETOPS MORA/.test(l));
   if(from>=0)for(let i=from;i<L.length&&!/^EQUAL TIME POINT/.test(L[i]);i++){const l=L[i];
     m=l.match(/^\s*(ETP-\d+)\s+(\d+):(\d{2})\s+Fuel rem=\s*(\d+)\s+Fuel min req=\s*(\d+)/);
@@ -2634,25 +2653,34 @@ function rwAp(s,ic){
 }
 /* ---------- drawing ---------- */
 const rwW=()=>Math.max(300,Math.min(900,(($('#main')||{}).clientWidth||360)-30));
+/* Labels: every position around the point is tried, always inside the frame. Covering another label costs
+   most, then a marker, then the route line; a label pushed away from its point gets a leader line. */
 function rwLabels(o,W,H,line){
-  const put=[],out=[],hitBox=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];
-  o.forEach(l=>{const f=l.f||12,w=Math.max(...l.s.map((x,i)=>x.length*(i?f-1:f)*.58)),h=l.s.length*f*1.15,x=l.x,y=l.y,g=9,
-    c=[[x+g,y-h/2],[x-g-w,y-h/2],[x-w/2,y+g],[x-w/2,y-g-h],[x+g,y+g-4],[x-g-w,y+g-4],[x+g,y-h-4],[x-g-w,y-h-4],[x-w/2,y+30],[x-w/2,y-30-h]].map((p,k)=>{const b=[p[0],p[1],p[0]+w,p[1]+h];let e=k*.3;
-      if(b[0]<2||b[1]<2||b[2]>W-2||b[3]>H-2)e+=60;put.forEach(q=>{if(hitBox(b,q))e+=25});line.forEach(q=>{if(q[0]>b[0]&&q[0]<b[2]&&q[1]>b[1]&&q[1]<b[3])e+=1.2});return {p,b,e}}).sort((a,b)=>a.e-b.e)[0];
-    put.push(c.b);out.push(l.s.map((t,i)=>`<text x="${c.p[0].toFixed(1)}" y="${(c.p[1]+f*.9+i*f*1.12).toFixed(1)}" class="rwt ${i?'rwt2':l.c||''}" font-size="${i?f-1:f}">${esc(t)}</text>`).join(''))});
-  return out.join('');
+  const put=[],out=[],lead=[],pts=o.map(l=>[l.x,l.y]);
+  const over=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+  o.forEach(l=>{const f=l.f||12,w=Math.max(...l.s.map((x,i)=>String(x).length*(i?f-1:f)*.6))+2,h=l.s.length*f*1.15+2;let best=null;
+    [9,16,26,40,58,80].forEach((g,gi)=>{for(let k=0;k<24;k++){const an=k*Math.PI/12,cx=Math.cos(an),cy=Math.sin(an);
+      let x=l.x+cx*g+(cx>.3?0:cx<-.3?-w:-w/2),y=l.y+cy*g+(cy>.3?0:cy<-.3?-h:-h/2);x=Math.max(3,Math.min(W-w-3,x));y=Math.max(3,Math.min(H-h-3,y));
+      const b=[x,y,x+w,y+h];let e=gi*2.2+(k===0?0:k%6?.8:.4);
+      put.forEach(q=>{const a=over([b[0]-2,b[1]-2,b[2]+2,b[3]+2],q);if(a)e+=60+a*.2});pts.forEach(q=>{if(q[0]>b[0]-5&&q[0]<b[2]+5&&q[1]>b[1]-5&&q[1]<b[3]+5)e+=22});line.forEach(q=>{if(q[0]>b[0]-2&&q[0]<b[2]+2&&q[1]>b[1]-2&&q[1]<b[3]+2)e+=1.3});
+      if(!best||e<best.e)best={x,y,b,e}}});
+    const b=best.b,nx=Math.max(b[0],Math.min(b[2],l.x)),ny=Math.max(b[1],Math.min(b[3],l.y));if(Math.hypot(nx-l.x,ny-l.y)>15)lead.push(`<path d="M${l.x.toFixed(1)} ${l.y.toFixed(1)}L${nx.toFixed(1)} ${ny.toFixed(1)}" class="rwlead"/>`);
+    put.push(b);out.push(l.s.map((t,i)=>`<text x="${best.x.toFixed(1)}" y="${(best.y+f*.92+i*f*1.13).toFixed(1)}" class="rwt ${i?(l.cc&&l.cc[i])||'rwt2':l.c||''}" font-size="${i?f-1:f}">${esc(t)}</text>`).join(''))});
+  return lead.join('')+out.join('');
 }
 function rwFrame(pts,W,m,maxR){let x0=Math.min(...pts.map(p=>p[0])),x1=Math.max(...pts.map(p=>p[0])),y0=Math.min(...pts.map(p=>p[1])),y1=Math.max(...pts.map(p=>p[1]));
   const g=Math.max(x1-x0,y1-y0)*m+4;x0-=g;x1+=g;y0-=g;y1+=g;let w=x1-x0,h=y1-y0;if(h<w*.6){const d=(w*.6-h)/2;y0-=d;y1+=d;h=y1-y0}if(h>w*maxR){const d=(h/maxR-w)/2;x0-=d;x1+=d;w=x1-x0}
   const k=W/w;return {H:Math.round(h*k),f:p=>[(p[0]-x0)*k,(p[1]-y0)*k],k}}
 const rwPath=(p,f,z)=>'M'+p.map(q=>{const r=f(q);return r[0].toFixed(1)+' '+r[1].toFixed(1)}).join('L')+(z?'Z':'');
 const rwLand=(rw,F)=>rw?rw.ld.map(l=>`<path d="${rwPath(rwUn(l.p),F.f,1)}" class="${l.f?'rwl':'rws'}"/>`).join(''):'';
+/* the chart's projection, or a plain one around the route when there is no chart */
+function rwProj(s){const r=s.pkg.rw;if(r&&r.pj)return r.pj;const w=s.pkg.rt.wp,l0=w.reduce((a,q)=>a+q.lo,0)/w.length,la=w.reduce((a,q)=>a+q.la,0)/w.length,n=Math.max(.1,Math.sin(Math.abs(la)*Math.PI/180));return {n,l0,a:500/rwU(n,l0,la,l0)[1],b:0,x:0,y:0}}
+const rwNm=(s,ic)=>{const v=s.v,w=s.pkg.rt.win.find(x=>x.ic===ic);return (w?w.ia:ic===v.dep_icao?v.dep_iata:ic===v.dest_icao?v.dest_iata:ic===v.alt_icao?v.alt_iata:'')||ic};
 /* Flight information: the route, the alternate and the ETP airports with their diversion circles */
 function rwInfoHTML(i){
   const s=state.secs[i],v=s.v,pk=s.pkg||{},rt=pk.rt;if(!rt||!rt.wp||rt.wp.length<3)return '';
-  const wp=rt.wp,off=rwOff(s),W=rwW(),rw=pk.rw&&pk.rw.pj?pk.rw:null,l0=wp.reduce((a,w)=>a+w.lo,0)/wp.length,la0=wp.reduce((a,w)=>a+w.la,0)/wp.length;
-  const u0=rwU(Math.max(.1,Math.sin(Math.abs(la0)*Math.PI/180)),l0,la0,l0),n=Math.max(.1,Math.sin(Math.abs(la0)*Math.PI/180)),pj=rw?rw.pj:{n,l0,a:500/u0[1],b:0,x:0,y:0},P=p=>rwP(pj,p.la,p.lo);
-  const nmOf=ic=>{const w=rt.win.find(x=>x.ic===ic);return w?w.ia:ic===v.dep_icao?v.dep_iata:ic===v.dest_icao?v.dest_iata:ic===v.alt_icao?v.alt_iata:ic};
+  const wp=rt.wp,off=rwOff(s),W=rwW(),rw=pk.rw&&pk.rw.pj?pk.rw:null,pj=rwProj(s),P=p=>rwP(pj,p.la,p.lo);
+  const nmOf=ic=>rwNm(s,ic);
   const ics=[...new Set(rt.etp.flatMap(e=>e.a.map(a=>a.ic)))],aps=ics.map(ic=>({ic,p:rwAp(s,ic)})),lost=aps.filter(a=>!a.p).map(a=>a.ic),good=aps.filter(a=>a.p);
   const ring=rt.ed?good.map(a=>{const r=[];for(let b=0;b<360;b+=5)r.push(P(rwDest(a.p,b,rt.ed.nm)));return r}):[];
   const line=wp.map(P),al=rt.al.length?[line[line.length-1]].concat(rt.al.map(P)):[],F=rwFrame(line.concat(al,...ring),W,.03,1.15),f=F.f;
@@ -2700,7 +2728,67 @@ function rwWxHTML(i){
    <h3 class="blk">What to expect</h3>${C.runs.map(q=>`<div class="rwx ${q.nc?'n':RWCL[q.l]}"><span>${z(q.a)} to ${z(q.b)}</span><b>${esc(q.t)}</b><ul>${q.li.map(y=>`<li>${esc(y)}</li>`).join('')}</ul></div>`).join('')}
    <p class="note">Read from the charts valid ${esc(rw.ch.map(c=>attZ(c.at)).join(' and '))}, PDF page${rw.ch.length>1?'s':''} ${esc(rw.ch.map(c=>c.pg).join(' and '))}, for take-off at ${z(0)}. Each part of the route uses the chart nearest in time. The charts cover FL${pad3(rw.ch[0].lo)} to FL${pad3(rw.ch[0].hi)}. Climb and descent levels are estimated. Check it against the original charts.</p>`;
 }
-function renderRw(){[['#rwInfo',rwInfoHTML],['#rwWx',rwWxHTML]].forEach(([q,fn])=>{const e=$(q);if(!e)return;let h='';try{h=fn(state.sec)}catch(x){h='<p class="wxmarg">The route map could not be drawn for this flight. Use the original charts.</p>'}e.hidden=!h;if(e._h!==h){e._h=h;e.innerHTML=h}})}
+/* ---------- fuel map ----------
+   Every figure comes from the OFP: fuel over each ETP, burn to its airports in each case, and the fuel of the
+   flight log. Two things follow the pilot: the total fuel decided (added at every point, extra burn not
+   counted) and the actual ZFW (used for the landing weights). */
+let rwfStep='all';
+const RWF_CASE={o:'One engine',c:'Both engines',d:'Depressurization'};
+function rwFuel(i){
+  const s=state.secs[i],v=s.v,rt=s.pkg&&s.pkg.rt;if(!rt||!rt.wp||rt.wp.length<3)return null;
+  const wp=rt.wp,last=wp[wp.length-1],lc=loadCalc(s),x=lc.crew||0,zf=lc.zfm,mx=lc.maxLdm,lw=f=>zf!=null&&f!=null?zf+f:null;
+  if(last.rm==null||wp[0].rm==null)return {old:1};
+  const bad=[],st=[];
+  rt.etp.forEach((e,n)=>{const cs=[];['o','c','d'].forEach(k=>{const g=(rt.fs||[]).find(q=>q.k===k),r=g&&g.e[n];if(!r||e.a.length<2)return;
+      /* only when the OFP's own figures agree with each other */
+      if(!e.a.every(a=>r.a===a.ic||r.b===a.ic)||Math.abs(r.ov-r.bn-r.re)>3||k==='o'&&Math.abs(r.ov-e.rem)>3){bad.push(e.id+' '+RWF_CASE[k].toLowerCase());return}
+      cs.push({k,ov:r.ov+x,bn:r.bn,re:r.re+x,nd:r.nd,mi:r.mi,lw:lw(r.re+x)})});
+    st.push({id:e.id,e,t:e.m,fob:e.rem+x,min:e.min,ap:e.a.map(a=>a.ic),cs})});
+  const td=wp.find(w=>w.id==='-TOD-'),al=rt.al.length?rt.al[rt.al.length-1]:null,av=num(v.ofp_alt),fr=num(v.ofp_fres);
+  const dest={fob:last.rm+x,tod:td&&td.rm!=null?td.rm+x:null,todT:td?td.t:null,lw:lw(last.rm+x),alt:av,fr,need:av!=null&&fr!=null?av+fr:null,af:al&&al.rm!=null?al.rm+x:av!=null?last.rm+x-av:null};
+  dest.alw=lw(dest.af);
+  return {st,dest,dep:wp[0].rm+x,mx,x,zf,act:lc.usedActual,bad,off:rwOff(s)};
+}
+const rwfW=(w,mx)=>w==null||mx==null?null:w>mx?{c:'rwta',t:n0(w-mx)+' kg above MLW',o:1}:{c:'rwtg',t:n0(mx-w)+' kg below MLW',o:0};
+function rwFuelHTML(i){
+  const Q=rwFuel(i);if(!Q)return '';
+  const head='<h3 class="blk">Fuel along the route</h3>';if(Q.old)return head+'<p class="note">Load the flight package again to see the fuel map for this flight.</p>';
+  const s=state.secs[i],v=s.v,pk=s.pkg,rt=pk.rt,wp=rt.wp,W=rwW(),rw=pk.rw&&pk.rw.pj?pk.rw:null,pj=rwProj(s),P=p=>rwP(pj,p.la,p.lo),line=wp.map(P),z=t=>Q.off!=null?attZ(Q.off+t*60000):'';
+  const nmOf=ic=>rwNm(s,ic),kg=x=>n0(x)+' kg',D=nmOf(v.dest_icao),A=nmOf(v.alt_icao);
+  const step=rwfStep==='dest'||Q.st.some(q=>q.id===rwfStep)?rwfStep:'all',cur=Q.st.find(q=>q.id===step);
+  const al=rt.al.length?[line[line.length-1]].concat(rt.al.map(P)):[],pos={};[...new Set(Q.st.flatMap(q=>q.ap))].forEach(ic=>{const p=rwAp(s,ic);if(p)pos[ic]=P(p)});
+  const td=wp.find(w=>w.id==='-TOD-'),end=line[line.length-1];
+  let pts=step==='all'?line.concat(al,Object.values(pos)):cur?[P(cur.e)].concat(cur.ap.map(a=>pos[a]).filter(Boolean)):[end].concat(al,td?[P(td)]:[]);
+  const F=rwFrame(pts,W,step==='all'?.14:.3,step==='all'?1.15:.95),f=F.f,lab=[],L=(p,t,c,fs,cc)=>{const q=f(p);lab.push({x:q[0],y:q[1],s:t,c,f:fs,cc})};
+  const dot=(p,c,r)=>{const q=f(p);return `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${r}" class="${c}"/>`},div=q=>q.ap.map(a=>pos[a]?`<path d="${rwPath([P(q.e),pos[a]],f)}" class="rwdiv"/>`:'').join('');
+  let g='',al2='';
+  const call=(p,name,fu,w)=>{const m=rwfW(w,Q.mx);L(p,[name,'Fuel '+kg(fu)].concat(w!=null?['LW '+kg(w)]:[],m?[m.t]:[]),'rwtc',14,m?{3:m.c}:null)};
+  if(step==='all'){
+    g=Q.st.map(div).join('');
+    Q.st.forEach(q=>L(P(q.e),[q.id.replace('ETP-','E'),n0(q.fob)],'rwtm',12.5));
+    Object.keys(pos).filter(a=>a!==v.dep_icao&&a!==v.dest_icao&&a!==v.alt_icao).forEach(a=>L(pos[a],[nmOf(a)],'rwtc',12.5));
+    if(al.length)L(al[al.length-1],[A].concat(Q.dest.af!=null?[n0(Q.dest.af)]:[]),'rwta',12.5);
+    L(line[0],[nmOf(v.dep_icao),n0(Q.dep)],'',13.5);L(end,[D,n0(Q.dest.fob)],'',13.5);
+  }else if(cur){
+    g=div(cur);const o=cur.cs.find(c=>c.k==='o')||cur.cs[0];L(P(cur.e),[cur.id+(z(cur.t)?' '+z(cur.t):''),'FOB '+kg(cur.fob)],'rwtm',14);
+    cur.ap.forEach(a=>{if(pos[a]){if(o)call(pos[a],nmOf(a),o.re,o.lw);else L(pos[a],[nmOf(a)],'rwtc',14)}});
+  }else{
+    if(td&&Q.dest.tod!=null)L(P(td),['T/D '+z(td.t),'FOB '+kg(Q.dest.tod)],'rwtm',14);
+    call(end,D,Q.dest.fob,Q.dest.lw);if(al.length&&Q.dest.af!=null)call(al[al.length-1],A,Q.dest.af,Q.dest.alw);
+  }
+  const tight=[];line.forEach((q,k)=>{if(k)for(let j=0;j<8;j++)tight.push(f([line[k-1][0]+(q[0]-line[k-1][0])*j/8,line[k-1][1]+(q[1]-line[k-1][1])*j/8]))});
+  const showAl=step==='all'||step==='dest',svg=`<svg viewBox="0 0 ${W} ${F.H}" class="rwm" role="img" aria-label="Fuel along the route${step==='all'?'':', '+(cur?cur.id:'destination')}"><rect width="${W}" height="${F.H}" class="rws"/>${rwLand(rw,F)}${g}${showAl&&al.length?`<path d="${rwPath(al,f)}" class="rwalt"/>`:''}<path d="${rwPath(line,f)}" class="rwcase"/><path d="${rwPath(line,f)}" class="rwline"/>${Object.keys(pos).filter(a=>!cur||cur.ap.indexOf(a)>=0).map(a=>dot(pos[a],'rwap',4.5)).join('')}${Q.st.map(q=>dot(P(q.e),'rwetp',q===cur?6:4)).join('')}${showAl&&al.length?dot(al[al.length-1],'rwalta',5):''}${step==='dest'&&td?dot(P(td),'rwetp',4):''}${dot(line[0],'rwend',5.5)}${dot(end,'rwend',5.5)}${rwLabels(lab,W,F.H,tight.filter(q=>q[0]>-5&&q[1]>-5&&q[0]<W+5&&q[1]<F.H+5))}</svg>`;
+  const chips=`<div class="rwfs" role="group" aria-label="Show on the map">${[['all','All']].concat(Q.st.map(q=>[q.id,q.id]),[['dest',D]]).map(c=>`<button type="button" class="tg" data-act="rwf" data-n="${esc(c[0])}" aria-pressed="${step===c[0]}">${esc(c[1])}</button>`).join('')}</div>`;
+  const row=(a,b,c)=>b==null?'':`<div class="dr"><span>${esc(a)}</span><b${c?` class="${c}"`:''}>${esc(b)}</b></div>`;
+  const wt=(w,l)=>{const m=rwfW(w,Q.mx);return w==null?'':row(l||'Landing weight',kg(w))+(m?row(m.o?'Above the maximum':'Below the maximum',n0(Math.abs(Q.mx-w))+' kg',m.o?'rwfo':'rwfk'):'')};
+  const card=q=>{const low=q.fob<q.min,over=q.cs.some(c=>c.lw!=null&&Q.mx!=null&&c.lw>Q.mx);
+    const one=(c,h)=>`<h5>${h}</h5><div class="derive">${q.ap.map(a=>row('Fuel at landing in '+nmOf(a),kg(c.re))).join('')}${row('Fuel needed from the ETP',kg(c.nd))}${wt(c.lw)}</div>`,m=q.cs[0],rest=q.cs.slice(1);
+    return `<div class="rwfc ${low?'r':over?'a':'g'}"><h4>${esc(q.id)}<small>${esc(z(q.t))}</small></h4><div class="derive">${row('Fuel on board',kg(q.fob))}${row('OFP minimum here',kg(q.min),low?'bad':'')}</div>${m?one(m,RWF_CASE[m.k]):'<p class="note">No diversion fuel could be read for this ETP.</p>'}${rest.length?`<details${step==='all'?'':' open'}><summary>${esc(rest.map(c=>RWF_CASE[c.k]).join(' and '))}</summary>${rest.map(c=>one(c,RWF_CASE[c.k])).join('')}</details>`:''}</div>`};
+  const d=Q.dest,dl=d.need!=null&&d.fob<d.need,dov=d.lw!=null&&Q.mx!=null&&d.lw>Q.mx,dcard=`<div class="rwfc ${dl?'r':dov?'a':'g'}"><h4>${esc(D)}<small>${esc(z(wp[wp.length-1].t))}</small></h4><div class="derive">${d.tod!=null?row('Fuel on board at T/D',kg(d.tod)):''}${row('Fuel at landing',kg(d.fob))}${wt(d.lw)}</div>${d.need!=null?`<h5>Destination alternate ${esc(A)}</h5><div class="derive">${row('Fuel to the alternate',kg(d.alt))}${row('Final reserve',kg(d.fr))}${row('Required at '+D+' to divert',kg(d.need),dl?'bad':'')}${row(dl?'Short by':'Fuel above that',n0(Math.abs(d.fob-d.need))+' kg',dl?'bad':'rwfk')}${d.af!=null?row('Fuel at landing in '+A,kg(d.af)):''}${wt(d.alw,'Landing weight in '+A)}</div>`:''}</div>`;
+  return head+chips+svg+`<div class="rwk one">${step==='all'?'<span>Figures are fuel on board in kg</span>':cur?'<span>Map: one-engine figures</span>':''}</div>`+(Q.bad.length?`<p class="wxmarg">Not shown, the figures on the OFP do not agree: ${esc(Q.bad.join(', '))}.</p>`:'')+(step==='all'?Q.st.map(card).join('')+dcard:cur?card(cur):dcard)+
+   `<p class="note">OFP figures${Q.x?', with '+sgn(Q.x)+' kg for the total fuel you decided (its extra burn is not counted)':''}. Landing weight is ${Q.act?'the actual':'the planned'} ZFW plus the fuel at landing${Q.mx!=null?', against the OFP maximum of '+kg(Q.mx)+'. The runway limit at each airport is not included':''}. The OFP gives one burn figure for both airports of an ETP, and one figure for ${esc(D)}: overhead and landing are the same.</p>`;
+}
+function renderRw(){[['#rwInfo',rwInfoHTML],['#rwWx',rwWxHTML],['#rwFuel',rwFuelHTML]].forEach(([q,fn])=>{const e=$(q);if(!e)return;let h='';try{h=fn(state.sec)}catch(x){h='<p class="wxmarg">The route map could not be drawn for this flight. Use the original charts.</p>'}e.hidden=!h;if(e._h!==h){e._h=h;e.innerHTML=h}})}
 let rwT=0;window.addEventListener('resize',()=>{clearTimeout(rwT);rwT=setTimeout(renderRw,200)});
 /*RW_END*/
 
@@ -2767,7 +2855,7 @@ function dspHTML(){applyClrSuggest(S());
    <details class="ofpdet" open><summary>OFP mass limits</summary>
     <div class="gr c4">${fld('ofp_dom','DOM (kg)',{num:1})}${fld('lim_mzfm','Max ZFM (kg)',{num:1})}${fld('lim_tom','Max T/O mass (kg)',{num:1})}${fld('lim_ldm','Max LDG mass (kg)',{num:1})}</div>
     <p class="note">The limits are the MAX column of the mass and balance block on page 3 of the OFP: they already include the regulated (runway or performance) limits.</p></details>`+minBtn;
-  const fuelBlk=`<div class="gr c4">${fld('lf_taxi','Taxi fuel (kg)',{num:1})}${fld('lf_trip','Trip fuel (kg)',{num:1})}${fld('trip_incl','Fuel factor %',{num:1,ph:'3.6'})}${fld('lf_planned','Planned fuel (kg)',{num:1})}
+  const fuelBlk=`<div id="rwFuel" hidden></div><div class="gr c4">${fld('lf_taxi','Taxi fuel (kg)',{num:1})}${fld('lf_trip','Trip fuel (kg)',{num:1})}${fld('trip_incl','Fuel factor %',{num:1,ph:'3.6'})}${fld('lf_planned','Planned fuel (kg)',{num:1})}
    ${fld('lf_pextra','Planned extra fuel (kg)',{num:1})}${fld('lf_crew_total','Crew total fuel decided (kg)',{num:1,pilot:1})}${calc('crew_extra','Crew extra fuel')}${calc('lf_total','Total fuel')}${calc('lf_landing','Landing fuel (planned)')}${calc('fl_best','Most fuel efficient FL')}${calc('fl_fastest','Lowest time FL')}</div>
    <p class="note">Planned fuel is the OFP minimum required fuel including taxi. Total fuel is normally planned fuel plus planned extra — until the crew decides on a total fuel figure, entered below as Crew total fuel decided; from then on, that figure is the total, and Crew extra fuel is worked out backwards from it automatically (crew total fuel minus the flight plan's own total). Landing fuel (planned) is total fuel minus taxi and trip fuel — what you'd land with, before any tankering. Most fuel efficient FL and Lowest time FL both come from the OFP's own flight-level correction table (see below): the first reads its lowest ADD.COST, which already balances trip fuel against time; the second is simply whichever level has the shortest time. They're often the same level, but not always. The field in cyan — crew total fuel decided — is the one you set yourself; everything else here is normally filled from the OFP. Round-trip tankering below picks up crew total fuel and the actual ZFW (set under Load) automatically.</p>
    ${tgs('Extra fuel due to',[['why.tank','Tankering'],['why.traffic','Traffic'],['why.wx','Weather'],['why.notam','NOTAM'],['why.other','Other']])}${fld('why_other','Other reason')}
@@ -4133,6 +4221,7 @@ document.addEventListener('click',e=>{
   if(a==='kt-all'){const o=b.dataset.open==='1';$$('details.kt-sec').forEach(d=>{if(!d.hidden){d.open=o;state.open[d.dataset.seckey]=o}});save();return}
   if(a==='pofx-all'){const o=b.dataset.open==='1';$$('details.pt-x').forEach(d=>{d.open=o;state.open[d.dataset.seckey]=o});if(o)$$('details.sec[data-seckey^="pof."]').forEach(d=>{if(d.querySelector('details.pt-x')){d.open=true;state.open[d.dataset.seckey]=true}});save();return}
   if(a==='pof-all'){const o=b.dataset.open==='1';$$('details[data-seckey^="pof."]').forEach(d=>{d.open=o;state.open[d.dataset.seckey]=o});save();return}
+  if(a==='rwf'){rwfStep=b.dataset.n;renderRw();const q=$$('[data-act="rwf"]').find(x=>x.dataset.n===rwfStep);if(q)try{q.focus({preventScroll:true})}catch(_){}return}
   if(a==='att-go'){const d=$('details[data-seckey="'+b.dataset.k+'"]');if(d){d.open=true;state.open[b.dataset.k]=true;save();const nv=$('.nav'),off=nv?nv.getBoundingClientRect().height:0;window.scrollTo({top:window.scrollY+d.getBoundingClientRect().top-off-8,behavior:'smooth'})}return}
   if(a==='wx-dl'){wxDownload(b.dataset.wx);return}
   if(a==='wx-tempo'){wxExtractTempo(b.dataset.wx);return}
