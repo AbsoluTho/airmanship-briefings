@@ -217,6 +217,26 @@ table.fltbl tr:last-child td{border-bottom:0}
 table.fltbl tr.best td{color:var(--ok);font-weight:600}
 .fltbl-badge{display:inline-block;font:600 9px var(--f-display);letter-spacing:.05em;text-transform:uppercase;padding:1px 5px;border-radius:2px;margin-left:4px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
 
+/* attention card, top of Dispatch */
+.att{border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--surface);padding:12px;margin-bottom:20px;display:flex;flex-direction:column;gap:6px}
+.att h2{font-size:22px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.att-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:4px 0}
+.att-top>div{background:var(--sunk);padding:6px 10px;min-width:0;font:500 14px/1.35 var(--f-mono);overflow-wrap:anywhere}
+.att-top span{display:block;font:600 11px/1.3 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.att-g{margin:8px 0 0;font:600 13px var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.att-g.r{color:var(--bad)}.att-g.a{color:var(--warn)}
+.att-i{border:1px solid var(--line);border-left:4px solid var(--line);background:var(--surface)}
+.att-i.r{border-left-color:var(--bad)}.att-i.a{border-left-color:var(--warn)}
+.att-i>summary{cursor:pointer;padding:10px 12px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;list-style:none;min-height:44px}
+.att-i>summary::-webkit-details-marker{display:none}
+.att-i>summary b{font-weight:600;font-size:15px;line-height:1.35;min-width:0}
+.att-i.r>summary b{color:var(--bad)}.att-i.a>summary b{color:var(--warn)}
+.att-i>summary span{flex:0 0 auto;font:600 11px var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.att-i ul{margin:0;padding:0 14px 8px 28px;font-size:14px;line-height:1.45;color:var(--ink2);overflow-wrap:anywhere}
+.att-i li{margin:0 0 4px;white-space:pre-line}
+.att-i .row{padding:0 12px 10px}
+.sum .sr2{color:var(--bad);font-weight:700}
+
 /* derived + tankering */
 .derive{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--surface)}
 .dr{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 12px;border-bottom:1px dashed var(--line);flex-wrap:wrap}
@@ -873,14 +893,14 @@ li.ntli{list-style:none;margin:4px 0 0 -16px;padding:4px 8px;background:var(--bg
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.73.0</span></div>
+    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.74.0</span></div>
   </header>
   <div class="nav"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav><div class="sectors" id="sectors" role="group" aria-label="Sector"></div></div>
   <div class="strip" id="strip" aria-live="polite"></div>
   <div class="bar" id="bar"><span id="barMsg"></span><div class="row"><button class="btn sm" id="clrSec" data-act="clear-sec" type="button">Clear sector</button><button class="btn sm" id="clrAll" data-act="clear-all" type="button">Clear all</button></div></div>
   <div class="cloudbox" id="cloudBox"></div>
   <main id="main"></main>
-  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.73.0.</footer>
+  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.74.0.</footer>
 </div>
 
 <script src="vendor/pdf.min.js"></script>
@@ -965,6 +985,14 @@ function rwyAutoSave(inputEl,k,s){
   rwyDbAdd(icao,[norm]);
   if((rwyDb[icao]||[]).length!==before)syncRwyPickers(icaoKey);
 }
+
+/* ---------- crew names: kept on this device only, in their own key. They are never written into the
+   sector data, so Cloud sync never carries them. Shown only while the sector still holds the same flight
+   (number and date) they were read from. ---------- */
+const CREWKEY='line-brief.crew.v1';
+let crewDb={};try{const r=JSON.parse(localStorage.getItem(CREWKEY)||'{}');if(r&&typeof r==='object')crewDb=r}catch(e){}
+const saveCrew=()=>{try{localStorage.setItem(CREWKEY,JSON.stringify(crewDb))}catch(e){}};
+function crewOf(i){const c=crewDb[i],v=state.secs[i].v;return c&&c.flt&&c.flt===v.flt&&c.date===v.date?c:null}
 
 /*PARSER_START*/
 const pad=n=>('0'+n).slice(-2);
@@ -1402,6 +1430,80 @@ function parseNotams(text){
 }
 /*NOTAM_END*/
 
+/*PACK_START*/
+/* ---------- full flight package: one PDF with dispatch release, flight plan, weather, NOTAMs, ATC flight
+   plan and charts. Split into parts by the title line of each part; a part runs until the next title. */
+const PACK_HEAD=[['ofp',/FLIGHT DISPATCH RELEASE|COMPUTER FLIGHT PLAN/],['msg',/All Messages for flight/i],['wx',/^\s*WX for flight\b/i],['ntm',/^\s*NOTAMs for flight\b/i],['atc',/Short ICAO ATC Flight Plan for flight/i],['cht',/PROGNOSTIC CHART|VERTICAL CROSS SECTION/]];
+function splitPack(text){
+  const kind=l=>{const h=PACK_HEAD.find(x=>x[1].test(l));return h?h[0]:''};
+  const parts={},sigwx=[];let cur='';
+  String(text).replace(/\u00a0/g,' ').split(/^(?==== PAGE \d+ ===$)/m).forEach(pg=>{
+    const ls=pg.split(/\r?\n/),first=ls.map(kind).find(Boolean);
+    if(first==='cht'){cur='cht';const m=pg.match(/^=== PAGE (\d+) ===/);if(m&&/SIGNIFICANT WEATHER/.test(pg))sigwx.push(+m[1]);return}
+    /* the title may sit a line or two below the top of its page */
+    if(/^=== PAGE /.test(pg)&&first)cur=first;
+    ls.forEach(l=>{const k=kind(l);if(k)cur=k;if(cur)parts[cur]=(parts[cur]||'')+l+'\n'});
+  });
+  if(!parts.ofp||!(parts.wx||parts.ntm||parts.atc))return null;
+  parts.sigwx=sigwx;return parts;
+}
+const packHead=(k,t)=>{const m=String(t||'').match(/for flight\s+([A-Z0-9]+)-([A-Z]{4})-([A-Z]{4})\s*\(STD\s+(\d{6})\)(?:\s*\(ETD\s+(\d{6})\))?/i);return m?{k,flt:m[1].toUpperCase(),dep:m[2].toUpperCase(),dest:m[3].toUpperCase(),std:m[4],etd:m[5]||''}:null};
+/* weather part: the latest METAR, the TAF and any SNOWTAM of each airport, and the SIGMETs of each FIR.
+   Two reports on one line mean two columns were read as one: nothing is taken then, rather than risk
+   giving one airport the weather of another. */
+function parseWxPack(text){
+  const out={ap:{},sig:[],at:'',bad:false};
+  let m=String(text).match(/WX search performed\s+\d{4}-\d{2}-(\d{2})\s+(\d{2}):(\d{2})/i);if(m)out.at=m[1]+'/'+m[2]+m[3];
+  let ap=null,fir='',rep=null;
+  const done=()=>{if(!rep)return;const t=rep.t.replace(/\s+/g,' ').replace(/=+\s*$/,'').trim();
+    if(rep.k==='SIG'){const w=t.match(/VALID\s+(\d{6})\/(\d{6})/);out.sig.push({fir:rep.fir,txt:t,from:w?w[1]:'',to:w?w[2]:''})}
+    else if(rep.ap){const k=rep.k==='METAR'||rep.k==='SPECI'?'metar':rep.k.toLowerCase(),b=t.replace(/^(METAR|SPECI|TAF|SNOWTAM)\s*/,'');
+      if(k==='metar'){const at=(b.match(/\b(\d{6})Z/)||[])[1];if(at&&(!rep.ap.at||at>rep.ap.at)&&!rep.lock){rep.ap.at=at;rep.ap.metar=rep.k+' '+rep.ap.icao+' '+b}}
+      else if(!rep.ap[k])rep.ap[k]=rep.k+' '+(new RegExp('^((AMD|COR)\\s+)?'+rep.ap.icao+'\\b').test(b)?'':rep.ap.icao+' ')+b}
+    rep=null};
+  String(text).split(/\r?\n/).forEach(raw=>{
+    const l=raw.trim();if(!l||/^=== PAGE|^WX Page \d+ of/i.test(l))return;
+    if((l.match(/\b(METAR|SPECI|TAF)\s+\d{6}Z/g)||[]).length>1)out.bad=true;
+    if(/^End of WX information|^No adequate airports/i.test(l)){done();ap=null;return}
+    let h=l.match(/^(?:Departure|Destination|Alternate|Take-?off alternate|En-?route alternate|Adequate)\s+airport\s+([A-Z]{4})\s*-/i);
+    if(h){done();fir='';const ic=h[1].toUpperCase(),seen=out.ap[ic];ap=seen?{icao:ic}:(out.ap[ic]={icao:ic});return}
+    h=l.match(/^SIGMET\(?s?\)?\s+for\s+([A-Z]{4})\s+FIR/i);
+    if(h){done();ap=null;fir=h[1].toUpperCase();return}
+    if(fir){if(!rep)rep={k:'SIG',fir,t:''};rep.t+=' '+l;if(/=\s*$/.test(l))done();return}
+    if(!ap)return;
+    h=l.match(/^(METAR|SPECI|TAF|SNOWTAM)\b/);
+    if(h){done();rep={k:h[1],ap,t:l}}else if(rep)rep.t+=' '+l;
+    if(rep&&/=\s*$/.test(l))done();
+  });
+  done();
+  if(out.bad){out.ap={};out.sig=[]}
+  return out;
+}
+/* what the Dispatch card needs from the OFP and the ATC flight plan beyond the briefing fields */
+function parseOfpExtra(ofp,atc){
+  const T=String(ofp||'').replace(/\u00a0/g,' '),all=T+'\n'+String(atc||''),x={toalt:'',toaltSeen:false,rwy:'',appr:'',star:'',pob:'',reg:'',pax:'',eet:[]};
+  let m;
+  x.toaltSeen=/T\/O ALT[ \t]*:/.test(T);
+  m=T.match(/T\/O ALT[ \t]*:[ \t]*([A-Z]{4}|[A-Z]{3})\b/);if(m)x.toalt=m[1];
+  /* planned landing runway: the last RWxx line of the flight log, before the route to the alternate */
+  const log=T.split(/ROUTE TO ALTERNATE/)[0],rw=[...log.matchAll(/^\s*(\S+)\s+\d{1,3}\s+RW(\d{2}[LRC]?)\b/gm)].pop();
+  if(rw){x.rwy=rw[2];if(!/^DCT$/.test(rw[1]))x.appr=rw[1]}
+  m=T.match(/-E\/\d{4}\s+P\/(\d{1,3})\b/);if(m)x.pob=m[1];
+  m=all.match(/\bREG\/(HZ-?[A-Z]{3})\b/);if(m)x.reg=m[1].replace(/^HZ-?/,'HZ-');
+  m=T.match(/\bM\s+F\s+C\s+I\s*\n\s*(\d+)\s*\/\s*(\d+)\s*\/\s*(\d+)\s*\/\s*(\d+)/);if(m)x.pax='M '+m[1]+' · F '+m[2]+' · C '+m[3]+' · I '+m[4];
+  m=all.match(/\bEET\/([A-Z0-9\s]+?)\s+[A-Z]{3,4}\//);if(m)x.eet=[...m[1].matchAll(/\b([A-Z]{4})(\d{2})(\d{2})\b/g)].map(e=>({f:e[1],m:(+e[2])*60+(+e[3])}));
+  return x;
+}
+/* names as printed on the OFP, for the device-only crew store */
+function parseCrew(ofp){
+  const T=String(ofp||''),nm=r=>{const m=r.map(x=>T.match(x)).find(Boolean);
+    return m?m[1].replace(/-[A-Z]{0,3}\s*\d+\s*$/,'').replace(/\s+\./g,'.').replace(/\.(?=\S)/g,'. ').replace(/\s+/g,' ').trim().toLowerCase().replace(/(^|[\s'-])([a-z])/g,(a,b,c)=>b+c.toUpperCase()):''};
+  return {pic:nm([/COMMANDER[ \t]*:[ \t]*([A-Z][A-Z .'-]+?)[ \t]*$/m,/\bPIC[ \t]*:[ \t]*([A-Z][A-Z .'-]+?)(?:[ \t]{2,}|[ \t]*$)/m]),
+    fo:nm([/FIRST OFFICER[ \t]*:[ \t]*([A-Z][A-Z .'-]+?)[ \t]*$/m,/\bFO(?:[ \t]*1)?[ \t]*:[ \t]*([A-Z][A-Z .'-]+?)[ \t]*$/m]),
+    dsp:nm([/DISPATCHER[ \t]*:[ \t]*([A-Z][^\n]+?)[ \t]*$/m,/\bDISP:[ \t]*([A-Z][^\n]+?)(?:[ \t]{2,}|$)/m])};
+}
+/*PACK_END*/
+
 /* ---------- module content: Departure and Jumpseat ---------- */
 /* Departure / Arrival Briefing content, transcribed from the DEP AND ARR BRIEFINGS cards. */
 const DEP_PF=['Hotspots of the planned taxi route','Stop margin for RTO','EOSID','Return / diversion considerations','Special operations','Non-standard operation'];
@@ -1487,7 +1589,7 @@ const LITE=new Set(['jmp','pof','brf','kt','lim','mem']);
 function normTab(t){if(t==='gf')return 'pof';if(t==='dep'||t==='arr'){setBrf(t);return 'brf'}return TABS.some(x=>x[0]===t)?t:'dsp'}
 
 /* ---------- state ---------- */
-const newSec=()=>({v:{},c:{'req.rvsm':true,'req.pbn':true},src:{},tem:[],tem2:[],nt:null,fltbl:null});
+const newSec=()=>({v:{},c:{'req.rvsm':true,'req.pbn':true},src:{},tem:[],tem2:[],nt:null,fltbl:null,pkg:null});
 const newTrip=()=>({v:{},c:{}});
 const EX0={flt:'ABC123',dom:'DOM',date:'2026-09-22',reg:'HZ-XXX',ceoneo:'CEO',acft:'A320-214',dep_icao:'OEJN',dep_iata:'JED',dest_icao:'OETB',dest_iata:'TUU',alt_icao:'OEMA',alt_iata:'MED',etd:'07:25',eta:'08:55',ftime:'1:11',pax:'151',
  route:'DCT MIGDA L677 WEJ V54 TBK DCT',altroute:'DCT TBK V54 WEJ M872 BOVET',wind_dir:'TL',wind:'11',isa:'10',grd:'481',air:'469',ci:'20',fl:'340',temp:'-42',toc:'0:27',shear_v:'3',shear_w:'MIGDA',shear_ph:'CLB',shear_ete:'0:12',
@@ -1986,7 +2088,8 @@ function tafRelevant(raw,day,hour){
     if(s.type==='Baseline')return true;
     if(!s.from||!s.to)return true;
     const f=norm(s.from),t=norm(s.to);
-    return ref>=f&&ref<t
+    /* a BECMG is a lasting change: once it has started it still applies after its own period ends */
+    return ref>=f&&(ref<t||s.type==='BECMG')
   });
   if(hits.length<=1&&hits[0]&&hits[0].type==='Baseline'&&segs.length===1)return null;
   return hits.map(s=>{
@@ -2004,9 +2107,9 @@ function wxRefTime(kind,v){
   if(kind!=='dep'&&v.etd&&v.eta&&hours(v.eta)<hours(v.etd))day=day0+1; // arrival/alt after local midnight
   return {day,hour:Math.floor(hm)}
 }
-function applyTempoExtract(kind){
+function applyTempoExtract(kind,sx){
   /* pure: fills s.v['wx_'+kind+'_tempo'] and returns a short status, without rendering/saving */
-  const s=S(),v=s.v,raw=v['wx_'+kind+'_taf'];
+  const s=sx||S(),v=s.v,raw=v['wx_'+kind+'_taf'];
   if(!raw)return {ok:false,msg:'No TAF in the '+kind.toUpperCase()+' field yet. Download or paste it first.'};
   const rt=wxRefTime(kind,v);
   if(!rt)return {ok:false,msg:'Set the sector date and '+(kind==='dep'?'ETD':'ETA')+' first, so the relevant period can be worked out.'};
@@ -2126,13 +2229,154 @@ async function wxDownload(kind){
   }
 }
 
+/* ---------- attention card ----------
+   Condenses the sector into what needs a second look. Red = check first, amber = review. It reads the same
+   fields the sections show, so it follows every edit and download. It never says a flight is fine: what
+   was not found, or not checked, is listed as such.
+   Weather red: visibility below 1,500 m, ceiling below 500 ft or freezing fog, in the METAR or in a TAF
+   period within 1 h of the time at that airport. Weather amber: the marginal limits of wxMarg.
+   Underload amber: below 500 kg. */
+const ATT_VIS=1500,ATT_CEIL=500,ATT_UNDER=500;
+const attZ=ms=>{const d=new Date(ms);return pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+'Z'};
+/* day-of-month + hour + minute -> time, in the month that puts it closest to the flight */
+function attMs(d,h,mi,base){const b=new Date(base);let r=null;[-1,0,1].forEach(o=>{const t=Date.UTC(b.getUTCFullYear(),b.getUTCMonth()+o,d,h,mi);if(new Date(t).getUTCDate()!==(h===24?new Date(t).getUTCDate():d))return;if(r===null||Math.abs(t-base)<Math.abs(r-base))r=t});return r}
+const attDhm=(x,base)=>/^\d{6}$/.test(x||'')?attMs(+x.slice(0,2),+x.slice(2,4),+x.slice(4),base):null;
+function attSev(t){
+  const vis=wxMinVis(t),cl=wxMinCeil(t),fz=/\bFZFG\b/i.test(t),why=[];
+  if(fz)why.push('freezing fog');
+  if(vis!=null&&vis<=5000)why.push('visibility '+n0(vis)+' m');
+  if(cl&&cl.ft<1500)why.push('ceiling '+n0(cl.ft)+' ft');
+  return {l:fz||(vis!=null&&vis<ATT_VIS)||(cl&&cl.ft<ATT_CEIL)?2:why.length?1:0,why};
+}
+/* weather of one airport around the time we are there */
+function attWx(v,k,at){
+  const H=3600000,mt=v['wx_'+k+'_metar'],tf=v['wx_'+k+'_taf'],li=[],r={l:0,why:[],li,none:!mt&&!tf,gap:''};
+  const take=(t,line)=>{const a=attSev(t);if(!a.l)return;li.push(line);if(a.l>r.l){r.l=a.l;r.why=a.why}};
+  if(tf&&at!=null){
+    const segs=tafParse(tf),b=segs[0],ms=x=>x?attMs(x.d,x.h,0,at):null;
+    if(!b.from||!b.to)r.gap='The TAF validity could not be read';
+    else if(at<ms(b.from)||at>ms(b.to))r.gap='The TAF does not cover '+attZ(at);
+    segs.forEach(g=>{const f=ms(g.from),t=ms(g.to);
+      if(g.type!=='Baseline'&&f!=null&&t!=null&&!(f<=at+H&&(t>=at-H||g.type==='BECMG')))return;
+      const rng=g.type!=='Baseline'&&g.from&&g.to?' '+pad(g.from.d)+'/'+pad(g.from.h)+'Z to '+pad(g.to.d)+'/'+pad(g.to.h)+'Z':'';
+      take(g.text,(g.type==='Baseline'?'TAF':g.type)+rng+': '+g.text)});
+  }else if(tf)take(tf,tf);
+  if(mt)take(mt.replace(/\b(TEMPO|BECMG)\b.*$/,''),'Latest report: '+mt);
+  if(r.l&&mt&&!li.some(x=>/^Latest/.test(x)))li.push('Latest report: '+mt);
+  return r;
+}
+function attCheck(i){
+  const s=state.secs[i],v=s.v,pk=s.pkg||{},red=[],amb=[],info=[],miss=[],not=[],H=3600000;
+  const add=(a,t,when,sec,li)=>a.push({t,when:when||'',sec,li:(li||[]).filter(Boolean)});
+  const w=ntCore(v,'dep'),a=ntCore(v,'arr'),etd=w?w[0]:null,eta=a?a[0]:null;
+  const ft=hours(v.ftime),altH=hours(v.alt_time),off=eta!=null&&ft!=null?eta-ft*H:etd;
+  const nm=k=>v[k+'_iata']||v[k+'_icao']||'';
+  /* the documents must be for the same flight */
+  const mm=[],LBL={wx:'Weather',ntm:'NOTAM',atc:'ATC flight plan'},dd=etd!=null?new Date(etd):null,std=dd?pad(dd.getUTCDate())+pad(dd.getUTCHours())+pad(dd.getUTCMinutes()):'';
+  const heads=(pk.heads||[]).slice();if(s.nt&&s.nt.dep&&!heads.some(h=>h.k==='ntm'))heads.push({k:'ntm',flt:s.nt.flt,dep:s.nt.dep,dest:s.nt.dest,std:'',etd:''});
+  heads.forEach(h=>{const x=[];
+    if(h.dep!==v.dep_icao||h.dest!==v.dest_icao)x.push('route '+h.dep+' to '+h.dest);
+    if(h.flt&&v.flt&&h.flt!==v.flt)x.push('flight '+h.flt);
+    if(h.std&&std&&h.std!==std)x.push('departure '+h.std.slice(0,2)+'/'+h.std.slice(2)+'Z');
+    if(x.length)mm.push(LBL[h.k]+': '+x.join(', '))});
+  if(pk.reg&&v.reg&&pk.reg!==v.reg)mm.push('ATC flight plan: aircraft '+pk.reg);
+  if(mm.length)add(red,'Documents do not match this sector','Documents','dsp.info',['This sector: '+[v.flt,v.dep_icao+' to '+v.dest_icao,v.reg].filter(Boolean).join(', ')].concat(mm));
+  const rev=heads.find(h=>h.etd&&h.std&&h.etd!==h.std);if(rev)add(amb,'Departure time revised','Documents','dsp.info',['STD '+rev.std.slice(2)+'Z, ETD '+rev.etd.slice(2)+'Z','The times below use the ETD field of this sector']);
+  /* technical */
+  const mel=[1,2,3].map(n=>[v['mel'+n+'_ref'],v['mel'+n+'_cat']?'CAT '+v['mel'+n+'_cat']:'',v['mel'+n+'_title'],v['mel'+n+'_o']==='Y'?'(O) procedure':''].filter(Boolean).join(' ')).filter(Boolean);
+  if(mel.length&&!s.c['mel.no'])add(amb,mel.length+' MEL / CDL item'+(mel.length>1?'s':''),'Aircraft','dsp.info',mel);
+  else if(s.c['mel.no'])info.push('MEL / CDL: none on the OFP');else miss.push('MEL / CDL status');
+  if(v.oeb_sel)add(v.oeb==='Red'?red:amb,'OEB '+v.oeb_sel+(v.oeb==='Red'?' (red)':''),'Aircraft','dsp.info',[v.oeb_n,'ECAM entry: '+(v.oeb_ecam||'not recorded')]);
+  /* mass and fuel */
+  const lc=loadCalc(s),over=[];
+  if(lc.mT!=null&&lc.mT<0)over.push('T/O mass over the limit by '+n0(-lc.mT)+' kg');
+  if(lc.mL!=null&&lc.mL<0)over.push('LDG mass over the limit by '+n0(-lc.mL)+' kg');
+  if(lc.zfm!=null&&lc.maxZfm!=null&&lc.zfm>lc.maxZfm)over.push('ZF mass over the limit by '+n0(lc.zfm-lc.maxZfm)+' kg');
+  if(over.length)add(red,'Mass limit exceeded','Load','dsp.load',over);
+  else if(lc.under!=null&&lc.under<ATT_UNDER)add(amb,'Underload only '+n0(lc.under)+' kg','Load','dsp.load',['Limited by '+lc.by+' mass','Little room for more fuel or payload']);
+  else if(lc.under!=null)info.push('Underload '+n0(lc.under)+' kg');else miss.push('Mass limits');
+  const min=num(v.lf_planned);if(lc.crewTotal!=null&&min!=null&&lc.crewTotal<min)add(red,'Total fuel below the OFP minimum','Fuel','dsp.fuel',['Decided '+n0(lc.crewTotal)+' kg, minimum required '+n0(min)+' kg']);
+  const pob=num(pk.pob),pax=num(v.pax);
+  if(pob!=null&&pax!=null&&pob<pax+3)add(amb,'Persons on board: check the ATC flight plan','Documents','dsp.info',['ATC flight plan: '+n0(pob)+' persons','OFP: '+n0(pax)+' passengers','That does not leave room for the whole crew']);
+  /* weather */
+  [['dep','dep','Departure',etd],['arr','dest','Arrival',eta],['alt','alt','Alternate',eta!=null?eta+(altH!=null?altH:1)*H:null]].forEach(([k,ic,lbl,at])=>{
+    if(!v[ic+'_icao'])return;
+    const x=attWx(v,k,at),n=nm(ic);
+    if(x.none){miss.push('METAR and TAF for '+v[ic+'_icao']);return}
+    if(!v['wx_'+k+'_taf'])miss.push('TAF for '+v[ic+'_icao']);if(!v['wx_'+k+'_metar'])miss.push('METAR for '+v[ic+'_icao']);
+    if(x.l===2&&k==='dep'&&pk.toaltSeen)x.li.push(pk.toalt?'Take-off alternate on the OFP: '+pk.toalt:'No take-off alternate is printed on the OFP');
+    if(x.l)add(x.l===2?red:amb,n+': '+x.why.join(', '),lbl,'dsp.wx',x.li);
+    if(x.gap)add(amb,n+': check the TAF period',lbl,'dsp.wx',[x.gap]);
+    if(!x.l&&!x.gap&&at!=null)info.push(v[ic+'_icao']+' weather within the limits of this card at '+attZ(at));
+    const sn=(pk.snow||[]).find(y=>y.icao===v[ic+'_icao']);if(sn)add(amb,n+': SNOWTAM issued',lbl,'dsp.wx',[sn.txt]);
+  });
+  const sh=num(v.shear_v);if(sh!=null&&sh>=6)add(amb,'Max shear '+v.shear_v+(v.shear_w?' at '+v.shear_w:''),SHEAR_PH[v.shear_ph]?SHEAR_PH[v.shear_ph].toLowerCase():'Route','dsp.route',[v.shear_ete?'ETE '+eteFmt(v.shear_ete):'']);
+  /* SIGMET against the time in that FIR */
+  const eet=pk.eet||[],firIn=f=>{const j=eet.findIndex(e=>e.f===f);return j<0||off==null?null:{from:off+eet[j].m*60000,to:j+1<eet.length?off+eet[j+1].m*60000:(eta!=null?eta:off+eet[j].m*60000+H)}};
+  (pk.sig||[]).forEach(g=>{const t=firIn(g.fir)||(etd!=null&&eta!=null?{from:etd,to:eta}:null),f=attDhm(g.from,etd||0),to=attDhm(g.to,etd||0),M=30*60000;
+    const hit=!t||f==null||to==null||(f<=t.to+M&&to>=t.from-M),when=t?'In '+g.fir+' from about '+attZ(t.from)+' to '+attZ(t.to):'';
+    if(hit)add(amb,'SIGMET '+g.fir,t?attZ(t.from):'Route','dsp.route',[g.txt,when]);
+    else info.push('SIGMET '+g.fir+' is valid '+attZ(f)+' to '+attZ(to)+'. You are there from about '+attZ(t.from)+' to '+attZ(t.to))});
+  /* NOTAMs in force while we are there */
+  if(!s.nt||!s.nt.secs||!s.nt.secs.length)miss.push('NOTAMs');
+  else{
+    if(pk.ntTotal&&pk.ntRead!==pk.ntTotal)add(red,'Not every NOTAM was read','NOTAM','dsp.notam',['The package says '+pk.ntTotal+', the app read '+pk.ntRead,'Use the original NOTAM pages']);
+    const line=it=>{const tr=ntTr(it);return it.id.split('/')[0]+': '+tr.text+(tr.when?'\nValid: '+tr.when:'')},fir=[],gps=[],nav=[];
+    const toks=String(v.route||'').toUpperCase().split(/\s+/).map(t=>t.split('/')[0]),awy=[...new Set(toks.filter(t=>/^[A-Z]{1,2}\d{1,4}$/.test(t)))],fix=[...new Set(toks.filter(t=>/^[A-Z]{2,5}$/.test(t)&&t!=='DCT'))];
+    const has=(t,x)=>new RegExp('(^|[^A-Z0-9])'+x+'(?![A-Z0-9])').test(t);
+    s.nt.secs.forEach(sc=>{
+      const dest=sc.icao===v.dest_icao&&sc.key==='arr',dep=sc.icao===v.dep_icao&&sc.key==='dep',alt=sc.icao===v.alt_icao&&sc.key==='alt',key=sc.key;
+      if(!dest&&!dep&&!alt&&key!=='fir')return;
+      const on=sc.items.filter(it=>{const x=ntVal(it,key,v);return !x||x.c!=='na'});
+      if(key==='fir'){on.forEach(it=>{const t=String(it.e||'').toUpperCase(),q=String(it.q||''),sub=q.slice(1,3),L='FIR '+sc.icao+' '+line(it);
+          if(sub==='GW'||sub==='GA'||/\bGPS\b|\bGNSS\b/.test(t)&&/LOS[ST]|LOSES|JAM|INTERFER|SPOOF|NOT BE RECEIVED|UNRELIABLE/.test(t)){const e=firIn(sc.icao);gps.push((e?'From about '+attZ(e.from)+'. ':'')+L);return}
+          if(ntTr(it).lvl<2)return;
+          if(sub[0]==='N'&&/^A[SUW]$/.test(q.slice(3,5))){const f=fix.filter(x=>x.length===3&&has(t,x));if(f.length)nav.push({f:f[0],L});return}
+          if(awy.some(x=>has(t,x))||fix.filter(x=>has(t,x)).length>1)fir.push(L)});return}
+      const lbl=dep?'Departure':dest?'Arrival':'Alternate',n=dep?nm('dep'):dest?nm('dest'):nm('alt'),top=on.filter(it=>ntTr(it).lvl>=3);
+      const rwy=rwyNorm(dep?v.wx_dep_rwy:dest?(v.wx_arr_rwy||pk.rwy):v.wx_alt_rwy)||'';
+      const closed=top.filter(it=>/^Q?MRLC/.test(String(it.q||'').replace(/^Q/,''))||/\bRWY\s[^.]*\bCLSD\b/.test(String(it.e||'').toUpperCase())&&String(it.q||'').slice(1,3)==='MR');
+      const mine=top.filter(it=>closed.indexOf(it)<0&&rwy&&has(String(it.e||'').toUpperCase(),rwy)),rest=top.filter(it=>closed.indexOf(it)<0&&mine.indexOf(it)<0);
+      const now=a=>a.some(it=>{const x=ntVal(it,key,v);return !x||x.c==='red'});
+      if(closed.length)add(alt||!now(closed)?amb:red,n+': runway closed'+(now(closed)?'':' within 1 h of your time'),lbl,'dsp.notam',closed.map(line));
+      if(mine.length)add(alt||!now(mine)?amb:red,n+' RWY '+rwy+': '+[...new Set(mine.map(it=>ntShort(it)))].join(', '),lbl,'dsp.notam',mine.map(line).concat(dest&&!v.wx_arr_rwy&&pk.rwy?['The OFP is planned to RWY '+pk.rwy+(pk.appr?', approach '+pk.appr:'')]:[]));
+      if(rest.length)add(amb,n+': '+rest.length+(mine.length||closed.length?' more':'')+' NOTAM'+(rest.length>1?'s':'')+' to check first',lbl,'dsp.notam',rest.map(line));
+      if(!top.length)info.push(sc.icao+': no “Check first” NOTAM in force at that time');
+    });
+    if(gps.length)add(amb,'GPS signal loss reported on the route','Route','dsp.notam',gps);
+    if(nav.length)add(amb,'Navaid on your route out of service: '+[...new Set(nav.map(x=>x.f))].join(', '),'Route','dsp.notam',nav.map(x=>x.L));
+    if(fir.length)add(amb,fir.length+' en-route NOTAM'+(fir.length>1?'s name':' names')+' your route','Route','dsp.notam',fir);
+  }
+  if(pk.full&&!crewOf(i))miss.push('Crew names (they stay on the device that imported the package)');
+  if(pk.wxBad)miss.push('Weather pages: the two columns could not be separated');
+  if((pk.sigwx||[]).length)not.push('Significant weather charts: look at PDF page'+(pk.sigwx.length>1?'s ':' ')+pk.sigwx.join(' and '));
+  else not.push('Significant weather charts');
+  if(s.nt&&s.nt.secs&&s.nt.secs.some(x=>x.key==='alt'&&x.icao!==v.alt_icao))not.push('En-route (ETP) airports: weather and NOTAMs');
+  not.push('En-route NOTAMs that do not name your route');
+  return {red,amb,info,miss,not};
+}
+const ATT_OPEN=new Set();
+function attHTML(i){
+  const s=state.secs[i],v=s.v,A=attCheck(i),c=crewOf(i)||{},pk=s.pkg||{},lc=loadCalc(s);
+  const cell=(l,x)=>x?`<div><span>${l}</span>${esc(x)}</div>`:'';
+  const top=cell('Captain',c.pic)+cell('First officer',c.fo)+cell('Dispatcher',c.dsp)+cell('PAX',[v.pax,pk.pax].filter(Boolean).join(' | '))+cell('MEL / CDL',s.c['mel.no']?'None':melText(s))+cell('Total fuel',lc.total!=null?n0(num(v.ofp_ramp)!=null&&lc.crewTotal==null?num(v.ofp_ramp):lc.total)+' kg':'');
+  const item=(x,cl)=>`<details class="att-i ${cl}" data-att="${esc(cl+x.t)}"${ATT_OPEN.has(i+cl+x.t)?' open':''}><summary><b>${esc(x.t)}</b><span>${esc(x.when)}</span></summary><ul>${x.li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><div class="row"><button type="button" class="btn sm" data-act="att-go" data-k="${x.sec}">Open section</button></div></details>`;
+  const list=(t,a,cl)=>a.length?item({t,when:String(a.length),li:a,sec:cl==='m'?'dsp.info':'dsp.wx'},cl).replace(/<div class="row">[\s\S]*?<\/div>/,''):'';
+  return `<h2>Attention</h2><div class="att-top">${top}</div>`+
+   `<p class="att-g r">Check first</p>`+(A.red.length?A.red.map(x=>item(x,'r')).join(''):'<p class="note">No red item found in what the app could read.</p>')+
+   `<p class="att-g a">Review</p>`+(A.amb.length?A.amb.map(x=>item(x,'a')).join(''):'<p class="note">No amber item found in what the app could read.</p>')+
+   `<p class="att-g">Coverage</p>`+list('Not found, check the documents',A.miss,'a m')+list('Not checked by the app',A.not,'')+list('Checked, not flagged',A.info,'')+
+   '<p class="note">A reading aid, not a release. Colours are the app’s own limits: weather red below 1,500 m or 500 ft or with freezing fog, underload amber below 500 kg. Review everything against the source documents.</p>';
+}
+function renderAtt(){const e=$('#attOut');if(!e)return;const v=S().v,on=!!(v.dep_icao&&v.dest_icao);e.hidden=!on;const h=on?attHTML(state.sec):'';if(e._h!==h){e._h=h;e.innerHTML=h}}
+
 /* ---------- views ---------- */
 /* a "Minimize" button at the end of every Dispatch section — same action as the section's own chevron,
    just easier to reach after reading through a long section without scrolling back up */
 const minBtn='<div class="row"><button class="btn ghost" type="button" data-act="collapse-sec">Minimize ▲</button></div>';
 function dspHTML(){applyClrSuggest(S());
-  const imp=`<section class="imp"><h2>Import OFP</h2><p class="lead">Drop the Mission Plus OFP PDF. The Computer Flight Plan page (page 3) is read first and fills this sector. Drop several PDFs to fill consecutive sectors, oldest departure first. The NOTAM PDF goes in the same box: it is matched to the sector with the same route. Files stay in your browser.</p>
-   <label class="drop" id="drop" for="pdfIn"><strong>Choose OFP or NOTAM PDFs (up to 4)</strong><span>or drop the files here</span></label><input class="sr" type="file" id="pdfIn" data-imp="1" accept="application/pdf,.pdf" multiple>
+  const imp=`<section class="imp"><h2>Import OFP</h2><p class="lead">Drop the full flight package from Mission Plus (one PDF with the flight plan, weather and NOTAMs) and everything fills in one step. A separate OFP or NOTAM PDF still works. The Computer Flight Plan page is read first and fills this sector. Drop several PDFs to fill consecutive sectors, oldest departure first. The NOTAM PDF goes in the same box: it is matched to the sector with the same route. Files stay in your browser.</p>
+   <label class="drop" id="drop" for="pdfIn"><strong>Choose the flight package, OFP or NOTAM PDFs (up to 4)</strong><span>or drop the files here</span></label><input class="sr" type="file" id="pdfIn" data-imp="1" accept="application/pdf,.pdf" multiple>
    <details class="paste" id="paste"><summary>Or paste the OFP text</summary><div class="inner"><textarea id="pasteTxt" rows="6" placeholder="Paste the text of the OFP here"></textarea><button class="btn" type="button" data-act="extract">Extract fields</button></div></details>
    <div class="status${state.impWarn?' warn':''}" id="impStatus" role="status">${state.impMsg||''}</div>
    <details class="rawbox" id="rawBox"${state.raw[state.sec]?'':' hidden'}><summary>Text read from the PDF (use it to tune the import)</summary><div class="inner"><pre class="sum" id="rawTxt" style="width:100%">${esc((state.raw[state.sec]||'').slice(0,24000))}</pre><button class="btn" type="button" data-act="copyraw">Copy text</button></div></details></section>`;
@@ -2208,7 +2452,7 @@ function dspHTML(){applyClrSuggest(S());
    <div class="out" id="tankOut"></div>
    <div class="chks">${['Tankering economics confirmed with Dispatch and the fuel policy (price difference against burn penalty)','Landing performance at the destination checked for the extra weight: runway condition, brake cooling, go-around climb','Take-off performance rechecked at the higher T/O mass: runway, obstacles, climb gradient','Return-leg fuel plan and any uplift at the outstation agreed with Dispatch'].map((t,i)=>chk('dsp.tank.'+i,t)).join('')}</div>`+minBtn;
   const req=`${tgs('Requirements for this flight',[['req.er','Extended range'],['req.rvsm','RVSM'],['req.pbn','PBN'],['req.nr','Narrow RWY'],['req.spa','Simultaneous parallel approach'],['req.pic','PIC is pilot flying']])}`+minBtn;
-  return `<div class="mhead"><h1>Dispatch Briefing</h1><p class="lead">The sequence of the Dispatch Briefing form: technical condition of the aircraft, route planning, weather, NOTAM, load, fuel, company operational requirements, and last your suggested clearance. Sector ${state.sec+1} is open; change sector with the chips above.</p></div>`+imp+
+  return `<div class="mhead"><h1>Dispatch Briefing</h1><p class="lead">The sequence of the Dispatch Briefing form: technical condition of the aircraft, route planning, weather, NOTAM, load, fuel, company operational requirements, and last your suggested clearance. Sector ${state.sec+1} is open; change sector with the chips above.</p></div><section class="att" id="attOut" aria-label="Attention" hidden></section>`+imp+
    sec('Flight information / technical condition of the aircraft',info,'fields','dsp.info')+sec('Route planning',route,'fields','dsp.route')+sec('Weather',wxb,'fields','dsp.wx')+sec('NOTAM',ntm,'nt','dsp.notam')+sec('Load',loadBlk,'fields','dsp.load')+sec('Fuel',fuelBlk,'fields','dsp.fuel')+sec('Company operational requirements',req,'checks','dsp.req')+sec('Suggested clearance',clr,'fields','dsp.clr')+
    `<section class="sumbox"><div class="sumhead"><h2>Summary</h2><button class="btn sm" type="button" data-act="sum-expand" aria-label="Expand summary to full screen">Expand ⤢</button><button class="sumx" type="button" data-act="sum-close" aria-label="Close full screen">✕</button>${sumSecHTML()}</div><pre class="sum" data-sum="dsp"></pre><div class="row sumfoot"><button class="btn primary" type="button" data-act="copy" data-mod="dsp">Copy summary</button><span class="sumfs" role="group" aria-label="Summary text size"><button class="btn sm" type="button" data-act="sum-font" data-d="-1" aria-label="Smaller text" title="Smaller text"><span class="a-sm">A</span></button><button class="btn sm" type="button" data-act="sum-font" data-d="1" aria-label="Larger text" title="Larger text"><span class="a-lg">A</span></button></span></div></section>`;
 }
@@ -2233,6 +2477,7 @@ function cabInHTML(){
   const ta=(id,k,lab,val,rows)=>`<div class="fld"><label for="${id}"><span class="fl">${lab}</span></label><textarea id="${id}" data-tv="${k}" rows="${rows}">${esc(val)}</textarea></div>`;
   return `<p class="note">Registration, MEL, total PAX, flight times, tankering and weather come from Dispatch automatically. Enter only what is below.</p>
    <h3 class="blk">1 · Cabin crew info</h3>
+   ${xrows((i,s)=>{const c=crewOf(i);return c?`<div class="gr c2">${xcalc('Captain (from the package)',c.pic)}${xcalc('First officer (from the package)',c.fo)}</div>`:'<p class="xnote">Captain and first officer appear here after the flight package is imported on this device.</p>'})}
    <div class="gr c2">${tfld('names','Names and positions',{area:1,ph:'CM1, CM2, SCCM, cabin crew and their positions'})}${tfld('crewnote','Cabin crew in training or under check',{area:1,ph:'Name and position, or none'})}${tfld('reptime','Reporting time',{ph:'hh:mm'})}</div>
    <h3 class="blk">2 · Aircraft status</h3>`+
    xrows((i,s)=>`<div class="gr c2">${xcalc('Registration',s.v.reg)}${xcalc('MEL / CDL (from Dispatch)',melText(s))}${xfld(i,'cab_melnote','Cabin reports (if any)',{ph:'Leave blank if none',cls:'w2'})}</div>`)+
@@ -2262,6 +2507,7 @@ function sumCab(){
   L.push('How to conduct it: be objective and specific.');
   L.push('');L.push(ttl('1. CABIN CREW INFO'));
   L.push('  Fit for duty and documents?');
+  {const seen=new Set();A.forEach(i=>{const c=crewOf(i);if(!c)return;const t=[c.pic?'Captain '+c.pic:'',c.fo?'First officer '+c.fo:''].filter(Boolean).join(', ');if(t&&!seen.has(t)){seen.add(t);L.push('  Cockpit crew: '+t)}})}
   L.push('  Names and positions: '+(one(T.v.names)||'not entered'));
   L.push('  Reporting time: '+(one(T.v.reptime)||'not entered'));
   L.push('  Cabin crew in training: '+(one(T.v.crewnote)||'not entered'));
@@ -3038,16 +3284,18 @@ function modHTML(mod){
 /* ---------- summaries ---------- */
 /* The Dispatch summary marks its section titles and any marginal-weather lines with invisible control
    characters. On screen they become bold cyan / amber; "Copy summary" strips them, so pasted text is plain. */
-const ttl=t=>'\u0001'+t+'\u0002',amb=t=>'\u0003'+t+'\u0004',bld=t=>'\u0005'+t+'\u0006';
+const redT=t=>'\u000e'+t+'\u000f',ttl=t=>'\u0001'+t+'\u0002',amb=t=>'\u0003'+t+'\u0004',bld=t=>'\u0005'+t+'\u0006';
 const SHEAR_PH={CLB:'CLIMB',CRZ:'CRUISE',DES:'DESCENT'};
 /* max shear: value always bold, amber at 6 or more; waypoint and phase of flight */
 const shearTxt=v=>{if(!v.shear_v)return '';const n=num(v.shear_v);return bld(n!=null&&n>=6?amb(v.shear_v):v.shear_v)+(v.shear_w?' at '+v.shear_w:'')+(SHEAR_PH[v.shear_ph]?' in '+SHEAR_PH[v.shear_ph]:'')+(v.shear_ete?' (ETE: '+eteFmt(v.shear_ete)+')':'')};
 const eteFmt=t=>{const m=String(t).trim().match(/^(\d{1,2})[:h.]?(\d{2})$/);return m?pad(m[1])+':'+m[2]:String(t).trim()};
-const sumPlain=s=>String(s).replace(/[\u0001-\u0006]/g,'');
-const sumHTML=s=>esc(s).replace(/\u0001([\s\S]*?)\u0002/g,'<b class="sh">$1</b>').replace(/\u0003([\s\S]*?)\u0004/g,'<span class="sw">$1</span>').replace(/\u0005([\s\S]*?)\u0006/g,'<b class="sb">$1</b>');
+const sumPlain=s=>String(s).replace(/[\u0001-\u0006\u000e\u000f]/g,'');
+const sumHTML=s=>esc(s).replace(/\u0001([\s\S]*?)\u0002/g,'<b class="sh">$1</b>').replace(/\u0003([\s\S]*?)\u0004/g,'<span class="sw">$1</span>').replace(/\u0005([\s\S]*?)\u0006/g,'<b class="sb">$1</b>').replace(/\u000e([\s\S]*?)\u000f/g,'<b class="sr2">$1</b>');
 function sumDsp(i){
   const s=state.secs[i],v=s.v,c=s.c,L=[];const add=(l,x)=>{if(x)L.push(l+': '+x)};
   L.push(ttl(`DISPATCH BRIEFING | SECTOR ${i+1} | ${v.flt||'---'} ${(v.dep_icao||'----')}-${(v.dest_icao||'----')} ${fmtDate(v.date)}`.trim()));
+  {const cr=crewOf(i);if(cr){add('Captain',cr.pic);add('First officer',cr.fo);add('Dispatcher',cr.dsp)}}
+  if(v.dep_icao&&v.dest_icao){const A=attCheck(i);if(A.red.length||A.amb.length){L.push('');L.push(ttl('ATTENTION'));A.red.forEach(x=>L.push(redT('  CHECK: '+x.t)));A.amb.forEach(x=>L.push(amb('  Review: '+x.t)));L.push('')}}
   /* order: aircraft, type, MEL/CDL, OEB, ETD/ETA, flight time, alternate, alternate flight time */
   add('Aircraft',[v.reg,v.acft].filter(Boolean).join(' '));
   add('Type',v.ceoneo);
@@ -3233,6 +3481,7 @@ function refreshLive(){
   const lo=$('#loadOut');if(lo)lo.innerHTML=loadPanelHTML(i);
   const to=$('#tankOut');if(to)to.innerHTML=tankHTML(i);
   const fo=$('#fltblOut');if(fo)fo.innerHTML=fltblHTML(s);
+  renderAtt();
   const dd=$('#deriveDsp');if(dd)dd.innerHTML=deriveHTML(s);
   $$('[data-derive]').forEach(e=>{e.innerHTML=deriveHTML(s)});
   $$('.sec').forEach(el=>{const b=el.querySelector('.scount'),mode=el.dataset.count;let d=0,n=0;
@@ -3256,12 +3505,15 @@ function readPdf(file){
   window.pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdf.worker.min.js';
   return file.arrayBuffer().then(buf=>window.pdfjsLib.getDocument({data:buf}).promise).then(pdf=>{
     const pages=[];for(let p=1;p<=pdf.numPages;p++)pages.push(p);
-    return pages.reduce((chain,p)=>chain.then(acc=>pdf.getPage(p).then(pg=>pg.getTextContent()).then(tc=>{
+    return pages.reduce((chain,p)=>chain.then(acc=>pdf.getPage(p).then(pg=>pg.getTextContent().then(tc=>({pg,tc}))).then(({pg,tc})=>{
       const items=tc.items.filter(i=>i.str&&i.str.trim()!=='').map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],w:i.width||0}));
       items.sort((a,b)=>b.y-a.y||a.x-b.x);
-      const lines=[];let cur=null;items.forEach(it=>{if(!cur||Math.abs(cur.y-it.y)>2.5){cur={y:it.y,p:[]};lines.push(cur)}cur.p.push(it)});
-      lines.forEach(l=>l.p.sort((a,b)=>a.x-b.x));
-      acc.push('=== PAGE '+p+' ===\n'+lines.map(l=>joinParts(l.p)).join('\n'));return acc})),Promise.resolve([])).then(a=>a.join('\n'));
+      const rows=its=>{const lines=[];let cur=null;its.forEach(it=>{if(!cur||Math.abs(cur.y-it.y)>2.5){cur={y:it.y,p:[]};lines.push(cur)}cur.p.push(it)});
+        lines.forEach(l=>l.p.sort((a,b)=>a.x-b.x));return lines.map(l=>joinParts(l.p)).join('\n')};
+      /* the weather part is printed two pages side by side: read the left half, then the right half, so the
+         reports of two airports never end up on the same line */
+      const vb=pg.view,mid=(vb[0]+vb[2])/2,wide=vb[2]-vb[0]>vb[3]-vb[1]&&items.some(i=>/WX for flight|WX Page \d+ of/i.test(i.s))&&!items.some(i=>i.x<mid-2&&i.x+i.w>mid+2);
+      acc.push('=== PAGE '+p+' ===\n'+(wide?rows(items.filter(i=>i.x<mid))+'\n'+rows(items.filter(i=>i.x>=mid)):rows(items)));return acc})),Promise.resolve([])).then(a=>a.join('\n'));
   });
 }
 const EXPECT=[['flt','Flight'],['date','Date'],['reg','Registration'],['dep_icao','From'],['dest_icao','To'],['alt_icao','Alternate'],['etd','ETD'],['eta','ETA'],['route','Route'],['lf_zfm','ZF mass'],['lf_tom','T/O mass'],['lf_ldm','LDG mass'],['lf_taxi','Taxi'],['lf_trip','Trip'],['lf_planned','Planned fuel'],['lf_pextra','Extra'],['lim_tom','Max T/O'],['lim_ldm','Max LDG']];
@@ -3314,8 +3566,48 @@ function applyParsed(idx,p,text){
      import's own list; a pilot's own manually-typed entry (no 'ofp' src tag) is left alone. */
   [1,2,3].forEach(n=>{['ref','cat'].forEach(f=>{const k='mel'+n+'_'+f;if(!(k in p.v)&&s.src[k]==='ofp'){delete s.v[k];delete s.src[k]}})});
   if(p.fltbl)s.fltbl=p.fltbl;
+  /* package data belongs to one flight: a new OFP always starts it again, and weather that came with the
+     previous package is dropped */
+  Object.keys(s.src).forEach(k=>{if(s.src[k]==='pkg'){delete s.v[k];delete s.src[k]}});
+  s.pkg=parseOfpExtra(text,'');
+  const cw=parseCrew(text);if(cw.pic||cw.fo||cw.dsp)crewDb[idx]=Object.assign({flt:s.v.flt||'',date:s.v.date||''},cw);else delete crewDb[idx];saveCrew();
   state.raw[idx]=text;
   applyClrSuggest(s);
+}
+function applyNotam(idx,p){
+  const s=state.secs[idx];
+  p.inc=(s.nt&&s.nt.flt===p.flt&&s.nt.inc)||{};
+  if(!s.v.flt&&p.flt)s.v.flt=p.flt;if(!s.v.dep_icao&&p.dep)s.v.dep_icao=p.dep;if(!s.v.dest_icao&&p.dest)s.v.dest_icao=p.dest;
+  s.nt=p;
+  /* the NOTAM briefing's airport header already lists that airport's active runways (e.g. "RWY 16C
+     16L 16R 34C 34L 34R") — feed them straight into the saved-runways reference, additively, so it
+     builds up on its own from every NOTAM import without the pilot having to type anything. */
+  p.secs.forEach(sc=>{if(sc.key!=='fir'&&sc.rwy)rwyDbAdd(sc.icao,rwyParseList(sc.rwy))});
+  return p.secs.reduce((a,sc)=>a+sc.items.length,0);
+}
+/* the rest of a full package, after its OFP has filled the sector. Returns message lines. */
+function applyPack(idx,k){
+  const s=state.secs[idx],v=s.v,out=[];
+  s.pkg=Object.assign(parseOfpExtra(k.ofp,k.atc),{full:true,sigwx:k.sigwx,sig:[],snow:[],heads:[packHead('wx',k.wx),packHead('ntm',k.ntm),packHead('atc',k.atc)].filter(Boolean)});
+  s.nt=k.ntm&&s.nt&&s.nt.flt===v.flt?s.nt:null;
+  if(k.ntm){const p=parseNotams(k.ntm),n=applyNotam(idx,p),t=k.ntm.match(/Total number of NOTAMs:\s*(\d+)/i);
+    s.pkg.ntRead=n;s.pkg.ntTotal=t?+t[1]:0;out.push('NOTAMs: '+n+' read'+(t?' of '+t[1]:'')+'.')}
+  else out.push('<b>No NOTAM pages in this PDF.</b>');
+  if(k.wx){const w=parseWxPack(k.wx),got=[];s.pkg.wxBad=w.bad;s.pkg.sig=w.sig;
+    [['dep','dep_icao'],['arr','dest_icao'],['alt','alt_icao']].forEach(([x,ik])=>{
+      const a=w.ap[v[ik]];if(!a)return;
+      if(a.snowtam)s.pkg.snow.push({icao:a.icao,txt:a.snowtam});
+      /* keep a report downloaded later than the package */
+      const old=v['wx_'+x+'_metar'],ot=String(old||'').match(new RegExp('\\b'+a.icao+'\\s+(\\d{2})(\\d{4})Z')),nt=(a.at||'').match(/^(\d{2})(\d{4})$/);
+      if(ot&&nt){const df=((+ot[1]-(+nt[1])+46)%31)-15;if(df>0&&df<=2||df===0&&ot[2]>nt[2]){got.push(a.icao+' (newer download kept)');return}}
+      ['metar','taf'].forEach(f=>{const key='wx_'+x+'_'+f;if(a[f]){v[key]=a[f];s.src[key]='pkg'}else{delete v[key];delete s.src[key]}});
+      ['t','tempo'].forEach(f=>{delete v['wx_'+x+'_'+f];delete s.src['wx_'+x+'_'+f]});
+      const dt=metarDayTime(a.metar);if(dt){v['wx_'+x+'_t']=dt;s.src['wx_'+x+'_t']='pkg'}
+      if(a.taf&&applyTempoExtract(x,s).ok)s.src['wx_'+x+'_tempo']='pkg';
+      if(a.metar||a.taf)got.push(a.icao)});
+    out.push(w.bad?'<b>The weather pages could not be read safely.</b> Download or paste the weather.':'Weather: '+(esc(got.join(', '))||'nothing found')+(w.at?', as of '+w.at+'Z':'')+'. SIGMET: '+w.sig.length+'.')}
+  else out.push('<b>No weather pages in this PDF.</b>');
+  return out;
 }
 const isNotam=t=>/NOTAMs for flight/i.test(t)||(/\|#\d+\|/.test(t)&&/\bNOTAM[NRC]\b/.test(t));
 function ntSector(p){
@@ -3327,26 +3619,23 @@ function ntSector(p){
 function importTexts(items){
   /* items: [{name,text}]; OFP and NOTAM PDFs are told apart by their content */
   const good=items.filter(x=>String(x.text||'').trim());
-  const nots=good.filter(x=>isNotam(x.text)).map(x=>({name:x.name,p:parseNotams(x.text)})).filter(x=>x.p.secs.length);
-  const parsed=good.filter(x=>!isNotam(x.text)).map(x=>({name:x.name,text:x.text,p:parseOFP(x.text)})).filter(x=>Object.keys(x.p.v).length);
+  /* a full package is split first; each part then goes through the same readers as the separate PDFs */
+  good.forEach(x=>{x.pack=splitPack(x.text)});
+  const nots=good.filter(x=>!x.pack&&isNotam(x.text)).map(x=>({name:x.name,p:parseNotams(x.text)})).filter(x=>x.p.secs.length);
+  const parsed=good.filter(x=>x.pack||!isNotam(x.text)).map(x=>{const t=x.pack?x.pack.ofp:x.text;return {name:x.name,text:t,pack:x.pack,p:parseOFP(t)}}).filter(x=>Object.keys(x.p.v).length);
   if(!parsed.length&&!nots.length){setMsg('No fields were recognised. Open “Text read from the PDF”, copy it, and send it to have the import tuned to your layout.',true);const t=items[0]&&items[0].text;if(t){state.raw[state.sec]=t;render()}return}
   if(state.example){const tab=state.tab,sec=state.sec;state=fresh(false);state.tab=tab;state.sec=sec}
   parsed.sort((a,b)=>((a.p.v.date||'')+(a.p.v.etd||'')).localeCompare((b.p.v.date||'')+(b.p.v.etd||'')));
   const msgs=[];let warn=false;
-  nots.forEach(x=>{const idx=ntSector(x.p),s=state.secs[idx];
-    x.p.inc=(s.nt&&s.nt.flt===x.p.flt&&s.nt.inc)||{};
-    if(!s.v.flt&&x.p.flt)s.v.flt=x.p.flt;if(!s.v.dep_icao&&x.p.dep)s.v.dep_icao=x.p.dep;if(!s.v.dest_icao&&x.p.dest)s.v.dest_icao=x.p.dest;
-    s.nt=x.p;x.idx=idx;
-    /* the NOTAM briefing's airport header already lists that airport's active runways (e.g. "RWY 16C
-       16L 16R 34C 34L 34R") — feed them straight into the saved-runways reference, additively, so it
-       builds up on its own from every NOTAM import without the pilot having to type anything. */
-    x.p.secs.forEach(sc=>{if(sc.key!=='fir'&&sc.rwy)rwyDbAdd(sc.icao,rwyParseList(sc.rwy))});
-    const n=x.p.secs.reduce((a,sc)=>a+sc.items.length,0);
+  nots.forEach(x=>{const idx=ntSector(x.p);x.idx=idx;
+    const n=applyNotam(idx,x.p);
     msgs.push('<span>NOTAMs, sector '+(idx+1)+': '+esc(x.p.flt||x.name)+' '+esc((x.p.dep||'?')+' → '+(x.p.dest||'?'))+', '+n+' NOTAMs read ('+x.p.secs.map(sc=>esc(sc.icao)+' '+sc.items.length).join(', ')+').</span>')});
   parsed.forEach((x,n)=>{const idx=state.sec+n;if(idx>3){msgs.push('<span>Skipped '+esc(x.name)+': only four sectors are available.</span>');warn=true;return}
     applyParsed(idx,x.p,x.text);
+    const extra=x.pack?applyPack(idx,x.pack):[];
     const miss=EXPECT.filter(e=>!x.p.v[e[0]]);
     msgs.push('<span>Sector '+(idx+1)+': '+esc(x.p.v.flt||x.name)+' '+esc((x.p.v.dep_icao||'?')+' → '+(x.p.v.dest_icao||'?'))+', '+Object.keys(x.p.v).length+' fields filled'+(x.p.page3?' from the Computer Flight Plan.':'. The Computer Flight Plan page was not found, so results may be incomplete.')+'</span>'+(miss.length?'<span class="miss">'+miss.map(e=>'<em>'+esc(e[1])+'</em>').join('')+'</span>':''));
+    extra.forEach(t=>msgs.push('<span>'+t+'</span>'));if(extra.some(t=>/^<b>/.test(t)))warn=true;
     const ml=x.p.mel;
     msgs.push('<span>MEL / CDL: '+(ml.length?esc(ml.slice(0,3).join(', '))+'. Add the title and (O) by hand.':x.p.c['mel.no']?'none on this OFP.':'nothing found on this OFP, check the Dispatch Release page.')+'</span>');
     if(ml.length>3)msgs.push('<span><b>More than three MEL / CDL items.</b> Not loaded: '+esc(ml.slice(3).join(', '))+'.</span>');
@@ -3396,6 +3685,7 @@ main.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('[data-f
 main.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset)return;if(d.dataset.scores){gst.scoresOpen=gst.scoresOpen||{};gst.scoresOpen[d.dataset.scores]=d.open;gsave()}if(d.dataset.mexp){gst.memExp=d.open?d.dataset.mexp:null;gsave()}},true);
 main.addEventListener('toggle',e=>{
   const d=e.target;if(!(d instanceof HTMLDetailsElement))return;
+  if(d.dataset.att){ATT_OPEN[d.open?'add':'delete'](state.sec+d.dataset.att);return}
   const k=d.dataset.seckey;if(!k)return;
   state.open[k]=d.open;save();
 },true);
@@ -3475,8 +3765,8 @@ document.addEventListener('click',e=>{
   if(b.dataset.rwyside){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');return}
   if(b.dataset.tog){const k=b.dataset.tog;s.c[k]=!s.c[k];if(s.c[k]&&b.dataset.clr)b.dataset.clr.split(',').filter(Boolean).forEach(x=>{s.c[x]=false});syncDom();refreshLive();save();return}
   const a=b.dataset.act;
-  if(a==='clear-sec'){arm(b,'Clear sector',()=>{state.example=false;state.secs[state.sec]=newSec();delete state.raw[state.sec];render();save()});return}
-  if(a==='clear-all'){arm(b,'Clear all',()=>{state=fresh(false);render();save()});return}
+  if(a==='clear-sec'){arm(b,'Clear sector',()=>{state.example=false;state.secs[state.sec]=newSec();delete state.raw[state.sec];delete crewDb[state.sec];saveCrew();render();save()});return}
+  if(a==='clear-all'){arm(b,'Clear all',()=>{state=fresh(false);crewDb={};saveCrew();render();save()});return}
   if(a==='extract'){importTexts([{name:'pasted text',text:$('#pasteTxt').value}]);return}
   if(a==='copy'){copyText(summary(b.dataset.mod),b);return}
   if(a==='sum-expand'){openSumFull(b.closest('.sumbox'));return}
@@ -3507,6 +3797,7 @@ document.addEventListener('click',e=>{
   if(a==='kt-all'){const o=b.dataset.open==='1';$$('details.kt-sec').forEach(d=>{if(!d.hidden){d.open=o;state.open[d.dataset.seckey]=o}});save();return}
   if(a==='pofx-all'){const o=b.dataset.open==='1';$$('details.pt-x').forEach(d=>{d.open=o;state.open[d.dataset.seckey]=o});if(o)$$('details.sec[data-seckey^="pof."]').forEach(d=>{if(d.querySelector('details.pt-x')){d.open=true;state.open[d.dataset.seckey]=true}});save();return}
   if(a==='pof-all'){const o=b.dataset.open==='1';$$('details[data-seckey^="pof."]').forEach(d=>{d.open=o;state.open[d.dataset.seckey]=o});save();return}
+  if(a==='att-go'){const d=$('details[data-seckey="'+b.dataset.k+'"]');if(d){d.open=true;state.open[b.dataset.k]=true;save();const nv=$('.nav'),off=nv?nv.getBoundingClientRect().height:0;window.scrollTo({top:window.scrollY+d.getBoundingClientRect().top-off-8,behavior:'smooth'})}return}
   if(a==='wx-dl'){wxDownload(b.dataset.wx);return}
   if(a==='wx-tempo'){wxExtractTempo(b.dataset.wx);return}
   if(a==='tk-apply'){s.v.tk_on=b.dataset.val;delete s.src.tk_on;syncDom();refreshLive();save();return}
