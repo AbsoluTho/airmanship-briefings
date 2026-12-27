@@ -1,5 +1,5 @@
-/* Airmanship Briefings service worker (fresh files on update, v1.76.0). Change CACHE_VERSION on every release so devices drop the old files. */
-const CACHE_VERSION='1.76.0';
+/* Airmanship Briefings service worker (fresh files on update, v1.77.0). Change CACHE_VERSION on every release so devices drop the old files. */
+const CACHE_VERSION='1.77.0';
 const CACHE='airmanship-briefings-'+CACHE_VERSION;
 /* Priority topic pages live in their own cache, so an app update does not download them again. Change PAGES_VERSION when any page image changes. */
 const PAGES_VERSION='1';

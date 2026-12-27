@@ -267,6 +267,12 @@ table.fltbl tr.best td{color:var(--ok);font-weight:600}
 .rwfc{border:1px solid var(--line);border-left:4px solid var(--ok);background:var(--surface);padding:10px 12px}.rwfc.a{border-left-color:var(--warn)}.rwfc.r{border-left-color:var(--bad)}
 .rwfc h4{margin:0 0 6px;font:700 18px var(--f-display);letter-spacing:.05em}.rwfc h4 small{margin-left:8px;font:500 13px var(--f-mono);color:var(--ink2)}.rwfc h5{margin:10px 0 4px;font:600 14px/1.35 var(--f-display);letter-spacing:.05em;color:var(--accent)}
 .rwfc .dr{padding:6px 10px;flex-wrap:nowrap}.rwfc .dr b{white-space:nowrap}.rwfo{color:var(--warn)}.rwfk{color:var(--ok)}.rwfc b.bad{color:var(--bad)}
+.fdn{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:var(--bg);border:1px solid var(--line);margin-top:10px;font-size:14px;color:var(--ink2)}.fdn span{flex:0 0 auto;padding:3px 8px;border-radius:2px;background:var(--accent-soft);color:var(--accent);font:600 12px var(--f-display);letter-spacing:.08em}.fdn ul{margin:4px 0 0;padding-left:18px;color:var(--ink)}
+.inf{display:flex;flex-direction:column;gap:12px;margin-top:10px}.inf #flPan{display:flex;flex-direction:column;gap:10px}.rwzb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.rwzb [aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.rwzm{overflow:hidden;user-select:none;-webkit-user-select:none;cursor:grab}.rwgeo path{vector-effect:non-scaling-stroke}.rwm.rwz{overflow:hidden}
+.rwwp{fill:var(--surface);stroke:var(--mag);stroke-width:1.4}.rwwp.nx{fill:var(--mag)}.rwwp.old{stroke:var(--ink3)}.rwtn{fill:var(--mag)}
+.rwac circle{fill:var(--surface);fill-opacity:.55;stroke:none}.rwac path{fill:#FFD400;stroke:#0B1117;stroke-width:1.1}.rwdto{fill:none;stroke:#FFD400;stroke-width:2.2;stroke-dasharray:6 4}.flmsg{margin:0;color:var(--bad);font-weight:600;font-size:14px}.flmsg:empty{display:none}.flmsg.ok{color:var(--ink2);font-weight:500}
+#etpWx{display:flex;flex-direction:column;gap:8px}#etpWx:empty{display:none}.rwfc.n{border-left-color:var(--ink3)}.rwfc h4 .pill{float:right}.etpw{margin:4px 0;font-weight:600}.rwfc.a .etpw{color:var(--warn)}.rwfc.r .etpw{color:var(--bad)}.etpr{margin:6px 0 0;padding:8px 10px;background:var(--sunk);border:1px solid var(--line);font:400 12.5px/1.5 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .rwx{border:1px solid var(--line);border-left:4px solid var(--ink3);background:var(--surface);padding:8px 12px;margin-bottom:6px}
 .rwx span{display:block;font:600 13px var(--f-display);letter-spacing:.06em}.rwx b{font-weight:600}.rwx ul{margin:2px 0 0;padding-left:18px;color:var(--ink2);font-size:14px}
 .rwx.g{border-left-color:var(--ok)}.rwx.a{border-left-color:var(--warn)}.rwx.r{border-left-color:var(--bad)}.rwx.g span{color:var(--ok)}.rwx.a span{color:var(--warn)}.rwx.r span{color:var(--bad)}
@@ -927,14 +933,14 @@ li.ntli{list-style:none;margin:4px 0 0 -16px;padding:4px 8px;background:var(--bg
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.76.0</span></div>
+    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.77.0</span></div>
   </header>
   <div class="nav"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav><div class="sectors" id="sectors" role="group" aria-label="Sector"></div></div>
   <div class="strip" id="strip" aria-live="polite"></div>
   <div class="bar" id="bar"><span id="barMsg"></span><div class="row"><button class="btn sm" id="clrSec" data-act="clear-sec" type="button">Clear sector</button><button class="btn sm" id="clrAll" data-act="clear-all" type="button">Clear all</button></div></div>
   <div class="cloudbox" id="cloudBox"></div>
   <main id="main"></main>
-  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.76.0.</footer>
+  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.77.0.</footer>
 </div>
 
 <script src="vendor/pdf.min.js"></script>
@@ -1611,7 +1617,7 @@ const CL={
  secure:{t:'Securing the aircraft',i:[['OXYGEN','OFF'],['EMER EXIT LT','OFF'],['EFBs','OFF'],['BATTERIES','OFF']]}
 };
 const CL_ID={'Cockpit preparation checklist':'cockpit','Before start checklist':'bstart','After start checklist':'astart','Taxi checklist':'taxi','Line-up checklist':'lineup','Approach checklist':'appr','Landing checklist':'ldg','After landing checklist':'aldg','Parking checklist':'park','Securing the aircraft checklist':'secure'};
-const TABS=[['dsp','Dispatch'],['cab','Cabin'],['jmp','Jumpseat'],['pof','Phases of flight'],['brf','Briefings'],['kt','Misc key topics'],['lim','Limitations'],['mem','Memory items']];
+const TABS=[['dsp','Dispatch'],['cab','Cabin'],['jmp','Jumpseat'],['inf','In-flight data'],['pof','Phases of flight'],['brf','Briefings'],['kt','Misc key topics'],['lim','Limitations'],['mem','Memory items']];
 const IDS={};
 /* Briefings tab shows one card at a time (Departure | Arrival); remembered on this device. Old saved
    tabs (Ground flow, Departure Briefing, Arrival Briefing) open their new home. */
@@ -1623,7 +1629,7 @@ const LITE=new Set(['jmp','pof','brf','kt','lim','mem']);
 function normTab(t){if(t==='gf')return 'pof';if(t==='dep'||t==='arr'){setBrf(t);return 'brf'}return TABS.some(x=>x[0]===t)?t:'dsp'}
 
 /* ---------- state ---------- */
-const newSec=()=>({v:{},c:{'req.rvsm':true,'req.pbn':true},src:{},tem:[],tem2:[],nt:null,fltbl:null,pkg:null});
+const newSec=()=>({v:{},c:{'req.rvsm':true,'req.pbn':true},src:{},tem:[],tem2:[],nt:null,fltbl:null,pkg:null,fl:null,rwx:null});
 const newTrip=()=>({v:{},c:{}});
 const EX0={flt:'ABC123',dom:'DOM',date:'2026-09-22',reg:'HZ-XXX',ceoneo:'CEO',acft:'A320-214',dep_icao:'OEJN',dep_iata:'JED',dest_icao:'OETB',dest_iata:'TUU',alt_icao:'OEMA',alt_iata:'MED',etd:'07:25',eta:'08:55',ftime:'1:11',pax:'151',
  route:'DCT MIGDA L677 WEJ V54 TBK DCT',altroute:'DCT TBK V54 WEJ M872 BOVET',wind_dir:'TL',wind:'11',isa:'10',grd:'481',air:'469',ci:'20',fl:'340',temp:'-42',toc:'0:27',shear_v:'3',shear_w:'MIGDA',shear_ph:'CLB',shear_ete:'0:12',
@@ -2073,10 +2079,9 @@ const WX_ICAOKEY={dep:'dep_icao',arr:'dest_icao',alt:'alt_icao'};
 const setWxMsg=(t,warn)=>{const e=$('#wxMsg');if(e){e.textContent=t;e.className='status'+(warn?' warn':'')}};
 function wxPick(list,icao){
   if(!Array.isArray(list)||!list.length)return '';
-  const hit=list.find(t=>typeof t==='string'&&t.trim().split(/\s+/)[1]===icao);
-  if(hit)return hit;
-  /* only fall back to the sole result when a single ICAO was requested; never guess among several */
-  return list.length===1&&typeof list[0]==='string'?list[0]:'';
+  /* only a report that names this airport is used, even when it is the only one that came back: a report of
+     another airport must never fill this one */
+  return list.find(t=>typeof t==='string'&&t.trim().toUpperCase().split(/\s+/).slice(0,4).indexOf(icao)>=0)||'';
 }
 /* ---------- TAF BECMG/TEMPO relevant-period extraction ---------- */
 const pad2=n=>String(n).padStart(2,'0');
@@ -2286,8 +2291,8 @@ function attSev(t){
   return {l:fz||(vis!=null&&vis<ATT_VIS)||(cl&&cl.ft<ATT_CEIL)?2:why.length?1:0,why};
 }
 /* weather of one airport around the time we are there */
-function attWx(v,k,at){
-  const H=3600000,mt=v['wx_'+k+'_metar'],tf=v['wx_'+k+'_taf'],li=[],r={l:0,why:[],li,none:!mt&&!tf,gap:''};
+function attWx(v,k,at,H=3600000){
+  const mt=v['wx_'+k+'_metar'],tf=v['wx_'+k+'_taf'],li=[],r={l:0,why:[],li,none:!mt&&!tf,gap:''};
   const take=(t,line)=>{const a=attSev(t);if(!a.l)return;li.push(line);if(a.l>r.l){r.l=a.l;r.why=a.why}};
   if(tf&&at!=null){
     const segs=tafParse(tf),b=segs[0],ms=x=>x?attMs(x.d,x.h,0,at):null;
@@ -2404,7 +2409,12 @@ function attCheck(i){
     info.push('Significant weather charts read, PDF page'+(rw.ch.length>1?'s ':' ')+rw.ch.map(c=>c.pg).join(' and ')+'. Compare them with the route weather');
   }else if((pk.sigwx||[]).length)not.push('Significant weather charts: look at PDF page'+(pk.sigwx.length>1?'s ':' ')+pk.sigwx.join(' and '));
   else not.push('Significant weather charts');
-  if(s.nt&&s.nt.secs&&s.nt.secs.some(x=>x.key==='alt'&&x.icao!==v.alt_icao))not.push('En-route (ETP) airports: weather and NOTAMs');
+  if(etpIcs(s).length){const E=etpWx(s),ln=q=>nmE(q.ic)+(q.w?' '+attZ(q.w.a)+' to '+attZ(q.w.b):'')+': '+(q.r.why.join(', ')||q.r.gap),nmE=ic=>rwNm(s,ic),r=E.filter(q=>q.r.l===2),m=E.filter(q=>q.r.l===1||q.r.l<2&&q.r.gap);
+    if(r.length)add(red,'ETP airport weather: '+r.map(q=>nmE(q.ic)).join(', '),'Route','dsp.info',r.map(ln).concat(['The reports are in the In-flight data tab']));
+    if(m.length)add(amb,'ETP airport weather: '+m.map(q=>nmE(q.ic)).join(', '),'Route','dsp.info',m.map(ln).concat(['The reports are in the In-flight data tab']));
+    const no=E.filter(q=>q.r.none);if(no.length)miss.push('METAR and TAF for the ETP airports '+no.map(q=>q.ic).join(', '));
+    if(!r.length&&!m.length&&!no.length)info.push('ETP airports: weather within the limits of this card in their time windows');
+    not.push('En-route (ETP) airports: NOTAMs')}
   not.push('En-route NOTAMs that do not name your route');
   return {red,amb,info,miss,not};
 }
@@ -2450,7 +2460,7 @@ function parseRoute(ofp){
     if(!out.wp.length){const d=l.match(/\bWS\s+([A-Z]{4})\s+(-?\d+)\s*ft\b/i),pl=d&&[1,2,3].map(k=>L[i+k]||'').find(x=>pos(x)),p=pl&&pos(pl);if(p)out.wp.push({rm:(q=>q?+q[1]:null)(pl.slice(p.i).match(/\s(\d{3,6})\s*$/)),id:d[1],t:0,la:p.la,lo:p.lo,fl:Math.round(+d[2]/100),k:'',mora:0,ws:0,wd:''});continue}
     const a=l.match(/^\s*(\S+)\s+(\d{1,3})\s+(\S+)\s+(.*?)___\/___\s+\d+\s*(CLB|DSC|\d{2,3})?\s/);if(!a)continue;
     const n=L[i+1]||'',p=pos(n),t=p&&n.slice(p.i).match(/^\s+(\d{1,2}):(\d{2})(?:\s+(\S+))?/);if(!p||!t)continue;
-    const ws=n.match(/^\s*(?:[A-Z]{4}\s+)?(\d{1,2})\s+[NS]\d{2}:/),w={id:a[3],t:+t[1]*60+(+t[2]),la:p.la,lo:p.lo,rm:(q=>q?+q[1]:null)(n.slice(p.i).match(/\s-?\d+\s+(\d{3,6})\s*$/))};
+    const ws=n.match(/^\s*(?:[A-Z]{4}\s+)?(\d{1,2})\s+[NS]\d{2}:/),w={id:a[3],t:+t[1]*60+(+t[2]),la:p.la,lo:p.lo,mt:(q=>q?+q[1]:null)(a[4].match(/\b(\d{3})\s+\d+\s+\d+\s*$/)),gs:(q=>q?+q[1]:0)(l.match(/___\/___\s+(\d{2,3})\b/)),rm:(q=>q?+q[1]:null)(n.slice(p.i).match(/\s-?\d+\s+(\d{3,6})\s*$/))};
     if(alt){out.al.push(w);continue}
     if(a[5])step=a[5];
     out.wp.push(Object.assign(w,{fl:/^\d/.test(a[5]||'')?+a[5]:0,k:/^\d/.test(a[5]||'')?'':(a[5]||''),mora:+a[2],ws:ws?+ws[1]:0,wd:/^\d{3}\/\d{3}$/.test(t[3]||'')?t[3]:''}));
@@ -2585,7 +2595,8 @@ async function readChartPage(pg,p,its,L){
   return o;
 }
 /* ---------- reading the stored geometry against this sector's times ---------- */
-const rwOff=s=>{const v=s.v,w=ntCore(v,'dep'),a=ntCore(v,'arr'),f=hours(v.ftime),r=s.pkg&&s.pkg.rt;if(w&&r&&r.tx!=null)return w[0]+r.tx*60000;return a&&f!=null?a[0]-f*3600000:w?w[0]:null};
+const rwOff=s=>{const o=rwLive()?flOff(s):null;return o!=null?o:rwOff0(s)};
+const rwOff0=s=>{const v=s.v,w=ntCore(v,'dep'),a=ntCore(v,'arr'),f=hours(v.ftime),r=s.pkg&&s.pkg.rt;if(w&&r&&r.tx!=null)return w[0]+r.tx*60000;return a&&f!=null?a[0]-f*3600000:w?w[0]:null};
 function rwAlt(wp){
   const P=[[0,wp[0].fl]],n=wp.length,end=wp[n-1].t,tc=wp.findIndex(w=>w.id==='-TOC-'),td=wp.findIndex(w=>w.id==='-TOD-');
   const c0=tc>=0?tc:wp.findIndex(w=>w.fl>50)-1,d0=td>=0?td:n-1;let fl=(wp.slice(Math.max(c0,0)+1).find(w=>w.fl)||{}).fl||0;
@@ -2655,8 +2666,8 @@ function rwAp(s,ic){
 const rwW=()=>Math.max(300,Math.min(900,(($('#main')||{}).clientWidth||360)-30));
 /* Labels: every position around the point is tried, always inside the frame. Covering another label costs
    most, then a marker, then the route line; a label pushed away from its point gets a leader line. */
-function rwLabels(o,W,H,line){
-  const put=[],out=[],lead=[],pts=o.map(l=>[l.x,l.y]);
+function rwLabels(o,W,H,line,put=[]){
+  const out=[],lead=[],pts=o.map(l=>[l.x,l.y]);
   const over=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
   o.forEach(l=>{const f=l.f||12,w=Math.max(...l.s.map((x,i)=>String(x).length*(i?f-1:f)*.6))+2,h=l.s.length*f*1.15+2;let best=null;
     [9,16,26,40,58,80].forEach((g,gi)=>{for(let k=0;k<24;k++){const an=k*Math.PI/12,cx=Math.cos(an),cy=Math.sin(an);
@@ -2695,6 +2706,7 @@ function rwInfoHTML(i){
   const row=(a,b)=>b?`<div class="dr"><span>${esc(a)}</span><b>${esc(b)}</b></div>`:'';
   return `<h3 class="blk">Route</h3>${svg}<div class="rwk">${rt.ed&&ring.length?`<span><i class="k-r"></i>${rt.ed.min?rt.ed.min+' min, ':''}${rt.ed.nm} NM circle</span>`:''}${good.length?'<span><i class="k-ap"></i>ETP airport</span>':''}${rt.etp.length?'<span><i class="k-etp"></i>E = equal time point</span>':''}${al.length?'<span><i class="k-al"></i>To the alternate</span>':''}</div>
    <div class="derive">${row('Flight time '+(v.dep_iata||v.dep_icao||'')+' to '+(v.dest_iata||v.dest_icao||''),v.ftime)}${row('Time to the alternate '+(v.alt_iata||v.alt_icao||''),v.alt_time)}${rt.etp.map(e=>row(e.id+(off!=null?', '+attZ(off+e.m*60000):'')+': '+e.a.map(a=>nmOf(a.ic)).join(' or '),e.a.length?eteFmt(Math.floor(e.a[0].m/60)+':'+pad(e.a[0].m%60))+' on one engine':'')).join('')}</div>
+   ${ics.length?`<div class="fdn"><span>NOTE</span><div>Insert all the equal time point airports in the alternate fields of Jeppesen FD Pro:<ul>${ics.filter(a=>a!==v.dep_icao&&a!==v.dest_icao).map(a=>`<li>${esc(a)}${nmOf(a)!==a?', '+esc(nmOf(a)):''}</li>`).join('')}</ul></div></div>`:''}
    ${lost.length?`<p class="note">Not on the map, position not found: ${esc(lost.join(', '))}.</p>`:''}${rw?'':'<p class="note">No coastline: it comes from the weather charts of the full package.</p>'}`;
 }
 const RWCL=['g','a','r'];
@@ -2703,7 +2715,7 @@ function rwWxHTML(i){
   const pages=(pk.sigwx||[]).join(' and '),head='<h3 class="blk">Route weather</h3>',look=pages?' Look at PDF page'+((pk.sigwx||[]).length>1?'s ':' ')+pages+'.':'';
   if(rw.err)return head+`<p class="wxmarg">${esc(rw.err)}. No route weather is shown.${esc(look)}</p>`;
   const C=rwCalc(i);if(!C)return head+`<p class="wxmarg">Set the date, ETD, ETA and flight time to place the weather on the route.${esc(look)}</p>`;
-  const W=rwW(),wp=C.wp,F=rwFrame(C.X,W,.09,1.15),f=F.f,id='rwh'+i,z=t=>attZ(C.off+t*60000);
+  const W=rwW(),wp=C.wp,F=rwFrame(C.X,W,.09,1.15),f=F.f,id='rwh'+i,z=t=>attZ(flReal(s,t,C.off));
   const area=(a)=>`<path d="${rwPath(a.q,f,1)}" class="rwa-${a.k==='turb'?(a.s!==1?'sev':'mod'):a.k}"${a.k==='turb'&&a.s!==1?` fill="url(#${id})"`:''}/>`;
   const ord=a=>a.k==='ice'?0:a.k==='turb'&&a.s===1?1:2,ars=C.shown.flat().sort((a,b)=>ord(a)-ord(b));
   const segs=C.runs.map(r=>`<path d="${rwPath(C.min.slice(Math.max(r.a-1,0),r.b+1).map(m=>m.p),f)}" class="rwp ${r.nc?'n':RWCL[r.l]}"/>`).join('');
@@ -2712,7 +2724,7 @@ function rwWxHTML(i){
   const etp=(pk.rt.etp||[]).map(e=>({id:e.id,t:e.m}));etp.forEach(e=>L(e.t,[e.id,z(e.t)],'rwtc',12));
   const mw=wp.filter(w=>w.wd&&w.t>=C.alt.toc&&w.t<=C.alt.tod).reduce((b,w)=>!b||+w.wd.slice(4)>+b.wd.slice(4)?w:b,null);if(mw)L(mw.t,['Max wind '+mw.wd,mw.id+' '+z(mw.t)],'',11.5);
   const dot=(t,c,r)=>{const q=f(C.at(t));return `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${r}" class="${c}"/>`};
-  const map=`<svg viewBox="0 0 ${W} ${F.H}" class="rwm" role="img" aria-label="Weather areas along the route"><defs><pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" class="rwhb"/><path d="M0 0V8" class="rwhl"/></pattern></defs><rect width="${W}" height="${F.H}" class="rws"/>${rwLand(rw,F)}${ars.map(area).join('')}${C.ch.map((c,k)=>C.shown[k].length||C.min.some(m=>m.c===c)?c.c.je.filter(j=>{const q=rwUn(j);return C.jets.some(t=>C.min[t].c===c&&rwLineD(C.min[t].p,q)<6)}).map(j=>`<path d="${rwPath(rwUn(j),f)}" class="rwj"/>`).join(''):'').join('')}<path d="${rwPath(C.min.map(m=>m.p),f)}" class="rwcase"/>${segs}${etp.map(e=>dot(e.t,'rwetp',4)).join('')}${mw?dot(mw.t,'rwend',3):''}${dot(0,'rwend',5.5)}${dot(C.alt.end,'rwend',5.5)}${rwLabels(lab,W,F.H,C.min.map(m=>f(m.p)))}</svg>`;
+  const map=`<svg viewBox="0 0 ${W} ${F.H}" class="rwm" role="img" aria-label="Weather areas along the route"><defs><pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" class="rwhb"/><path d="M0 0V8" class="rwhl"/></pattern></defs><rect width="${W}" height="${F.H}" class="rws"/>${rwLand(rw,F)}${ars.map(area).join('')}${C.ch.map((c,k)=>C.shown[k].length||C.min.some(m=>m.c===c)?c.c.je.filter(j=>{const q=rwUn(j);return C.jets.some(t=>C.min[t].c===c&&rwLineD(C.min[t].p,q)<6)}).map(j=>`<path d="${rwPath(rwUn(j),f)}" class="rwj"/>`).join(''):'').join('')}<path d="${rwPath(C.min.map(m=>m.p),f)}" class="rwcase"/>${segs}${etp.map(e=>dot(e.t,'rwetp',4)).join('')}${mw?dot(mw.t,'rwend',3):''}${dot(0,'rwend',5.5)}${dot(C.alt.end,'rwend',5.5)}${rwLabels(lab,W,F.H,C.min.map(m=>f(m.p)))}${rwAcG('w')}</svg>`;RWR.w={f,pj:rw.pj};
   /* side view */
   const ph=Math.round(Math.max(200,Math.min(300,W*.42))),l=30,r=8,t0=24,b0=24,end=C.alt.end||1,x=t=>l+(W-l-r)*t/end,y=q=>ph-b0-(ph-b0-t0)*Math.min(q,470)/470;
   let box='';const kinds={};C.min.forEach(m=>[...m.hit,...m.oth].forEach(a=>{const k=a.k+a.s+a.lo+a.hi+a.tx;const g=(kinds[k]=kinds[k]||{a,r:[]}).r,u=g[g.length-1];if(u&&m.t-u[1]<=1)u[1]=m.t;else g.push([m.t,m.t])}));
@@ -2720,7 +2732,7 @@ function rwWxHTML(i){
     box+=`<rect x="${xa.toFixed(1)}" y="${ya.toFixed(1)}" width="${w.toFixed(1)}" height="${(y(a.lo)-ya).toFixed(1)}" class="rwb-${c}"/>`+(w>tx.length*6?`<text x="${(xa+w/2).toFixed(1)}" y="${(ya+(a.k==='ice'||c==='sev'?13:a.k==='turb'?-4:12)).toFixed(1)}" text-anchor="middle" class="rwt rwt-${c}" font-size="10.5">${tx}</text>`:'')}));
   let mo='M'+x(0)+' '+y(0);wp.slice(1).forEach(w=>{mo+='V'+y(w.mora).toFixed(1)+'H'+x(w.t).toFixed(1)});mo+='V'+y(0)+'Z';
   const hr=[];if(C.off!=null)for(let h=Math.ceil(C.off/3600000)*3600000,k=end>420?2:1;h<=C.off+end*60000;h+=3600000){if(new Date(h).getUTCHours()%k)continue;const q=x((h-C.off)/60000);hr.push(`<text x="${q.toFixed(1)}" y="${ph-7}" text-anchor="middle" class="rwax">${pad(new Date(h).getUTCHours())}Z</text><path d="M${q.toFixed(1)} ${y(0)}v4" class="rwgrid"/>`)}
-  const side=`<svg viewBox="0 0 ${W} ${ph}" class="rwm" role="img" aria-label="Weather, terrain and flight level along the route"><rect width="${W}" height="${ph}" class="rwbg"/>${[100,200,300,400].map(q=>`<path d="M${l} ${y(q).toFixed(1)}H${W-r}" class="rwgrid"/><text x="${l-4}" y="${(y(q)+4).toFixed(1)}" text-anchor="end" class="rwax">${q}</text>`).join('')}${box}<path d="${mo}" class="rwmo"/>${rw.tr.length?`<polyline points="${rw.tr.map(q=>x(q.t).toFixed(1)+','+y(q.fl).toFixed(1)).join(' ')}" class="rwtr"/>`:''}${etp.map(e=>`<path d="M${x(e.t).toFixed(1)} 16V${y(0)}" class="rwev"/><text x="${x(e.t).toFixed(1)}" y="12" text-anchor="middle" class="rwax rwtc">${e.id}</text>`).join('')}<polyline points="${C.alt.P.map(q=>x(q[0]).toFixed(1)+','+y(q[1]).toFixed(1)).join(' ')}" class="rwfl"/>${hr.join('')}</svg>`;
+  const side=`<svg viewBox="0 0 ${W} ${ph}" class="rwm" role="img" aria-label="Weather, terrain and flight level along the route"><rect width="${W}" height="${ph}" class="rwbg"/>${[100,200,300,400].map(q=>`<path d="M${l} ${y(q).toFixed(1)}H${W-r}" class="rwgrid"/><text x="${l-4}" y="${(y(q)+4).toFixed(1)}" text-anchor="end" class="rwax">${q}</text>`).join('')}${box}<path d="${mo}" class="rwmo"/>${rw.tr.length?`<polyline points="${rw.tr.map(q=>x(q.t).toFixed(1)+','+y(q.fl).toFixed(1)).join(' ')}" class="rwtr"/>`:''}${etp.map(e=>`<path d="M${x(e.t).toFixed(1)} 16V${y(0)}" class="rwev"/><text x="${x(e.t).toFixed(1)}" y="12" text-anchor="middle" class="rwax rwtc">${e.id}</text>`).join('')}<polyline points="${C.alt.P.map(q=>x(q[0]).toFixed(1)+','+y(q[1]).toFixed(1)).join(' ')}" class="rwfl"/>${hr.join('')}${rwAcG('v')}</svg>`;RWR.v={side:1,x,y,alt:C.alt.at};
   const has=k=>ars.some(k),key=(c,t)=>`<span><i class="${c}"></i>${t}</span>`;
   const warn=rw.warn.length?`<p class="wxmarg">Not everything on the charts was read: ${esc(rw.warn.join('; '))}.${esc(look)}</p>`:'';
   return head+warn+map+`<div class="rwk">${key('k-g','No area at your level')}${has(a=>a.k==='turb'&&a.s!==1)?key('k-s',ars.some(a=>a.k==='turb'&&a.s===0)?'Severe or not read':'Severe turbulence'):''}${has(a=>a.k==='turb'&&a.s===1)?key('k-m','Moderate turbulence'):''}${has(a=>a.k==='ice')?key('k-i','Icing'):''}${has(a=>a.k==='cb')?key('k-c','CB'):''}${C.jets.length?key('k-j','Jet stream'):''}${C.runs.some(q=>q.nc)?key('k-n','No chart for this time'):''}</div>
@@ -2736,10 +2748,10 @@ let rwfStep='all';
 const RWF_CASE={o:'One engine',c:'Both engines',d:'Depressurization'};
 function rwFuel(i){
   const s=state.secs[i],v=s.v,rt=s.pkg&&s.pkg.rt;if(!rt||!rt.wp||rt.wp.length<3)return null;
-  const wp=rt.wp,last=wp[wp.length-1],lc=loadCalc(s),x=lc.crew||0,zf=lc.zfm,mx=lc.maxLdm,lw=f=>zf!=null&&f!=null?zf+f:null;
+  const wp=rt.wp,last=wp[wp.length-1],lc=loadCalc(s),x0=lc.crew||0,fx=flFuel(s),xa=t=>fx&&t>=fx.t?fx.d:x0,x=xa(last.t),zf=lc.zfm,mx=lc.maxLdm,lw=f=>zf!=null&&f!=null?zf+f:null;
   if(last.rm==null||wp[0].rm==null)return {old:1};
   const bad=[],st=[];
-  rt.etp.forEach((e,n)=>{const cs=[];['o','c','d'].forEach(k=>{const g=(rt.fs||[]).find(q=>q.k===k),r=g&&g.e[n];if(!r||e.a.length<2)return;
+  rt.etp.forEach((e,n)=>{const cs=[],x=xa(e.m);['o','c','d'].forEach(k=>{const g=(rt.fs||[]).find(q=>q.k===k),r=g&&g.e[n];if(!r||e.a.length<2)return;
       /* only when the OFP's own figures agree with each other */
       if(!e.a.every(a=>r.a===a.ic||r.b===a.ic)||Math.abs(r.ov-r.bn-r.re)>3||k==='o'&&Math.abs(r.ov-e.rem)>3){bad.push(e.id+' '+RWF_CASE[k].toLowerCase());return}
       cs.push({k,ov:r.ov+x,bn:r.bn,re:r.re+x,nd:r.nd,mi:r.mi,lw:lw(r.re+x)})});
@@ -2747,13 +2759,13 @@ function rwFuel(i){
   const td=wp.find(w=>w.id==='-TOD-'),al=rt.al.length?rt.al[rt.al.length-1]:null,av=num(v.ofp_alt),fr=num(v.ofp_fres);
   const dest={fob:last.rm+x,tod:td&&td.rm!=null?td.rm+x:null,todT:td?td.t:null,lw:lw(last.rm+x),alt:av,fr,need:av!=null&&fr!=null?av+fr:null,af:al&&al.rm!=null?al.rm+x:av!=null?last.rm+x-av:null};
   dest.alw=lw(dest.af);
-  return {st,dest,dep:wp[0].rm+x,mx,x,zf,act:lc.usedActual,bad,off:rwOff(s)};
+  return {st,dest,dep:wp[0].rm+x0,mx,x:x0,fx,zf,act:lc.usedActual,bad,off:rwOff(s)};
 }
 const rwfW=(w,mx)=>w==null||mx==null?null:w>mx?{c:'rwta',t:n0(w-mx)+' kg above MLW',o:1}:{c:'rwtg',t:n0(mx-w)+' kg below MLW',o:0};
 function rwFuelHTML(i){
   const Q=rwFuel(i);if(!Q)return '';
   const head='<h3 class="blk">Fuel along the route</h3>';if(Q.old)return head+'<p class="note">Load the flight package again to see the fuel map for this flight.</p>';
-  const s=state.secs[i],v=s.v,pk=s.pkg,rt=pk.rt,wp=rt.wp,W=rwW(),rw=pk.rw&&pk.rw.pj?pk.rw:null,pj=rwProj(s),P=p=>rwP(pj,p.la,p.lo),line=wp.map(P),z=t=>Q.off!=null?attZ(Q.off+t*60000):'';
+  const s=state.secs[i],v=s.v,pk=s.pkg,rt=pk.rt,wp=rt.wp,W=rwW(),rw=pk.rw&&pk.rw.pj?pk.rw:null,pj=rwProj(s),P=p=>rwP(pj,p.la,p.lo),line=wp.map(P),z=t=>Q.off!=null?attZ(flReal(s,t,Q.off)):'';
   const nmOf=ic=>rwNm(s,ic),kg=x=>n0(x)+' kg',D=nmOf(v.dest_icao),A=nmOf(v.alt_icao);
   const step=rwfStep==='dest'||Q.st.some(q=>q.id===rwfStep)?rwfStep:'all',cur=Q.st.find(q=>q.id===step);
   const al=rt.al.length?[line[line.length-1]].concat(rt.al.map(P)):[],pos={};[...new Set(Q.st.flatMap(q=>q.ap))].forEach(ic=>{const p=rwAp(s,ic);if(p)pos[ic]=P(p)});
@@ -2777,7 +2789,7 @@ function rwFuelHTML(i){
     call(end,D,Q.dest.fob,Q.dest.lw);if(al.length&&Q.dest.af!=null)call(al[al.length-1],A,Q.dest.af,Q.dest.alw);
   }
   const tight=[];line.forEach((q,k)=>{if(k)for(let j=0;j<8;j++)tight.push(f([line[k-1][0]+(q[0]-line[k-1][0])*j/8,line[k-1][1]+(q[1]-line[k-1][1])*j/8]))});
-  const showAl=step==='all'||step==='dest',svg=`<svg viewBox="0 0 ${W} ${F.H}" class="rwm" role="img" aria-label="Fuel along the route${step==='all'?'':', '+(cur?cur.id:'destination')}"><rect width="${W}" height="${F.H}" class="rws"/>${rwLand(rw,F)}${g}${showAl&&al.length?`<path d="${rwPath(al,f)}" class="rwalt"/>`:''}<path d="${rwPath(line,f)}" class="rwcase"/><path d="${rwPath(line,f)}" class="rwline"/>${Object.keys(pos).filter(a=>!cur||cur.ap.indexOf(a)>=0).map(a=>dot(pos[a],'rwap',4.5)).join('')}${Q.st.map(q=>dot(P(q.e),'rwetp',q===cur?6:4)).join('')}${showAl&&al.length?dot(al[al.length-1],'rwalta',5):''}${step==='dest'&&td?dot(P(td),'rwetp',4):''}${dot(line[0],'rwend',5.5)}${dot(end,'rwend',5.5)}${rwLabels(lab,W,F.H,tight.filter(q=>q[0]>-5&&q[1]>-5&&q[0]<W+5&&q[1]<F.H+5))}</svg>`;
+  const showAl=step==='all'||step==='dest',svg=`<svg viewBox="0 0 ${W} ${F.H}" class="rwm" role="img" aria-label="Fuel along the route${step==='all'?'':', '+(cur?cur.id:'destination')}"><rect width="${W}" height="${F.H}" class="rws"/>${rwLand(rw,F)}${g}${showAl&&al.length?`<path d="${rwPath(al,f)}" class="rwalt"/>`:''}<path d="${rwPath(line,f)}" class="rwcase"/><path d="${rwPath(line,f)}" class="rwline"/>${Object.keys(pos).filter(a=>!cur||cur.ap.indexOf(a)>=0).map(a=>dot(pos[a],'rwap',4.5)).join('')}${Q.st.map(q=>dot(P(q.e),'rwetp',q===cur?6:4)).join('')}${showAl&&al.length?dot(al[al.length-1],'rwalta',5):''}${step==='dest'&&td?dot(P(td),'rwetp',4):''}${dot(line[0],'rwend',5.5)}${dot(end,'rwend',5.5)}${rwLabels(lab,W,F.H,tight.filter(q=>q[0]>-5&&q[1]>-5&&q[0]<W+5&&q[1]<F.H+5))}${rwAcG('f')}</svg>`;RWR.f={f,pj};
   const chips=`<div class="rwfs" role="group" aria-label="Show on the map">${[['all','All']].concat(Q.st.map(q=>[q.id,q.id]),[['dest',D]]).map(c=>`<button type="button" class="tg" data-act="rwf" data-n="${esc(c[0])}" aria-pressed="${step===c[0]}">${esc(c[1])}</button>`).join('')}</div>`;
   const row=(a,b,c)=>b==null?'':`<div class="dr"><span>${esc(a)}</span><b${c?` class="${c}"`:''}>${esc(b)}</b></div>`;
   const wt=(w,l)=>{const m=rwfW(w,Q.mx);return w==null?'':row(l||'Landing weight',kg(w))+(m?row(m.o?'Above the maximum':'Below the maximum',n0(Math.abs(Q.mx-w))+' kg',m.o?'rwfo':'rwfk'):'')};
@@ -2786,10 +2798,218 @@ function rwFuelHTML(i){
     return `<div class="rwfc ${low?'r':over?'a':'g'}"><h4>${esc(q.id)}<small>${esc(z(q.t))}</small></h4><div class="derive">${row('Fuel on board',kg(q.fob))}${row('OFP minimum here',kg(q.min),low?'bad':'')}</div>${m?one(m,RWF_CASE[m.k]):'<p class="note">No diversion fuel could be read for this ETP.</p>'}${rest.length?`<details${step==='all'?'':' open'}><summary>${esc(rest.map(c=>RWF_CASE[c.k]).join(' and '))}</summary>${rest.map(c=>one(c,RWF_CASE[c.k])).join('')}</details>`:''}</div>`};
   const d=Q.dest,dl=d.need!=null&&d.fob<d.need,dov=d.lw!=null&&Q.mx!=null&&d.lw>Q.mx,dcard=`<div class="rwfc ${dl?'r':dov?'a':'g'}"><h4>${esc(D)}<small>${esc(z(wp[wp.length-1].t))}</small></h4><div class="derive">${d.tod!=null?row('Fuel on board at T/D',kg(d.tod)):''}${row('Fuel at landing',kg(d.fob))}${wt(d.lw)}</div>${d.need!=null?`<h5>Destination alternate ${esc(A)}</h5><div class="derive">${row('Fuel to the alternate',kg(d.alt))}${row('Final reserve',kg(d.fr))}${row('Required at '+D+' to divert',kg(d.need),dl?'bad':'')}${row(dl?'Short by':'Fuel above that',n0(Math.abs(d.fob-d.need))+' kg',dl?'bad':'rwfk')}${d.af!=null?row('Fuel at landing in '+A,kg(d.af)):''}${wt(d.alw,'Landing weight in '+A)}</div>`:''}</div>`;
   return head+chips+svg+`<div class="rwk one">${step==='all'?'<span>Figures are fuel on board in kg</span>':cur?'<span>Map: one-engine figures</span>':''}</div>`+(Q.bad.length?`<p class="wxmarg">Not shown, the figures on the OFP do not agree: ${esc(Q.bad.join(', '))}.</p>`:'')+(step==='all'?Q.st.map(card).join('')+dcard:cur?card(cur):dcard)+
-   `<p class="note">OFP figures${Q.x?', with '+sgn(Q.x)+' kg for the total fuel you decided (its extra burn is not counted)':''}. Landing weight is ${Q.act?'the actual':'the planned'} ZFW plus the fuel at landing${Q.mx!=null?', against the OFP maximum of '+kg(Q.mx)+'. The runway limit at each airport is not included':''}. The OFP gives one burn figure for both airports of an ETP, and one figure for ${esc(D)}: overhead and landing are the same.</p>`;
+   `<p class="note">OFP figures${Q.fx?', corrected by '+sgn(Q.fx.d)+' kg from '+esc(Q.fx.id)+' on, for the fuel you entered':''}${Q.x?', with '+sgn(Q.x)+' kg'+(Q.fx?' before that':'')+' for the total fuel you decided (its extra burn is not counted)':''}. Landing weight is ${Q.act?'the actual':'the planned'} ZFW plus the fuel at landing${Q.mx!=null?', against the OFP maximum of '+kg(Q.mx)+'. The runway limit at each airport is not included':''}. The OFP gives one burn figure for both airports of an ETP, and one figure for ${esc(D)}: overhead and landing are the same.</p>`;
 }
-function renderRw(){[['#rwInfo',rwInfoHTML],['#rwWx',rwWxHTML],['#rwFuel',rwFuelHTML]].forEach(([q,fn])=>{const e=$(q);if(!e)return;let h='';try{h=fn(state.sec)}catch(x){h='<p class="wxmarg">The route map could not be drawn for this flight. Use the original charts.</p>'}e.hidden=!h;if(e._h!==h){e._h=h;e.innerHTML=h}})}
+function renderRw(){if(rwLive()&&!renderRw.in){renderRw.in=1;try{renderInf()}finally{renderRw.in=0}return}[['#rwInfo',rwInfoHTML],['#rwWx',rwWxHTML],['#rwFuel',rwFuelHTML]].forEach(([q,fn])=>{const e=$(q);if(!e)return;let h='';try{h=fn(state.sec)}catch(x){h='<p class="wxmarg">The route map could not be drawn for this flight. Use the original charts.</p>'}e.hidden=!h;if(e._h!==h){e._h=h;e.innerHTML=h}})}
 let rwT=0;window.addEventListener('resize',()=>{clearTimeout(rwT);rwT=setTimeout(renderRw,200)});
+/* ---------- in-flight data ----------
+   The aircraft is moved along the flight log by the clock, from the take-off time and the position updates the
+   pilot enters. Dispatch keeps the plan: actual times, fuel and the aircraft are used only on this tab.
+   s.fl.ev, in time order: {k:'to',t} take-off · {k:'at',id,i,t,fu} passing a waypoint, with fuel if given ·
+   {k:'dir',id,i,t,la,lo,p,eta,gs} direct to a waypoint from a position. */
+let rwNow=()=>Date.now();
+const rwLive=()=>state.tab==='inf';
+const flEv=s=>(s.fl&&Array.isArray(s.fl.ev)?s.fl.ev:[]);
+/* time of plan minute 0 that follows from the latest entry */
+function flOff(s){const e=flEv(s),l=e[e.length-1],w=s.pkg&&s.pkg.rt&&s.pkg.rt.wp;if(!l||!w)return null;return l.k==='to'?l.t:l.k==='at'?l.t-w[l.i].t*60000:l.eta-w[l.i].t*60000}
+/* clock time of plan minute t: what was entered for the part already flown, the latest entry from there on */
+function flReal(s,t,off){const w=s.pkg.rt.wp,A=[];if(rwLive())flEv(s).forEach(e=>{if(e.k==='to')A.push([0,e.t]);else if(e.k==='at')A.push([w[e.i].t,e.t]);else{A.push([e.p,e.t]);A.push([w[e.i].t,e.eta])}});
+  for(let k=1;k<A.length;k++)if(t<A[k][0]){const a=A[k-1],b=A[k];return b[0]>a[0]?a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]):a[1]}return off+t*60000}
+const flInt=(wp,t)=>{let k=1;while(k<wp.length-1&&wp[k].t<=t)k++;const a=wp[k-1],b=wp[k],f=b.t>a.t?Math.max(0,Math.min(1,(t-a.t)/(b.t-a.t))):1;return {la:a.la+(b.la-a.la)*f,lo:a.lo+(b.lo-a.lo)*f,k,f}};
+const rwBrg=(a,b)=>{const r=Math.PI/180,d=(b.lo-a.lo)*r,y=Math.sin(d)*Math.cos(b.la*r),x=Math.cos(a.la*r)*Math.sin(b.la*r)-Math.sin(a.la*r)*Math.cos(b.la*r)*Math.cos(d);return (Math.atan2(y,x)/r+360)%360};
+const d180=x=>((x%360)+540)%360-180;
+/* magnetic variation near a waypoint: true track of the legs against the magnetic track printed on the log */
+function flVar(wp,i){const v=wp.map((w,k)=>k&&w.mt!=null&&rwDist(wp[k-1],w)>=12?{d:Math.abs(k-i),v:d180(rwBrg(wp[k-1],w)-w.mt)}:null).filter(Boolean).sort((a,b)=>a.d-b.d).slice(0,5).map(x=>x.v).sort((a,b)=>a-b);return v.length?v[Math.floor(v.length/2)]:null}
+/* ---------- weather of the ETP airports ----------
+   s.rwx = {ICAO:{metar,taf,dl}}: from the package, or a newer download (dl = when). Saved with the sector, so it is
+   there without internet. Each airport is checked over the time window the OFP asks it to be available. */
+const etpIcs=s=>{const r=s.pkg&&s.pkg.rt;return r?[...new Set((r.etp||[]).flatMap(e=>e.a.map(a=>a.ic)))]:[]};
+const wxStamp=m=>{const x=String(m||'').match(/\b(\d{2})(\d{4})Z\b/);return x?x[1]+x[2]:''};
+/* is report a later than b? day of the month, within a couple of days */
+const wxLater=(a,b)=>{const x=wxStamp(a),y=wxStamp(b);if(!x||!y)return false;const d=((+x.slice(0,2)-(+y.slice(0,2))+46)%31)-15;return d>0&&d<=3||d===0&&x.slice(2)>y.slice(2)};
+function etpWin(s,ic){const w=s.pkg.rt.win.find(x=>x.ic===ic),o0=rwOff0(s),o=rwOff(s);if(!w||o0==null)return null;
+  const hm=x=>(+x.slice(0,2))*60+(+x.slice(3)),es=s.pkg.rt.etp.filter(e=>e.a.some(a=>a.ic===ic)).map(e=>o0+e.m*60000),ref=es.reduce((a,b)=>a+b,0)/es.length,dy=Math.floor(ref/86400000)*86400000;
+  let a=[-1,0,1].map(k=>dy+k*86400000+hm(w.a)*60000).reduce((p,q)=>Math.abs(q-ref)<Math.abs(p-ref)?q:p),b=a+((hm(w.b)-hm(w.a)+1440)%1440)*60000;return {a:a+o-o0,b:b+o-o0}}
+function etpWx(s){return etpIcs(s).map(ic=>{const x=(s.rwx||{})[ic]||{},w=etpWin(s,ic),r=attWx({wx_e_metar:x.metar||'',wx_e_taf:x.taf||''},'e',w?(w.a+w.b)/2:null,w?(w.b-w.a)/2:3600000);return {ic,x,w,r}})}
+function etpWxHTML(i){
+  const s=state.secs[i],a=etpWx(s);if(!a.length)return '';
+  const es=ic=>s.pkg.rt.etp.filter(e=>e.a.some(q=>q.ic===ic)).map(e=>e.id).join(' and '),dl=a.map(q=>q.x.dl||0).filter(Boolean),pill=r=>r.none?'<span class="pill info">No report</span>':r.l===2?'<span class="pill bad">Check first</span>':r.l===1||r.gap?'<span class="pill warn">Review</span>':'<span class="pill ok">Within limits</span>';
+  return `<h3 class="blk">Route alternate weather</h3><p class="note">Saved in the app, so it works without internet. Refresh it on the ground before departure.${dl.length?' Last download '+esc(attZ(Math.max(...dl)))+'.':' From the flight package.'}</p><div class="row"><button type="button" class="btn" data-act="etpwx">Download METAR and TAF</button></div><p class="flmsg ok" id="etpMsg" role="status"></p>`+
+   a.map(q=>`<div class="rwfc ${q.r.none?'n':q.r.l===2?'r':q.r.l===1||q.r.gap?'a':'g'}"><h4>${esc(rwNm(s,q.ic))}<small>${esc(q.ic)}</small> ${pill(q.r)}</h4><p class="note">${esc(es(q.ic))}${q.w?', needed '+attZ(q.w.a)+' to '+attZ(q.w.b):''}</p>${q.r.why.length?`<p class="etpw">${esc(q.r.why.join(', '))}</p>`:''}${q.r.gap?`<p class="etpw">${esc(q.r.gap)}</p>`:''}${q.x.metar?`<pre class="etpr">${esc(q.x.metar)}</pre>`:''}${q.x.taf?`<pre class="etpr">${esc(q.x.taf).replace(/ (?=(?:BECMG|FM\d{6}|PROB\d{2}|(?:(?<!PROB\d{2} )TEMPO))\b)/g,'\n  ')}</pre>`:''}</div>`).join('');
+}
+async function etpDownload(s){
+  const say=(t,bad)=>{const e=$('#etpMsg');if(e){e.textContent=t;e.className='flmsg'+(bad?'':' ok')}},ics=etpIcs(s);if(!ics.length)return 0;
+  if(!wxApiKey){say('Add your CheckWX API key in Dispatch, section Weather, then download again.',true);return 0}
+  say('Downloading '+ics.join(', ')+'…');
+  try{const q='?x-api-key='+encodeURIComponent(wxApiKey),[m,t]=await Promise.all(['metar','taf'].map(k=>fetch('https://api.checkwx.com/v2/'+k+'/'+ics.join(',')+q).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})));
+    const got=[];s.rwx=Object.assign({},s.rwx);ics.forEach(ic=>{const a=wxPick(m&&m.data,ic),b=wxPick(t&&t.data,ic);if(!a&&!b)return;const o=s.rwx[ic]||{};
+      s.rwx[ic]={metar:a||o.metar||'',taf:b||o.taf||'',dl:Date.now()};got.push(ic)});
+    save();refreshLive();const miss=ics.filter(x=>got.indexOf(x)<0);say(got.length?'Downloaded '+got.join(', ')+'.'+(miss.length?' No new report for '+miss.join(', ')+', the saved one was kept.':''):'No report came back. The saved ones were kept.',!got.length);return got.length}
+  catch(e){say('Could not reach the weather service. The saved reports were kept.',true);return 0}
+}
+/* where the aircraft is estimated to be */
+function flPos(s,now){
+  const e=flEv(s),w=s.pkg&&s.pkg.rt&&s.pkg.rt.wp;if(!e.length||!w)return null;
+  const n=w.length-1,end=w[n].t;let l=e.filter(x=>x.t<=now).pop();
+  if(!l)return {st:'pre',la:w[0].la,lo:w[0].lo,t:0,brg:rwBrg(w[0],w[Math.min(3,n)]),nx:1,to:e[0].t};
+  if(l.k==='dir'&&now<l.eta){const f=(now-l.t)/Math.max(1,l.eta-l.t),X=w[l.i],d=rwDist(l,X),b=rwBrg(l,X),p=rwDest(l,b,d*f);return {st:'air',dir:l,la:p.la,lo:p.lo,t:l.p+(X.t-l.p)*f,brg:d*(1-f)>.5?rwBrg(p,X):b,nx:l.i,left:d*(1-f)}}
+  /* between two passing times the aircraft went from one to the other */
+  const base=l.k==='to'?0:w[l.i].t,at0=l.k==='dir'?l.eta:l.t,t=base+(now-at0)/60000;
+  if(t>=end)return {st:'arr',la:w[n].la,lo:w[n].lo,t:end,brg:rwBrg(w[n-1],w[n]),nx:n};
+  const p=flInt(w,t),nx=w.findIndex(q=>q.t>t),a=flInt(w,Math.min(end,t+.4));
+  return {st:'air',la:p.la,lo:p.lo,t,brg:rwDist(p,a)>.05?rwBrg(p,a):rwBrg(w[p.k-1],w[p.k]),nx:nx<0?n:nx,left:rwDist(p,w[nx<0?n:nx])};
+}
+const flName=w=>w.id==='-TOC-'?'T/C':w.id==='-TOD-'?'T/D':w.id;
+/* fuel difference against the flight log from the latest fuel entered; used from that waypoint on */
+function flFuel(s){if(!rwLive())return null;const w=s.pkg&&s.pkg.rt&&s.pkg.rt.wp,e=flEv(s).filter(x=>x.k==='at'&&x.fu!=null&&w&&w[x.i].rm!=null).pop();return e?{d:e.fu-w[e.i].rm,t:w[e.i].t,id:flName(w[e.i]),fu:e.fu}:null}
+/* hh:mm or hhmm in UTC, on the day that puts it closest to the expected time; empty means now */
+function flTime(x,near){x=String(x||'').trim();if(!x)return rwNow();const m=x.match(/^(\d{1,2})[:. ]?(\d{2})\s*Z?$/i);if(!m||+m[1]>23||+m[2]>59)return null;const d=new Date(near),b=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),+m[1],+m[2]);return [b-86400000,b,b+86400000].reduce((p,q)=>Math.abs(q-near)<Math.abs(p-near)?q:p)}
+let flMsg='';
+function flAct(a){
+  const s=S(),rt=s.pkg&&s.pkg.rt,w=rt&&rt.wp,ev=flEv(s).slice(),val=q=>{const e=$('#'+q);return e?e.value.trim():''},no=m=>{flMsg=m;const e=$('#flMsg');if(e)e.textContent=m};
+  if(!w)return;const last=ev[ev.length-1],exp=i=>{const o=flOff(s);return (o!=null?o:rwOff0(s)||rwNow())+w[i].t*60000};
+  if(a==='undo'){ev.pop();s.fl=ev.length?{ev}:null}
+  else if(a==='stop')s.fl=null;
+  else if(a==='to'){const t=flTime(val('flTo'),rwOff0(s)||rwNow());if(t==null)return no('Enter the departure time as hh:mm, in UTC.');s.fl={ev:[{k:'to',t}]}}
+  else{
+    if(!last)return no('Enter the departure time first.');
+    const i=+val('flWp');if(!(i>0)||!w[i])return no('Choose a waypoint.');
+    const t=flTime(val('flT'),flMode==='at'?exp(i):rwNow());if(t==null)return no('Enter the time as hh:mm, in UTC.');
+    if(t<last.t)return no('That is before the last entry, '+attZ(last.t)+'. Undo it first if it was wrong.');
+    if(flMode==='at'){
+      if(last.k==='at'&&last.i>=i)return no(flName(w[i])+' is before '+flName(w[last.i])+', which you already passed.');
+      const f=val('flFu').replace(/[, ]/g,'');if(f&&!/^\d{3,5}$/.test(f))return no('Enter the fuel in kg, for example 12300.');
+      if(f&&w[0].rm!=null&&+f>w[0].rm+3000)return no('That is more fuel than at take-off. Check the figure.');
+      ev.push({k:'at',id:w[i].id,i,t,fu:f?+f:null})
+    }else{
+      const b=val('flB').replace(/[^\d.]/g,''),d=val('flD').replace(/[^\d.]/g,''),g=val('flG').replace(/[^\d.]/g,'');
+      if(!!b!==!!d)return no('Enter both bearing and distance, or leave both empty to go direct from the estimated position.');
+      if(b&&(+b>360||!(+d>0)||+d>2500))return no('Check the bearing and the distance.');
+      if(g&&(+g<80||+g>700))return no('Check the ground speed.');
+      let p;if(b){const va=flVar(w,i);if(va==null)return no('The magnetic variation could not be worked out from this flight log.');
+        /* the bearing is read at the aircraft: correct the reciprocal for the great circle */
+        let r=+b+va+180;for(let k=0;k<4;k++){p=rwDest(w[i],r,+d);r+=d180(+b+va-rwBrg(p,w[i]))}
+      }else p=flPos(s,t);
+      const pp=flPos(s,t),gs=g?+g:(w.slice(Math.max(1,i-1),i+1).map(q=>q.gs).filter(Boolean).pop()||420),dist=rwDist(p,w[i]);
+      ev.push({k:'dir',id:w[i].id,i,t,la:p.la,lo:p.lo,p:Math.min(pp?pp.t:w[i].t,w[i].t),eta:Math.round(t+dist/gs*3600000),gs:Math.round(gs)})
+    }
+    s.fl={ev}}
+  flMsg='';save();const y=window.scrollY;refreshLive();window.scrollTo(0,y)}
+let flMode='at';
+function flPanel(i){
+  const s=state.secs[i],w=s.pkg.rt.wp,ev=flEv(s),p=flPos(s,rwNow()),nx=p?p.nx:1,z=attZ;
+  const inp=(id,l,ph,n)=>`<div class="fld"><label for="${id}"><span class="fl">${l}</span></label><input id="${id}" placeholder="${ph}" autocomplete="off" inputmode="${n?'numeric':'text'}"></div>`;
+  const btn=(a,t,c)=>`<button type="button" class="btn ${c||''}" data-act="fol" data-n="${a}">${t}</button>`;
+  let h='<h3 class="blk">In-flight data</h3>';
+  if(!ev.length)h+=`<div class="gr c2">${inp('flTo','Departure (take-off) time, UTC','hh:mm, empty = now',1)}</div><div class="row">${btn('to','Start','primary')}</div>`;
+  else{
+    const opt=w.map((q,k)=>k?`<option value="${k}"${k===nx?' selected':''}>${esc(flName(q))}</option>`:'').join('');
+    h+=`<div class="rwfs" role="group" aria-label="Kind of update"><button type="button" class="tg" data-act="folm" data-n="at" aria-pressed="${flMode==='at'}">Passing a waypoint</button><button type="button" class="tg" data-act="folm" data-n="dir" aria-pressed="${flMode==='dir'}">Direct to</button></div>
+     <div class="gr c4"><div class="fld"><label for="flWp"><span class="fl">${flMode==='at'?'Waypoint':'Direct to'}</span></label><select id="flWp">${opt}</select></div>${inp('flT','Time, UTC','empty = now',1)}${flMode==='at'?inp('flFu','Fuel on board, kg (optional)','e.g. 12300',1):inp('flB','Bearing to it, °M','e.g. 265',1)+inp('flD','Distance, NM','e.g. 85',1)+inp('flG','Ground speed, kt (optional)','flight plan speed',1)}</div>
+     ${flMode==='dir'?'<p class="note">Bearing and distance to the waypoint, as on the ND. Leave both empty to go direct from the estimated position.</p>':''}<div class="row">${btn('pos','Update position','primary')}</div>`;
+    h+='<h3 class="blk">Entries</h3><div class="derive">'+ev.map(e=>`<div class="dr"><span>${esc(e.k==='to'?'Departure':e.k==='at'?'Passed '+flName(w[e.i]):'Direct to '+flName(w[e.i]))}</span><b>${esc(z(e.t)+(e.k==='at'&&e.fu!=null?', '+n0(e.fu)+' kg':e.k==='dir'?', arriving '+z(e.eta)+' at '+e.gs+' kt':''))}</b></div>`).join('')+`</div><div class="row">${btn('undo','Undo last','ghost')}<button type="button" class="btn ghost" id="flStop" data-act="folstop">Clear in-flight data</button></div>`}
+  return h+`<p class="flmsg" id="flMsg" role="status">${esc(flMsg)}</p>`;
+}
+function flStatus(s,p){
+  const w=s.pkg.rt.wp,n=w.length-1,off=flOff(s),o0=rwOff0(s),row=(a,b,c)=>`<div class="dr"><span>${esc(a)}</span><b${c?` class="${c}"`:''}>${esc(b)}</b></div>`,D=rwNm(s,s.v.dest_icao);
+  if(!p)return '<p class="note">Enter the departure time below and the aircraft starts moving along the route.</p>';
+  if(p.st==='pre')return `<div class="derive">${row('Departure',attZ(p.to))}</div>`;
+  if(p.st==='arr')return `<div class="derive">${row('Estimated arrival at '+D,attZ(off+w[n].t*60000))}</div>`;
+  const N=w[p.nx],late=o0!=null?Math.round((off-o0)/60000):null,fx=flFuel(s),rmAt=()=>{const q=flInt(w,p.t),a=w[q.k-1].rm,b=w[q.k].rm;return a!=null&&b!=null?a+(b-a)*q.f:null},r=rmAt();
+  return `<div class="derive">${row('Next: '+flName(N),attZ(p.dir?p.dir.eta:off+N.t*60000)+', '+n0(p.left)+' NM')}${p.nx<n?row('Arrival '+D,attZ(off+w[n].t*60000)):''}${late!=null?row('Against the flight plan',late===0?'on time':Math.abs(late)+' min '+(late>0?'late':'early'),late>0?'rwfo':'rwfk'):''}${r!=null?row(fx&&p.t>=fx.t?'Expected fuel now, from '+fx.id:'Flight plan fuel now',n0(r+(fx&&p.t>=fx.t?fx.d:0))+' kg'):''}${fx?row('Fuel at '+fx.id+' against the plan',sgn(fx.d)+' kg',fx.d<0?'rwfo':'rwfk'):''}</div>`;
+}
+/* ---------- the zoomable route map ---------- */
+const ETKEY='line-brief.etops.v1';let rwEt=true;try{rwEt=localStorage.getItem(ETKEY)!=='0'}catch(e){}
+const RWR={};                                   /* how each map on screen turns a position into a point */
+const rwZ={k:1,x:0,y:0,fol:false,key:''};let rwZm=null;
+function rwZoomHTML(i){
+  const s=state.secs[i],rt=s.pkg.rt,et=rt.etp.length&&rt.ed;
+  return `<div class="rwzb"><button type="button" class="btn sm" data-act="rwz" data-n="in" aria-label="Zoom in">+</button><button type="button" class="btn sm" data-act="rwz" data-n="out" aria-label="Zoom out">−</button><button type="button" class="btn sm" data-act="rwz" data-n="fit">Whole route</button>${flEv(s).length?`<button type="button" class="btn sm" data-act="rwz" data-n="ac" aria-pressed="${rwZ.fol}">Aircraft</button>`:''}${et?`<button type="button" class="btn sm" data-act="rwz" data-n="et" aria-pressed="${rwEt}">ETOPS circles</button>`:''}</div><div id="rwZm" class="rwzm" tabindex="0" role="application" aria-label="Route map. Pinch, or use plus and minus, to zoom; drag or use the arrow keys to move."></div>`;
+}
+function rwZInit(){
+  const el=$('#rwZm');rwZm=null;delete RWR.z;if(!el)return;
+  const s=S(),v=s.v,pk=s.pkg,rt=pk.rt,wp=rt.wp,W=rwW(),pj=rwProj(s),P=p=>rwP(pj,p.la,p.lo),line=wp.map(P),rw=pk.rw&&pk.rw.pj?pk.rw:null;
+  const al=rt.al.length?[line[line.length-1]].concat(rt.al.map(P)):[],aps=[...new Set(rt.etp.flatMap(e=>e.a.map(a=>a.ic)))].map(ic=>({ic,p:rwAp(s,ic)})).filter(a=>a.p);
+  const ring=rwEt&&rt.ed?aps.map(a=>{const r=[];for(let b=0;b<360;b+=4)r.push(P(rwDest(a.p,b,rt.ed.nm)));return r}):[];
+  const F=rwFrame(line.concat(al,...ring,aps.map(a=>P(a.p))),W,.05,1.15),f=F.f,H=F.H,key=state.sec+'|'+W+'|'+rwEt+'|'+(v.flt||'')+(v.date||'');
+  if(rwZ.key!==key){const keep=rwZ.key&&rwZ.key.split('|')[0]===key.split('|')[0]&&rwZ.k>1&&rwZ.c;rwZ.key=key;if(!keep){rwZ.k=1;rwZ.x=0;rwZ.y=0}else{const q=f(rwP(pj,rwZ.c[0],rwZ.c[1]));rwZ.x=W/2-q[0]*rwZ.k;rwZ.y=H/2-q[1]*rwZ.k}}
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="rwm rwz"><rect width="${W}" height="${H}" class="rws"/><g class="rwgeo">${rwLand(rw,F)}${ring.map(r=>`<path d="${rwPath(r,f,1)}" class="rwr"/>`).join('')}${al.length?`<path d="${rwPath(al,f)}" class="rwalt"/>`:''}<path d="${rwPath(line,f)}" class="rwcase"/><path d="${rwPath(line,f)}" class="rwline"/></g><g class="rwov"></g>${rwAcG('z')}</svg>`;
+  rwZm={el,svg:el.firstChild,geo:$('.rwgeo',el),ov:$('.rwov',el),W,H,s,wp,B:line.map(f),al:al.map(f),aps:aps.map(a=>({n:rwNm(s,a.ic),ic:a.ic,p:f(P(a.p))})),etp:rt.etp.map(e=>({n:e.id,t:e.m,p:f(P(e))})),inv:q=>{/* centre of the view, as a position */const j=F.f([0,0]),k=F.k,g=rwInv(pj,[(q[0]-j[0])/k,(q[1]-j[1])/k]);return g}};
+  RWR.z={f:p=>{const q=f(p);return [q[0]*rwZ.k+rwZ.x,q[1]*rwZ.k+rwZ.y]},pj};
+  rwZBind(el);rwZDraw();
+}
+function rwZClamp(){const m=rwZm,z=rwZ;z.k=Math.max(1,Math.min(40,z.k));z.x=Math.min(0,Math.max(m.W-m.W*z.k,z.x));z.y=Math.min(0,Math.max(m.H-m.H*z.k,z.y));m.el.style.touchAction=z.k>1.01?'none':'pan-y'}
+function rwZDraw(){
+  const m=rwZm;if(!m)return;rwZClamp();const z=rwZ,W=m.W,H=m.H,T=p=>[p[0]*z.k+z.x,p[1]*z.k+z.y],in_=q=>q[0]>4&&q[1]>4&&q[0]<W-4&&q[1]<H-4;
+  z.c=m.inv([(W/2-z.x)/z.k,(H/2-z.y)/z.k]);
+  m.geo.setAttribute('transform',`translate(${z.x.toFixed(2)} ${z.y.toFixed(2)}) scale(${z.k.toFixed(4)})`);
+  const s=m.s,v=s.v,off=rwOff(s),B=m.B.map(T),n=B.length-1,pos=flPos(s,rwNow()),tm=t=>off!=null?attZ(flReal(s,t,off)):'';
+  const tight=[];B.forEach((q,k)=>{if(!k)return;const a=B[k-1],st=Math.min(40,Math.ceil(Math.hypot(q[0]-a[0],q[1]-a[1])/9));for(let j=0;j<st;j++){const p=[a[0]+(q[0]-a[0])*j/st,a[1]+(q[1]-a[1])*j/st];if(in_(p))tight.push(p)}});
+  const lab=[],put=[],dots=[],L=(p,t,c,fs)=>{const q=T(p);if(in_(q))lab.push({x:q[0],y:q[1],s:t.filter(Boolean),c,f:fs})},dot=(p,c,r)=>{const q=T(p);if(in_(q))dots.push(`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${r}" class="${c}"/>`)};
+  L(m.B[0],[v.dep_iata||v.dep_icao,tm(0)],'',14);L(m.B[n],[v.dest_iata||v.dest_icao,tm(m.wp[n].t)],'',14);
+  if(m.al.length){L(m.al[m.al.length-1],[v.alt_iata||v.alt_icao||'ALTN'],'rwta',13);dot(m.al[m.al.length-1],'rwalta',5)}
+  m.aps.filter(a=>[v.dep_icao,v.dest_icao,v.alt_icao].indexOf(a.ic)<0).forEach(a=>{L(a.p,[a.n],'rwtc',13);dot(a.p,'rwap',4.5)});
+  const big=z.k>=1.7;m.etp.forEach(e=>{L(e.p,big?[e.n,tm(e.t)]:[e.n.replace('ETP-','E')],'rwtm',12);dot(e.p,'rwetp',4)});
+  dot(m.B[0],'rwend',5.5);dot(m.B[n],'rwend',5.5);
+  let h=rwLabels(lab,W,H,tight,put),way='',mk='';
+  /* waypoints: appear as there is room, the next one always first; whatever would touch something is left out */
+  {const nx=pos&&pos.st==='air'?pos.nx:-1,list=m.wp.map((w,k)=>k).filter(k=>k>0&&k<n&&!/^ETP-/.test(m.wp[k].id)&&(big||k===nx)&&in_(B[k])).sort((a,b)=>(b===nx)-(a===nx)||(/^TT\d+$/.test(m.wp[a].id)-/^TT\d+$/.test(m.wp[b].id))||a-b),shown=lab.map(l=>[l.x,l.y]);
+    const free=b=>b[0]>2&&b[1]>2&&b[2]<W-2&&b[3]<H-2&&!put.some(q=>b[0]<q[2]+3&&q[0]<b[2]+3&&b[1]<q[3]+2&&q[1]<b[3]+2);
+    list.forEach(k=>{const q=B[k];if(shown.some(p=>Math.hypot(p[0]-q[0],p[1]-q[1])<11))return;
+      const id=flName(m.wp[k]),two=z.k>=3.5?tm(m.wp[k].t):'',old=pos&&pos.st!=='pre'&&k<pos.nx;let ok=null;
+      [two?[id,two]:null,[id]].filter(Boolean).some(t=>{const f=11.5,w=Math.max(...t.map(x=>x.length))*f*.6+2,hh=t.length*f*1.14;return [[q[0]+8,q[1]-hh/2],[q[0]-8-w,q[1]-hh/2],[q[0]+6,q[1]+5],[q[0]-6-w,q[1]+5],[q[0]+6,q[1]-hh-5],[q[0]-6-w,q[1]-hh-5]].some(c=>{const b=[c[0],c[1],c[0]+w,c[1]+hh];if(!free(b))return false;let hit=0;tight.forEach(p=>{if(p[0]>b[0]&&p[0]<b[2]&&p[1]>b[1]&&p[1]<b[3])hit++});if(hit>1)return false;ok={c,b,t,f};return true})});
+      if(!ok&&k!==nx)return;shown.push(q);mk+=`<path d="M${q[0].toFixed(1)} ${(q[1]-4.5).toFixed(1)}l4.2 7.4h-8.4z" class="rwwp${k===nx?' nx':old?' old':''}"/>`;
+      if(ok){put.push(ok.b);way+=ok.t.map((x,j)=>`<text x="${ok.c[0].toFixed(1)}" y="${(ok.c[1]+ok.f*.92+j*ok.f*1.12).toFixed(1)}" class="rwt ${j?'rwt2':k===nx?'rwtn':old?'rwt2':''}" font-size="${j?ok.f-1:ok.f}">${esc(x)}</text>`).join('')}})}
+  m.ov.innerHTML=mk+dots.join('')+way+h;rwTick(true);
+}
+let rwZr=0;const rwZGo=()=>{if(!rwZr)rwZr=requestAnimationFrame(()=>{rwZr=0;rwZDraw()})};
+function rwZAt(cx,cy,q){const z=rwZ,k=Math.max(1,Math.min(40,z.k*q)),r=k/z.k;z.x=cx-(cx-z.x)*r;z.y=cy-(cy-z.y)*r;z.k=k;rwZGo()}
+const rwZFol=on=>{rwZ.fol=on;const b=$('[data-act="rwz"][data-n="ac"]');if(b)b.setAttribute('aria-pressed',on)};
+function rwZBind(el){
+  const P=new Map(),pt=e=>{const r=el.getBoundingClientRect(),k=rwZm.W/r.width;return [(e.clientX-r.left)*k,(e.clientY-r.top)*k]};let tap=0;
+  el.onpointerdown=e=>{P.set(e.pointerId,pt(e));if(rwZ.k>1.01||P.size>1)try{el.setPointerCapture(e.pointerId)}catch(_){}};
+  el.onpointermove=e=>{if(!P.has(e.pointerId))return;const a=P.get(e.pointerId),b=pt(e);
+    if(P.size===1){if(rwZ.k<=1.01)return;if(Math.hypot(b[0]-a[0],b[1]-a[1])<.5)return;rwZ.x+=b[0]-a[0];rwZ.y+=b[1]-a[1];P.set(e.pointerId,b);rwZFol(false);rwZGo()}
+    else{const o=[...P].find(q=>q[0]!==e.pointerId)[1],d0=Math.hypot(a[0]-o[0],a[1]-o[1]),d1=Math.hypot(b[0]-o[0],b[1]-o[1]),m0=[(a[0]+o[0])/2,(a[1]+o[1])/2],m1=[(b[0]+o[0])/2,(b[1]+o[1])/2];P.set(e.pointerId,b);rwZ.x+=m1[0]-m0[0];rwZ.y+=m1[1]-m0[1];if(rwZ.fol)rwZFol(false);if(d0>5)rwZAt(m1[0],m1[1],d1/d0)}};
+  const up=e=>{const q=P.get(e.pointerId);P.delete(e.pointerId);if(e.type==='pointerup'&&q&&!P.size){const t=Date.now();if(t-tap<320){rwZAt(q[0],q[1],2);tap=0}else tap=t}};
+  el.onpointerup=up;el.onpointercancel=up;
+  el.onwheel=e=>{if(!e.ctrlKey&&!e.metaKey&&rwZ.k<=1.01&&e.deltaY>0)return;e.preventDefault();const q=pt(e);rwZAt(q[0],q[1],Math.exp(-e.deltaY*(e.ctrlKey?.012:.0022)))};
+  el.onkeydown=e=>{const m={ArrowLeft:[40,0],ArrowRight:[-40,0],ArrowUp:[0,40],ArrowDown:[0,-40]}[e.key];if(e.key==='+'||e.key==='=')rwZAt(rwZm.W/2,rwZm.H/2,1.6);else if(e.key==='-')rwZAt(rwZm.W/2,rwZm.H/2,.625);else if(m&&rwZ.k>1.01){rwZ.x+=m[0];rwZ.y+=m[1];rwZFol(false);rwZGo()}else return;e.preventDefault()};
+}
+function rwZAct(n){const m=rwZm;if(!m)return;
+  if(n==='in')rwZAt(m.W/2,m.H/2,1.8);else if(n==='out')rwZAt(m.W/2,m.H/2,1/1.8);
+  else if(n==='fit'){rwZFol(false);rwZ.k=1;rwZ.x=rwZ.y=0;rwZGo()}
+  else if(n==='ac'){rwZFol(!rwZ.fol);if(rwZ.fol){if(rwZ.k<4)rwZ.k=5;rwTick()}}
+  else if(n==='et'){rwEt=!rwEt;try{localStorage.setItem(ETKEY,rwEt?'1':'0')}catch(e){}renderInf()}}
+/* ---------- the aircraft on every map of the tab ---------- */
+const rwAcG=k=>rwLive()?`<g class="rwacg" data-ac="${k}" visibility="hidden"><path class="rwdto"/><g class="rwac"><circle r="15"/><path d="M0-11c1 0 1.6 1.3 1.6 2.8V-3L10.500 2.600V5L1.600 2.200V7.200L4.400 9.400V11.200L0 10L-4.400 11.200V9.400L-1.600 7.200V2.200L-10.500 5V2.600L-1.600-3V-8.200C-1.600-9.700-1-11 0-11Z"/></g></g>`:'';
+let flSt='';
+function rwTick(still){
+  if(!rwLive()||document.hidden&&!still)return;const s=S();if(!s.pkg||!s.pkg.rt||!s.pkg.rt.wp)return;
+  const p=flPos(s,rwNow()),w=s.pkg.rt.wp;
+  if(p&&rwZ.fol&&rwZm&&!still){const j=RWR.z,q=j.f(rwP(j.pj,p.la,p.lo));if(Math.hypot(rwZm.W/2-q[0],rwZm.H/2-q[1])>.4){rwZ.x+=rwZm.W/2-q[0];rwZ.y+=rwZm.H/2-q[1];rwZDraw();return}}
+  $$('[data-ac]').forEach(g=>{const j=RWR[g.dataset.ac];if(!p||!j){g.setAttribute('visibility','hidden');return}g.setAttribute('visibility','visible');const ac=g.lastChild,dt=g.firstChild;
+    if(j.side){ac.setAttribute('transform',`translate(${j.x(p.t).toFixed(1)} ${j.y(j.alt(p.t)).toFixed(1)}) rotate(90) scale(.8)`);return}
+    const a=j.f(rwP(j.pj,p.la,p.lo)),n=rwDest(p,p.brg,8),b=j.f(rwP(j.pj,n.la,n.lo));
+    ac.setAttribute('transform',`translate(${a[0].toFixed(1)} ${a[1].toFixed(1)}) rotate(${(Math.atan2(b[0]-a[0],a[1]-b[1])*180/Math.PI).toFixed(1)})`);
+    if(p.dir){const X=j.f(rwP(j.pj,w[p.dir.i].la,w[p.dir.i].lo)),o=j.f(rwP(j.pj,p.dir.la,p.dir.lo));dt.setAttribute('d',`M${o.map(x=>x.toFixed(1)).join(' ')}L${X.map(x=>x.toFixed(1)).join(' ')}`)}else dt.setAttribute('d','')});
+  const e=$('#flStat');if(e){const h=flStatus(s,p);if(h!==flSt||!e.firstChild){flSt=h;e.innerHTML=h}}
+  /* the next waypoint changed: redraw the names */
+  const nx=p&&p.st==='air'?p.nx:-1;if(rwZm&&!still&&rwZ.nx!==nx){rwZ.nx=nx;rwZDraw()}
+}
+setInterval(()=>{try{rwTick()}catch(e){}},2000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)try{rwTick()}catch(e){}});
+function infHTML(){
+  const s=S(),ok=s.pkg&&s.pkg.rt&&s.pkg.rt.wp&&s.pkg.rt.wp.length>2,old=ok&&!s.pkg.rt.wp.some(w=>w.gs);
+  const head='<div class="mhead"><h1>In-flight data</h1><p class="lead">Your estimated position on every map, from the departure time and the updates you enter.</p></div>';
+  if(!ok||old)return head+`<p class="note">${old?'Load the flight package again in Dispatch: this tab needs data that the older version did not keep.':'Load the flight package in Dispatch for this sector first.'}</p>`;
+  return head+'<p class="wxmarg">Estimate from the flight plan and your entries. Not for navigation.</p><div class="inf"><div id="infMap"></div><div id="flStat"></div><div id="flPan"></div><div id="rwWx" hidden></div><div id="rwFuel" hidden></div><div id="etpWx"></div></div>';
+}
+/* parts that hold typed text are redrawn only when their own content changes */
+function renderInf(){
+  if(!rwLive()||!$('#infMap'))return;const put=(q,h,k)=>{const e=$(q);if(e&&e._h!==k){e._h=k;e.innerHTML=h;return true}return false},s=S(),i=state.sec,ev=JSON.stringify(flEv(s));
+  if(put('#infMap',rwZoomHTML(i),i+'|'+rwEt+'|'+(flEv(s).length>0)+'|'+rwW()+'|'+(s.v.flt||'')+(s.v.date||''))||!rwZm)rwZInit();else rwZDraw();
+  put('#flPan',flPanel(i),i+'|'+ev+'|'+flMode);{const h=etpWxHTML(i);put('#etpWx',h,h)}renderRw();rwTick();
+}
 /*RW_END*/
 
 /* ---------- views ---------- */
@@ -3873,7 +4093,7 @@ function closeSumFull(){
 }
 document.addEventListener('keydown',e=>{if(flowP!=null){const m=e.target&&e.target.closest&&e.target.closest('g[data-act="flow-go"]');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flowGo(+m.dataset.i);return}if(e.key==='Escape'){flowClose();return}if(e.key==='ArrowRight'){flowGo(flowI+1);return}if(e.key==='ArrowLeft'){flowGo(flowI-1);return}}const m=e.target&&e.target.closest&&e.target.closest('g[data-act="af-step"]');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();afSet(+m.dataset.i);return}if(e.key!=='Escape')return;if(clOpen||noteOpen){closeCl();return}if(sumFull)closeSumFull()});
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&sumFull)closeSumFull()}));
-function render(){state.tab=normTab(state.tab);const lite=LITE.has(state.tab);['#strip','#sectors','#bar'].forEach(q=>{const e=$(q);if(e)e.hidden=lite});renderNav();$('#main').innerHTML=state.tab==='dsp'?dspHTML():state.tab==='cab'?cabHTML():state.tab==='pof'?pofHTML():state.tab==='brf'?brfHTML():state.tab==='kt'?ktHTML():state.tab==='jmp'?jmpHTML():state.tab==='lim'?limHTML():state.tab==='mem'?memHTML():modHTML(state.tab);syncDom();renderNt();refreshLive();renderCloud();
+function render(){state.tab=normTab(state.tab);const lite=LITE.has(state.tab);['#strip','#sectors','#bar'].forEach(q=>{const e=$(q);if(e)e.hidden=lite});renderNav();$('#main').innerHTML=state.tab==='dsp'?dspHTML():state.tab==='cab'?cabHTML():state.tab==='pof'?pofHTML():state.tab==='brf'?brfHTML():state.tab==='kt'?ktHTML():state.tab==='jmp'?jmpHTML():state.tab==='inf'?infHTML():state.tab==='lim'?limHTML():state.tab==='mem'?memHTML():modHTML(state.tab);syncDom();renderNt();refreshLive();renderCloud();
   if(sumFull){const p=$('[data-sum="'+sumFull+'"]');if(p)p.closest('.sumbox').classList.add('full');else closeSumFull()}
   applySumFont();tabIntoView();if(state.tab==='kt'&&ktQuery){ktFilter(ktQuery);gsShow(ktQuery)}}
 function refreshLive(){
@@ -3972,7 +4192,7 @@ function applyClrSuggest(s){
     if(x){s.v[k]=x;s.src[k]='route'}else if(s.src[k]==='route'){delete s.v[k];delete s.src[k]}});
 }
 function applyParsed(idx,p,text){
-  const s=state.secs[idx];
+  const s=state.secs[idx],was=[s.v.flt,s.v.date,s.v.dep_icao,s.v.dest_icao].join();
   /* title and (O) are typed by hand for one MEL item: drop them when the OFP puts another item in that slot */
   [1,2,3].forEach(n=>{const k='mel'+n+'_';if(s.v[k+'ref']&&s.v[k+'ref']!==p.v[k+'ref']&&(p.v[k+'ref']||s.src[k+'ref']==='ofp')){['title','o'].forEach(f=>{delete s.v[k+f];delete s.src[k+f]})}});
   /* a "No MEL / CDL" left from an earlier OFP must not survive an OFP that does not say it */
@@ -3993,6 +4213,8 @@ function applyParsed(idx,p,text){
      previous package is dropped */
   Object.keys(s.src).forEach(k=>{if(s.src[k]==='pkg'){delete s.v[k];delete s.src[k]}});
   s.pkg=parseOfpExtra(text,'');s.pkg.rt=parseRoute(text);
+  if(s.fl){const w=s.pkg.rt.wp,ev=flEv(s).map(e=>{if(e.k==='to')return e;const i=w.findIndex(q=>q.id===e.id);return i>0?Object.assign({},e,{i}):null}).filter(Boolean);s.fl=was===[s.v.flt,s.v.date,s.v.dep_icao,s.v.dest_icao].join()&&ev.length&&ev[0].k==='to'?{ev}:null}
+  if(was!==[s.v.flt,s.v.date,s.v.dep_icao,s.v.dest_icao].join())s.rwx=null;
   const cw=parseCrew(text);if(cw.pic||cw.fo||cw.dsp)crewDb[idx]=Object.assign({flt:s.v.flt||'',date:s.v.date||''},cw);else delete crewDb[idx];saveCrew();
   state.raw[idx]=text;
   applyClrSuggest(s);
@@ -4028,6 +4250,7 @@ function applyPack(idx,k,charts){
       const dt=metarDayTime(a.metar);if(dt){v['wx_'+x+'_t']=dt;s.src['wx_'+x+'_t']='pkg'}
       if(a.taf&&applyTempoExtract(x,s).ok)s.src['wx_'+x+'_tempo']='pkg';
       if(a.metar||a.taf)got.push(a.icao)});
+    if(!w.bad){const o=s.rwx||{};s.rwx={};etpIcs(s).forEach(ic=>{const a=w.ap[ic],p=o[ic];if(p&&p.dl&&(!a||wxLater(p.metar,a.metar)))s.rwx[ic]=p;else if(a&&(a.metar||a.taf))s.rwx[ic]={metar:a.metar||'',taf:a.taf||'',dl:0}})}
     out.push(w.bad?'<b>The weather pages could not be read safely.</b> Download or paste the weather.':'Weather: '+(esc(got.join(', '))||'nothing found')+(w.at?', as of '+w.at+'Z':'')+'. SIGMET: '+w.sig.length+'.')}
   else out.push('<b>No weather pages in this PDF.</b>');
   {const r=s.pkg.rw;out.push(r.err?(k.sigwx.length?'<b>'+esc(r.err)+'.</b> Use the original charts.':esc(r.err)+'.'):(r.warn.length?'<b>Route weather read in part.</b> Use the original charts.':'Route weather: '+r.ch.length+' chart'+(r.ch.length>1?'s':'')+' read.'))}
@@ -4221,9 +4444,14 @@ document.addEventListener('click',e=>{
   if(a==='kt-all'){const o=b.dataset.open==='1';$$('details.kt-sec').forEach(d=>{if(!d.hidden){d.open=o;state.open[d.dataset.seckey]=o}});save();return}
   if(a==='pofx-all'){const o=b.dataset.open==='1';$$('details.pt-x').forEach(d=>{d.open=o;state.open[d.dataset.seckey]=o});if(o)$$('details.sec[data-seckey^="pof."]').forEach(d=>{if(d.querySelector('details.pt-x')){d.open=true;state.open[d.dataset.seckey]=true}});save();return}
   if(a==='pof-all'){const o=b.dataset.open==='1';$$('details[data-seckey^="pof."]').forEach(d=>{d.open=o;state.open[d.dataset.seckey]=o});save();return}
-  if(a==='rwf'){rwfStep=b.dataset.n;renderRw();const q=$$('[data-act="rwf"]').find(x=>x.dataset.n===rwfStep);if(q)try{q.focus({preventScroll:true})}catch(_){}return}
+  if(a==='rwz'){rwZAct(b.dataset.n);return}
+  if(a==='fol'){flAct(b.dataset.n);return}
+  if(a==='folm'){flMode=b.dataset.n;flMsg='';renderInf();return}
+  if(a==='folstop'){arm(b,'Clear in-flight data',()=>flAct('stop'));return}
+  if(a==='rwf'){rwfStep=b.dataset.n;renderRw();const q=$$('[data-act="rwf"]').find(x=>x.dataset.n===rwfStep);rwTick(true);if(q)try{q.focus({preventScroll:true})}catch(_){}return}
   if(a==='att-go'){const d=$('details[data-seckey="'+b.dataset.k+'"]');if(d){d.open=true;state.open[b.dataset.k]=true;save();const nv=$('.nav'),off=nv?nv.getBoundingClientRect().height:0;window.scrollTo({top:window.scrollY+d.getBoundingClientRect().top-off-8,behavior:'smooth'})}return}
-  if(a==='wx-dl'){wxDownload(b.dataset.wx);return}
+  if(a==='etpwx'){etpDownload(s);return}
+  if(a==='wx-dl'){const all=b.dataset.wx==='all';wxDownload(b.dataset.wx).then(async()=>{if(!all||!wxApiKey||!etpIcs(s).length)return;const m=$('#wxMsg'),t=m?m.textContent:'',n=await etpDownload(s),e=$('#wxMsg');if(e&&t)e.textContent=t+' '+(n?'ETP airports: '+n+' of '+etpIcs(s).length+' downloaded, saved in In-flight data.':'The ETP airports could not be downloaded; the saved reports were kept.')});return}
   if(a==='wx-tempo'){wxExtractTempo(b.dataset.wx);return}
   if(a==='tk-apply'){s.v.tk_on=b.dataset.val;delete s.src.tk_on;syncDom();refreshLive();save();return}
   if(a==='collapse-sec'){const d=b.closest('details[data-seckey]');if(d){d.open=false;const sm=d.querySelector('summary');if(sm)try{sm.scrollIntoView({block:'start',behavior:'smooth'})}catch(_){}}return}
