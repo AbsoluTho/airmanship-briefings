@@ -286,6 +286,10 @@ table.fltbl tr.best td{color:var(--ok);font-weight:600}
 .inf{display:flex;flex-direction:column;gap:12px;margin-top:10px}.inf #flPan{display:flex;flex-direction:column;gap:10px}.rwzb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.rwzb [aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
 .rwzm{overflow:hidden;user-select:none;-webkit-user-select:none;cursor:grab}.rwgeo path,.rwgeo polyline,.rwgeo rect{vector-effect:non-scaling-stroke}.rwm.rwz{overflow:hidden}
 .rwwp{fill:var(--surface);stroke:var(--mag);stroke-width:1.4}.rwwp.nx{fill:var(--mag)}.rwwp.old{stroke:var(--ink3)}.rwtn{fill:var(--mag)}
+/* v1.83: a waypoint with your actual time and fuel is solid green; the ones after it, worked out from it, are green outlines (John) */
+.rwwp.ok{fill:var(--ok);stroke:var(--ok)}.rwwp.okp{stroke:var(--ok);stroke-width:1.8}.rwt.rwtok{fill:var(--ok)}
+.rwblk{fill:var(--surface);fill-opacity:.9;stroke:var(--line);stroke-width:1}
+.wpa-panel .derive{margin:0}.wpa-panel .gr{margin:0}.wpa-panel .wpa-st{font:600 12px var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--ok)}
 .gpsb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;border:1px solid var(--line);border-left:4px solid var(--ink3);background:var(--surface);padding:10px 12px}.gpsb p{flex:1 1 200px;margin:0;font-size:14px;color:var(--ink2)}.gpsb.ok{border-left-color:var(--ok)}.gpsb.warn{border-left-color:var(--warn)}.gpsb.bad{border-left-color:var(--bad)}.gpsb.bad p{color:var(--bad);font-weight:600}.rwacg.gps .rwac path{fill:#4CE08A}
 .rwac circle{fill:var(--surface);fill-opacity:.55;stroke:none}.rwac path{fill:#FFD400;stroke:#0B1117;stroke-width:1.1}.rwdto{fill:none;stroke:#FFD400;stroke-width:2.2;stroke-dasharray:6 4}.flmsg{margin:0;color:var(--bad);font-weight:600;font-size:14px}.flmsg:empty{display:none}.flmsg.ok{color:var(--ink2);font-weight:500}
 #etpWx{display:flex;flex-direction:column;gap:8px}#etpWx:empty{display:none}.rwfc.n{border-left-color:var(--ink3)}.rwfc h4 .pill{float:right}.etpw{margin:4px 0;font-weight:600}.rwfc.a .etpw{color:var(--warn)}.rwfc.r .etpw{color:var(--bad)}.etpr{margin:6px 0 0;padding:8px 10px;background:var(--sunk);border:1px solid var(--line);font:400 12.5px/1.5 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
@@ -949,7 +953,7 @@ li.ntli{list-style:none;margin:4px 0 0 -16px;padding:4px 8px;background:var(--bg
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.82.2</span></div>
+    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.83.0</span></div>
   </header>
   <div class="nav"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav><div class="sectors" id="sectors" role="group" aria-label="Sector"></div></div>
   <div class="strip" id="strip" aria-live="polite"></div>
@@ -2477,7 +2481,7 @@ function attCheck(i){
     if(!x.l&&!x.gap&&at!=null)info.push(v[ic+'_icao']+' weather within the limits of this card at '+attZ(at));
     const sn=(pk.snow||[]).find(y=>y.icao===v[ic+'_icao']);if(sn)add(amb,n+': SNOWTAM issued',lbl,'dsp.wx',[sn.txt]);
   });
-  const sh=num(v.shear_v);if(sh!=null&&sh>=6)add(amb,'Max shear '+v.shear_v+(v.shear_w?' at '+v.shear_w:''),SHEAR_PH[v.shear_ph]?SHEAR_PH[v.shear_ph].toLowerCase():'Route','dsp.route',[v.shear_ete?'ETE '+eteFmt(v.shear_ete):'']);
+  const sh=num(v.shear_v);if(sh!=null&&sh>=6)add(amb,'Max shear '+v.shear_v+(v.shear_w?' at '+v.shear_w:''),SHEAR_PH[v.shear_ph]?SHEAR_PH[v.shear_ph].toLowerCase():'Route','dsp.wx',[v.shear_ete?'ETE '+eteFmt(v.shear_ete):'']);
   /* SIGMET against the time in that FIR */
   const eet=pk.eet||[],firIn=f=>{const j=eet.findIndex(e=>e.f===f);return j<0||off==null?null:{from:off+eet[j].m*60000,to:j+1<eet.length?off+eet[j+1].m*60000:(eta!=null?eta:off+eet[j].m*60000+H)}};
   (pk.sig||[]).forEach(g=>{const t=firIn(g.fir)||(etd!=null&&eta!=null?{from:etd,to:eta}:null),f=attDhm(g.from,etd||0),to=attDhm(g.to,etd||0),M=30*60000;
@@ -2568,6 +2572,8 @@ function dcHTML(i){
   const isa=num(v.isa),rh=[v.fl?'FL'+v.fl:'',v.ci?'CI '+v.ci:'',v.wind?(v.wind_dir==='HD'||v.wind_dir==='TL'?v.wind_dir+' ':'')+v.wind+' KT':'',isa!=null?'ISA '+(isa>0?'+':'')+isa:''].filter(Boolean).join(', ');R.route=rh?'('+rh+')':'';
   O.route+=aptNotes(v,c);
   O.wx+=A.info.filter(x=>/ weather within the limits of this card at /.test(x)).map(x=>ln(x.replace(' weather within the limits of this card at ',' at ')+': nothing below the limits')).join('');if(v.dep_icao&&!v.wx_dep_metar&&!v.wx_dep_taf&&!v.wx_arr_metar&&!v.wx_arr_taf)O.wx+=ln('No METAR or TAF yet');
+  /* John (v1.83): Max shear belongs to the weather; at 6 or more it is also an amber item above */
+  {const n=num(v.shear_v);if(v.shear_v&&!(n!=null&&n>=6))O.wx+=ln('Max shear '+v.shear_v+(v.shear_w?' at '+v.shear_w:'')+(SHEAR_PH[v.shear_ph]?', '+SHEAR_PH[v.shear_ph].toLowerCase():'')+(v.shear_ete?', ETE '+eteFmt(v.shear_ete):''))}
   if(A.nt){R.notam=A.nt.set.size+' picked of '+A.nt.tot;if(A.nt.sup.length)O.notam+=ln('AIP supplements in force, read them in the list: '+A.nt.sup.join(', '));O.notam+=ln((A.nt.tot-A.nt.set.size)+' more in the full list, not picked by the app')}else if(v.dep_icao)O.notam+=ln('No NOTAMs imported yet');
   const px=paxTxt(s);R.load=v.pax||v.lf_pax?'PAX '+(v.pax||v.lf_pax):'';O.load=(px?ln(px.charAt(0).toUpperCase()+px.slice(1)):'')+O.load+kv(loadList(s).filter(x=>x[0]!=='PAX'));
   O.fuel+=kv(fuelList(s).map(x=>[x[0],x[1]||'',x[2]]))+(v.dsp_rmk?ln('Dispatcher: '+v.dsp_rmk):'')+(/^Planned/.test(v.tk_on||'')?ln('Tankering '+v.tk_on.toLowerCase()):'');
@@ -2876,11 +2882,13 @@ function rwWxHTML(i){
   const lab=[],L=(t,x,c,fs)=>{const q=f(C.at(t));lab.push({x:q[0],y:q[1],s:x,c,f:fs})};
   L(0,[apNm(v.dep_icao,v.dep_iata),z(0)],'',14);L(C.alt.end,[apNm(v.dest_icao,v.dest_iata),z(C.alt.end)],'',14);
   const etp=(pk.rt.etp||[]).map(e=>({id:e.id,t:e.m}));etp.forEach(e=>L(e.t,[e.id,z(e.t)],'rwtc',12));
-  const mw=wp.filter(w=>w.wd&&w.t>=C.alt.toc&&w.t<=C.alt.tod).reduce((b,w)=>!b||+w.wd.slice(4)>+b.wd.slice(4)?w:b,null);if(mw)L(mw.t,['Max wind '+mw.wd,mw.id+' '+z(mw.t)],'',11.5);
+  const mw=wp.filter(w=>w.wd&&w.t>=C.alt.toc&&w.t<=C.alt.tod).reduce((b,w)=>!b||+w.wd.slice(4)>+b.wd.slice(4)?w:b,null);if(mw){L(mw.t,['Max wind '+mw.wd,mw.id+' '+z(mw.t)],'',11.5);lab[lab.length-1].nw=1}
+  /* John (v1.83): the max shear of the OFP is written on the map too */
+  const shN=num(v.shear_v),shW=String(v.shear_w||'').toUpperCase(),sw=shN!=null?wp.find(w=>w.id===shW):null;if(sw){L(sw.t,['Max shear '+v.shear_v,sw.id+' '+z(sw.t)],shN>=6?'rwta':'',11.5);lab[lab.length-1].nw=1}
   const dot=(t,c,r)=>{const q=f(C.at(t));return `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${r}" class="${c}"/>`};
   const live=rwZoom(),pat=`<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" class="rwhb"/><path d="M0 0V8" class="rwhl"/></pattern>`,geo=`${rwLand(rw,F)}${ars.map(area).join('')}${C.ch.map((c,k)=>C.shown[k].length||C.min.some(m=>m.c===c)?c.c.je.filter(j=>{const q=rwUn(j);return C.jets.some(t=>C.min[t].c===c&&rwLineD(C.min[t].p,q)<6)}).map(j=>`<path d="${rwPath(rwUn(j),f)}" class="rwj"/>`).join(''):'').join('')}<path d="${rwPath(C.min.map(m=>m.p),f)}" class="rwcase"/>${segs}`;
-  if(live)RWM.w={W,H:F.H,F,pj:rw.pj,f,B:C.X.map(f),wp,defs:pat,geo,two:w=>rwWxTwo(w,C),px:rwNmPx(f,rw.pj,wp),vk:'w|'+i+'|'+W+'|'+(v.flt||'')+(v.date||''),lab:lab.map(l=>({p:[l.x,l.y],s:l.s,c:l.c,f:l.f})),dots:etp.map(e=>({p:f(C.at(e.t)),c:'rwetp',r:4})).concat(mw?[{p:f(C.at(mw.t)),c:'rwend',r:3}]:[],[{p:f(C.at(0)),c:'rwend',r:5.5},{p:f(C.at(C.alt.end)),c:'rwend',r:5.5}])};
-  const map=live?rwZBox('w'):`<svg viewBox="0 0 ${W} ${F.H}" class="rwm" role="img" aria-label="Weather areas along the route"><defs>${pat}</defs><rect width="${W}" height="${F.H}" class="rws"/>${geo}${etp.map(e=>dot(e.t,'rwetp',4)).join('')}${mw?dot(mw.t,'rwend',3):''}${dot(0,'rwend',5.5)}${dot(C.alt.end,'rwend',5.5)}${rwLabels(lab,W,F.H,C.min.map(m=>f(m.p)))}</svg>`;
+  if(live){const A=wpAct(s);RWM.w={W,H:F.H,F,pj:rw.pj,f,B:C.X.map(f),wp,defs:pat,geo,two:w=>rwWxTwo(w,C,sw===w),blk:1,gc:k=>A[k]?A[k].g:'',tap:wpaOpen,px:rwNmPx(f,rw.pj,wp),vk:'w|'+i+'|'+W+'|'+(v.flt||'')+(v.date||''),lab:lab.map(l=>({p:[l.x,l.y],s:l.s,c:l.c,f:l.f,nw:l.nw})),dots:etp.map(e=>({p:f(C.at(e.t)),c:'rwetp',r:4})).concat(mw?[{p:f(C.at(mw.t)),c:'rwend',r:3}]:[],sw&&sw!==mw?[{p:f(C.at(sw.t)),c:'rwend',r:3}]:[],[{p:f(C.at(0)),c:'rwend',r:5.5},{p:f(C.at(C.alt.end)),c:'rwend',r:5.5}])}}
+  const map=live?rwZBox('w'):`<svg viewBox="0 0 ${W} ${F.H}" class="rwm" role="img" aria-label="Weather areas along the route"><defs>${pat}</defs><rect width="${W}" height="${F.H}" class="rws"/>${geo}${etp.map(e=>dot(e.t,'rwetp',4)).join('')}${mw?dot(mw.t,'rwend',3):''}${sw&&sw!==mw?dot(sw.t,'rwend',3):''}${dot(0,'rwend',5.5)}${dot(C.alt.end,'rwend',5.5)}${rwLabels(lab,W,F.H,C.min.map(m=>f(m.p)))}</svg>`;
   /* side view */
   const ph=live?Math.round(Math.max(270,Math.min(360,W*.42))):Math.round(Math.max(200,Math.min(300,W*.42))),l=30,r=8,t0=24,b0=24,end=C.alt.end||1,x=t=>l+(W-l-r)*t/end,y=q=>ph-b0-(ph-b0-t0)*Math.min(q,470)/470;
   let box='',boxT='';const kinds={},boxes=[];C.min.forEach(m=>[...m.hit,...m.oth].forEach(a=>{const k=a.k+a.s+a.lo+a.hi+a.tx;const g=(kinds[k]=kinds[k]||{a,r:[]}).r,u=g[g.length-1];if(u&&m.t-u[1]<=1)u[1]=m.t;else g.push([m.t,m.t])}));
@@ -2893,7 +2901,7 @@ function rwWxHTML(i){
   const side=live?rwZBox('v'):`<svg viewBox="0 0 ${W} ${ph}" class="rwm" role="img" aria-label="Weather, terrain and flight level along the route"><rect width="${W}" height="${ph}" class="rwbg"/>${grid}${body}${boxT}${etp.map(e=>`<text x="${x(e.t).toFixed(1)}" y="12" text-anchor="middle" class="rwax rwtc">${e.id}</text>`).join('')}${hr.join('')}</svg>`;
   const has=k=>ars.some(k),key=(c,t)=>`<span><i class="${c}"></i>${t}</span>`;
   const warn=rw.warn.length?`<p class="wxmarg">Not everything on the charts was read: ${esc(rw.warn.join('; '))}.${esc(look)}</p>`:'';
-  return head+warn+map+`<div class="rwk">${key('k-g','No area at your level')}${has(a=>a.k==='turb'&&a.s!==1)?key('k-s',ars.some(a=>a.k==='turb'&&a.s===0)?'Severe or not read':'Severe turbulence'):''}${has(a=>a.k==='turb'&&a.s===1)?key('k-m','Moderate turbulence'):''}${has(a=>a.k==='ice')?key('k-i','Icing'):''}${has(a=>a.k==='cb')?key('k-c','CB'):''}${C.jets.length?key('k-j','Jet stream'):''}${C.runs.some(q=>q.nc)?key('k-n','No chart for this time'):''}</div>
+  return head+warn+map+(live?'<p class="note">Zoom in for the wind, level, ISA deviation, SAT and shear of each waypoint. Tap a waypoint to enter your actual time and fuel.</p>':'')+`<div class="rwk">${key('k-g','No area at your level')}${has(a=>a.k==='turb'&&a.s!==1)?key('k-s',ars.some(a=>a.k==='turb'&&a.s===0)?'Severe or not read':'Severe turbulence'):''}${has(a=>a.k==='turb'&&a.s===1)?key('k-m','Moderate turbulence'):''}${has(a=>a.k==='ice')?key('k-i','Icing'):''}${has(a=>a.k==='cb')?key('k-c','CB'):''}${C.jets.length?key('k-j','Jet stream'):''}${C.runs.some(q=>q.nc)?key('k-n','No chart for this time'):''}</div>
    <h3 class="blk">Along the route</h3>${side}<div class="rwk">${key('k-f','Your flight level')}${rw.tr.length?key('k-t','Tropopause'):''}${key('k-mo','Grid MORA')}</div>
    <h3 class="blk">What to expect</h3>${C.runs.map(q=>`<div class="rwx ${q.nc?'n':RWCL[q.l]}"><span>${z(q.a)} to ${z(q.b)}</span><b>${esc(q.t)}</b><ul>${q.li.map(y=>`<li>${esc(y)}</li>`).join('')}</ul></div>`).join('')}
    <p class="note">Read from the charts valid ${esc(rw.ch.map(c=>attZ(c.at)).join(' and '))}, PDF page${rw.ch.length>1?'s':''} ${esc(rw.ch.map(c=>c.pg).join(' and '))}, for take-off at ${z(0)}. Each part of the route uses the chart nearest in time. The charts cover FL${pad3(rw.ch[0].lo)} to FL${pad3(rw.ch[0].hi)}. Climb and descent levels are estimated. Check it against the original charts.</p>`;
@@ -2906,20 +2914,12 @@ let rwfStep='all',rwfSel=-1;
 /* fuel log (John): planned time and fuel over each waypoint, and what you actually had there. Tap a waypoint on the fuel map, or pick it in the list. */
 const flogGet=s=>s.flog&&typeof s.flog==='object'?s.flog:{};
 function flogPT(s,t){const o=rwOff(s);if(o!=null)return attZ(o+t*60000);const h=Math.floor(t/60),m=Math.round(t%60);return '+'+h+':'+String(m).padStart(2,'0')}
-function flogHTML(s,Q){const wp=s.pkg.rt.wp,G=flogGet(s),pf=w=>w.rm!=null?w.rm+Q.xa(w.t):null,ok=k=>k>0&&k<wp.length&&!/^-?ETP-|^-T[OC][CD]-$/.test(wp[k].id),sel=ok(rwfSel)?rwfSel:-1,w=sel>=0?wp[sel]:null,a=sel>=0?G[sel]||{}:{};
-  const opts=wp.map((x,k)=>ok(k)?`<option value="${k}"${k===sel?' selected':''}>${esc(flName(x))}${G[k]?' ✓':''}</option>`:'').join('');
-  let h=`<div class="flog"><div class="flogh"><b>Fuel log</b><span class="note">Tap a waypoint on the map, or choose it here.</span></div><div class="flogf"><select id="flogWp" aria-label="Waypoint"><option value="-1">Waypoint…</option>${opts}</select>`;
-  if(w)h+=`<span class="flogp">Planned ${esc(flogPT(s,w.t))}${pf(w)!=null?' · '+n0(pf(w))+' kg':''}</span><input id="flogT" inputmode="numeric" placeholder="Actual time hh:mm" value="${esc(a.t||'')}"><input id="flogF" inputmode="numeric" placeholder="Actual fuel kg" value="${a.fu!=null?a.fu:''}"><button type="button" class="btn sm" data-act="flog" data-n="save">Save</button>${G[sel]?'<button type="button" class="btn sm" data-act="flog" data-n="del">Clear</button>':''}`;
-  h+='</div><p class="note" id="flogMsg"></p>';
-  const ks=Object.keys(G).map(Number).filter(k=>wp[k]).sort((x,y)=>x-y);
-  if(ks.length)h+='<div class="flogl"><div class="flr flhd"><span>Waypoint</span><span>Time plan / actual</span><span>Fuel plan / actual</span><span>Diff</span></div>'+ks.map(k=>{const x=wp[k],g=G[k],p=pf(x),d=g.fu!=null&&p!=null?g.fu-p:null;
-    return `<div class="flr"><span>${esc(flName(x))}</span><span>${esc(flogPT(s,x.t))} / ${esc(g.t?g.t+'Z':'—')}</span><span>${p!=null?n0(p):'—'} / ${g.fu!=null?n0(g.fu):'—'}</span><span class="${d!=null&&d<0?'bad':''}">${d!=null?sgn(d):'—'}</span></div>`}).join('')+'</div>';
+function flogHTML(s,Q){const wp=s.pkg.rt.wp,A=wpAct(s),pf=w=>w.rm!=null?w.rm+Q.x:null,ks=A.map((a,k)=>a&&a.g==='a'?k:-1).filter(k=>k>0);
+  const opts=wp.map((x,k)=>k&&!/^-?ETP-/.test(x.id)?`<option value="${k}">${esc(flName(x))}${A[k]&&A[k].g==='a'?' ✓':''}</option>`:'').join('');
+  let h=`<div class="flog"><div class="flogh"><b>Actual time and fuel</b><span class="note">Tap a waypoint on any map, or choose it here.</span></div><div class="flogf"><select id="flogWp" aria-label="Waypoint"><option value="-1">Waypoint…</option>${opts}</select></div>`;
+  if(ks.length)h+='<div class="flogl"><div class="flr flhd"><span>Waypoint</span><span>Time plan / actual</span><span>Fuel plan / actual</span><span>Diff</span></div>'+ks.map(k=>{const x=wp[k],g=A[k],p=pf(x),d=g.fu!=null&&p!=null?g.fu-p:null;
+    return `<div class="flr"><span>${esc(flName(x))}</span><span>${esc(flogPT(s,x.t))} / ${esc(attZ(g.t))}</span><span>${p!=null?n0(p):'—'} / ${g.e.fu!=null?n0(g.e.fu):'—'}</span><span class="${d!=null&&d<0?'bad':''}">${g.e.fu!=null&&d!=null?sgn(d):'—'}</span></div>`}).join('')+'</div>';
   return h+'</div>'}
-function flogAct(n){const s=S(),G=Object.assign({},flogGet(s)),k=rwfSel,msg=m=>{const e=$('#flogMsg');if(e)e.textContent=m};if(!(k>0))return;
-  if(n==='del'){delete G[k]}else{const t=($('#flogT')||{}).value||'',f=(($('#flogF')||{}).value||'').replace(/[, ]/g,''),tm=t.trim().match(/^(\d{1,2})[:. ]?(\d{2})\s*Z?$/i);
-    if(t.trim()&&(!tm||+tm[1]>23||+tm[2]>59))return msg('Enter the time as hh:mm, in UTC.');if(f&&!/^\d{2,5}$/.test(f))return msg('Enter the fuel in kg, for example 8650.');if(!t.trim()&&!f)return msg('Enter the time, the fuel, or both.');
-    G[k]={t:tm?String(+tm[1]).padStart(2,'0')+':'+tm[2]:'',fu:f?+f:null}}
-  s.flog=Object.keys(G).length?G:null;save();renderRw()}
 const RWF_CASE={o:'One engine',c:'Both engines',d:'Depressurization'};
 function rwFuel(i){
   const s=state.secs[i],v=s.v,rt=s.pkg&&s.pkg.rt;if(!rt||!rt.wp||rt.wp.length<3)return null;
@@ -2966,7 +2966,7 @@ function rwFuelHTML(i){
   const tight=[];line.forEach((q,k)=>{if(k)for(let j=0;j<8;j++)tight.push(f([line[k-1][0]+(q[0]-line[k-1][0])*j/8,line[k-1][1]+(q[1]-line[k-1][1])*j/8]))});
   const showAl=step==='all'||step==='dest',geo=`${rwLand(rw,F)}${g}${showAl&&al.length?`<path d="${rwPath(al,f)}" class="rwalt"/>`:''}<path d="${rwPath(line,f)}" class="rwcase"/><path d="${rwPath(line,f)}" class="rwline"/>`,D0=[];
   Object.keys(pos).filter(a=>!cur||cur.ap.indexOf(a)>=0).forEach(a=>D0.push({p:f(pos[a]),c:'rwap',r:4.5}));Q.st.forEach(q=>D0.push({p:f(P(q.e)),c:'rwetp',r:q===cur?6:4}));if(showAl&&al.length)D0.push({p:f(al[al.length-1]),c:'rwalta',r:5});if(step==='dest'&&td)D0.push({p:f(P(td)),c:'rwetp',r:4});D0.push({p:f(line[0]),c:'rwend',r:5.5},{p:f(end),c:'rwend',r:5.5});
-  if(rwZoom())RWM.f={W,H:F.H,F,pj,f,B:line.map(f),wp,geo,lab:lab.map(l=>({p:[l.x,l.y],s:l.s,c:l.c,f:l.f,cc:l.cc})),dots:D0,two:w=>{const k=wp.indexOf(w),pl=[flogPT(s,w.t),w.rm!=null?n0(w.rm+Q.xa(w.t)):''].filter(Boolean).join(' · '),a=flogGet(s)[k];return pl+(a?'\nACT '+[a.t?a.t+'Z':'',a.fu!=null?n0(a.fu)+(w.rm!=null?' ('+sgn(a.fu-(w.rm+Q.xa(w.t)))+')':''):''].filter(Boolean).join(' · '):'')},px:rwNmPx(f,pj,wp),tap:k=>{rwfSel=k;renderRw();const e=$('#flogT');if(e)try{e.focus({preventScroll:true})}catch(_){}},vk:'f|'+i+'|'+W+'|'+step+'|'+(v.flt||'')+(v.date||'')+'|'+JSON.stringify(flogGet(s))+'|'+rwfSel};
+  const FA=wpAct(s);if(rwZoom())RWM.f={W,H:F.H,F,pj,f,B:line.map(f),wp,geo,lab:lab.map(l=>({p:[l.x,l.y],s:l.s,c:l.c,f:l.f,cc:l.cc})),dots:D0,gl:1,gc:k=>FA[k]?FA[k].g:'',two:w=>{const k=wp.indexOf(w),pf=w.rm!=null?w.rm+Q.x:null,pl=[flogPT(s,w.t),pf!=null?n0(pf):''].filter(Boolean).join(' · '),a=FA[k];return pl+(a?'\n'+(a.g==='a'?'ACT ':'EXP ')+[attZ(a.t),a.fu!=null?n0(a.fu)+(a.g==='a'&&pf!=null?' ('+sgn(a.fu-pf)+')':''):''].filter(Boolean).join(' · '):'')},px:rwNmPx(f,pj,wp),tap:wpaOpen,vk:'f|'+i+'|'+W+'|'+step+'|'+(v.flt||'')+(v.date||'')};
   const svg=rwZoom()?rwZBox('f'):`<svg viewBox="0 0 ${W} ${F.H}" class="rwm" role="img" aria-label="Fuel along the route${step==='all'?'':', '+(cur?cur.id:'destination')}"><rect width="${W}" height="${F.H}" class="rws"/>${geo}${D0.map(d=>`<circle cx="${d.p[0].toFixed(1)}" cy="${d.p[1].toFixed(1)}" r="${d.r}" class="${d.c}"/>`).join('')}${rwLabels(lab,W,F.H,tight.filter(q=>q[0]>-5&&q[1]>-5&&q[0]<W+5&&q[1]<F.H+5))}</svg>`;
   const chips=`<div class="rwfs" role="group" aria-label="Show on the map">${[['all','All']].concat(Q.st.map(q=>[q.id,q.id]),[['dest',D]]).map(c=>`<button type="button" class="tg" data-act="rwf" data-n="${esc(c[0])}" aria-pressed="${step===c[0]}">${esc(c[1])}</button>`).join('')}</div>`;
   const row=(a,b,c)=>b==null?'':`<div class="dr"><span>${esc(a)}</span><b${c?` class="${c}"`:''}>${esc(b)}</b></div>`;
@@ -2979,7 +2979,12 @@ function rwFuelHTML(i){
   return head+chips+svg+(ovw.length?`<div class="fdn"><span>NOTE</span><div><b>A diversion lands overweight</b>${ovw.map(x=>'<br>'+esc(x)).join('')}</div></div>`:'')+flogHTML(s,Q)+`<div class="rwk one">${step==='all'?'<span>Figures are fuel on board in kg</span>':cur?'<span>Map: one-engine figures</span>':''}</div>`+(Q.bad.length?`<p class="wxmarg">Not shown, the figures on the OFP do not agree: ${esc(Q.bad.join(', '))}.</p>`:'')+(step==='all'?Q.st.map(card).join('')+dcard:cur?card(cur):dcard)+
    `<p class="note">OFP figures${Q.fx?', corrected by '+sgn(Q.fx.d)+' kg from '+esc(Q.fx.id)+' on, for the fuel you entered':''}${Q.x?', with '+sgn(Q.x)+' kg'+(Q.fx?' before that':'')+' for the total fuel you decided (its extra burn is not counted)':''}. Landing weight is ${Q.act?'the actual':'the planned'} ZFW plus the fuel at landing${Q.mx!=null?', against the OFP maximum of '+kg(Q.mx)+'. The runway limit at each airport is not included':''}. The OFP gives one burn figure for both airports of an ETP, and one figure for ${esc(D)}: overhead and landing are the same.</p>`;
 }
-function renderRw(){if(rwLive()&&!renderRw.in){renderRw.in=1;try{renderInf()}finally{renderRw.in=0}return}const dz=state.tab==='dsp';if(dz)RWK.forEach(k=>{RWM[k]=null});[['#rwInfo',rwInfoHTML],['#rwWx',rwWxHTML],['#rwFuel',rwFuelHTML]].forEach(([q,fn])=>{const e=$(q);if(!e)return;let h='';try{h=fn(state.sec)}catch(x){h='<p class="wxmarg">The route map could not be drawn for this flight. Use the original charts.</p>'}e.hidden=!h;if(e._h!==h){e._h=h;e.innerHTML=h}});if(dz)RWK.forEach(rwZMount)}
+/* v1.83: the fuel log of v1.7x (s.flog: hh:mm and kg per waypoint) is moved into the actual entries, once */
+function flogMig(s){const G=s&&s.flog,w=s&&s.pkg&&s.pkg.rt&&s.pkg.rt.wp;if(!G||typeof G!=='object'||!w)return false;const o0=rwOff0(s),ev=flEv(s).slice();
+  Object.keys(G).map(Number).filter(k=>w[k]&&!ev.some(e=>e.k==='at'&&e.i===k)).sort((a,b)=>a-b).forEach(k=>{const g=G[k],near=o0!=null?o0+w[k].t*60000:null;if(near==null)return;const t=g.t?flTime(g.t,near):near;if(t==null)return;
+    if(ev.some(e=>e.k==='at'&&(e.i<k&&e.t>=t||e.i>k&&e.t<=t)))return;ev.push({k:'at',id:w[k].id,i:k,t,fu:g.fu!=null?+g.fu:null})});
+  ev.sort((a,b)=>(a.k==='to'?-1:0)-(b.k==='to'?-1:0)||a.t-b.t);s.fl=ev.length?{ev}:null;delete s.flog;return true}
+function renderRw(){if(state.secs.map(flogMig).some(Boolean))save();if(rwLive()&&!renderRw.in){renderRw.in=1;try{renderInf()}finally{renderRw.in=0}return}const dz=state.tab==='dsp';if(dz)RWK.forEach(k=>{RWM[k]=null});[['#rwInfo',rwInfoHTML],['#rwWx',rwWxHTML],['#rwFuel',rwFuelHTML]].forEach(([q,fn])=>{const e=$(q);if(!e)return;let h='';try{h=fn(state.sec)}catch(x){h='<p class="wxmarg">The route map could not be drawn for this flight. Use the original charts.</p>'}e.hidden=!h;if(e._h!==h){e._h=h;e.innerHTML=h}});if(dz)RWK.forEach(rwZMount)}
 let rwT=0;window.addEventListener('resize',()=>{clearTimeout(rwT);rwT=setTimeout(renderRw,200)});
 /* ---------- in-flight data ----------
    The aircraft is moved along the flight log by the clock, from the take-off time and the position updates the
@@ -2991,8 +2996,11 @@ const rwLive=()=>state.tab==='inf';
 /* the maps zoom like In-flight data in Dispatch too (John); the aircraft and the GPS stay In-flight only */
 const rwZoom=()=>state.tab==='inf'||state.tab==='dsp';
 /* weather map, under each waypoint (John): wind at the planned level, the level, ISA deviation and SAT from the flight log */
-function rwWxTwo(w,C){const fl=w.fl||Math.round(C.alt.at(w.t)),o=[];if(w.wd||fl)o.push([w.wd,fl?'FL'+pad3(fl):''].filter(Boolean).join(' · '));
-  if(w.isa!=null&&fl){const h=fl*100,sat=Math.round((h<36089?15-.0019812*h:-56.5)+w.isa);o.push('ISA '+(w.isa>0?'+':'')+w.isa+' · SAT '+sat)}return o.join('\n')}
+/* John (v1.83): a block under each waypoint, one item per line: wind and level, ISA deviation, SAT, shear (amber at 6 or more) */
+function rwWxTwo(w,C,mx){const fl=w.fl||Math.round(C.alt.at(w.t)),o=[],cc={};if(w.wd||fl)o.push([w.wd,fl?'FL'+pad3(fl):''].filter(Boolean).join(' '));
+  if(w.isa!=null){o.push('ISA '+(w.isa>0?'+':'')+w.isa);if(fl){const h=fl*100,sat=Math.round((h<36089?15-.0019812*h:-56.5)+w.isa);o.push('SAT '+sat)}}
+  if(w.ws!=null&&(w.wd||w.isa!=null)){o.push((mx?'Max shear ':'Shear ')+w.ws);if(w.ws>=6)cc[o.length]='rwta'}
+  return {s:o.join('\n'),cc}}
 /* profile: tropopause above the waypoint, from the cross section */
 function rwTrAt(tr,t){if(!tr||!tr.length)return null;if(t<=tr[0].t)return tr[0].fl;for(let i=1;i<tr.length;i++)if(t<=tr[i].t){const a=tr[i-1],b=tr[i];return Math.round(a.fl+(b.fl-a.fl)*(t-a.t)/Math.max(1e-6,b.t-a.t))}return tr[tr.length-1].fl}
 const flEv=s=>(s.fl&&Array.isArray(s.fl.ev)?s.fl.ev:[]);
@@ -3001,7 +3009,7 @@ const flEv=s=>(s.fl&&Array.isArray(s.fl.ev)?s.fl.ev:[]);
 const flAll=(s,g)=>{const e=flEv(s),q=s.pkg&&s.pkg.rt?gpsEv(s,g):null;return q&&(!e.length||q.t>e[e.length-1].t)?e.concat([q]):e};
 function flOff(s){const e=flAll(s),l=e[e.length-1],w=s.pkg&&s.pkg.rt&&s.pkg.rt.wp;if(!l||!w)return null;return l.k==='to'?l.t:l.k==='at'?l.t-w[l.i].t*60000:l.eta-w[l.i].t*60000}
 /* clock time of plan minute t: what was entered for the part already flown, the latest entry from there on */
-function flReal(s,t,off){const w=s.pkg.rt.wp,A=[];if(rwLive())flAll(s).forEach(e=>{if(e.k==='to')A.push([0,e.t]);else if(e.k==='at')A.push([w[e.i].t,e.t]);else{A.push([e.p,e.t]);A.push([w[e.i].t,e.eta])}});
+function flReal(s,t,off,all){const w=s.pkg.rt.wp,A=[];if(all||rwLive())flAll(s).forEach(e=>{if(e.k==='to')A.push([0,e.t]);else if(e.k==='at')A.push([w[e.i].t,e.t]);else{A.push([e.p,e.t]);A.push([w[e.i].t,e.eta])}});
   for(let k=1;k<A.length;k++)if(t<A[k][0]){const a=A[k-1],b=A[k];return b[0]>a[0]?a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]):a[1]}return off+t*60000}
 const flInt=(wp,t)=>{let k=1;while(k<wp.length-1&&wp[k].t<=t)k++;const a=wp[k-1],b=wp[k],f=b.t>a.t?Math.max(0,Math.min(1,(t-a.t)/(b.t-a.t))):1;return {la:a.la+(b.la-a.la)*f,lo:a.lo+(b.lo-a.lo)*f,k,f}};
 const rwBrg=(a,b)=>{const r=Math.PI/180,d=(b.lo-a.lo)*r,y=Math.sin(d)*Math.cos(b.la*r),x=Math.cos(a.la*r)*Math.sin(b.la*r)-Math.sin(a.la*r)*Math.cos(b.la*r)*Math.cos(d);return (Math.atan2(y,x)/r+360)%360};
@@ -3050,6 +3058,48 @@ function flPos(s,now){
   return {st:'air',la:p.la,lo:p.lo,t,brg:rwDist(p,a)>.05?rwBrg(p,a):rwBrg(w[p.k-1],w[p.k]),nx:nx<0?n:nx,left:rwDist(p,w[nx<0?n:nx])};
 }
 const flName=w=>w.id==='-TOC-'?'T/C':w.id==='-TOD-'?'T/D':w.id;
+/* ---------- actual time and fuel at a waypoint (John, v1.83) ----------
+   Tap a waypoint on the route, weather or fuel map. The entry is an in-flight "passing a waypoint" entry, so the
+   In-flight tab moves the aircraft with it too. On every map that waypoint turns solid green and the ones after it
+   green outlines: their time moves by the same difference as yours, and their fuel by your fuel difference,
+   following the flight plan's times and burn from there. */
+function wpAct(s){const w=s.pkg&&s.pkg.rt&&s.pkg.rt.wp,o=[];if(!w)return o;const ev=flEv(s).filter(e=>e.k==='at'&&w[e.i]);if(!ev.length)return o;
+  const off=flOff(s),first=Math.min(...ev.map(e=>e.i));
+  w.forEach((q,k)=>{if(k<first)return;const me=ev.filter(e=>e.i===k).pop(),fe=ev.filter(e=>e.i<=k&&e.fu!=null).pop();
+    const fu=me&&me.fu!=null?me.fu:fe&&q.rm!=null&&w[fe.i].rm!=null?fe.fu+q.rm-w[fe.i].rm:null;
+    o[k]={g:me?'a':'p',t:me?me.t:Math.round(flReal(s,q.t,off,1)),fu,e:me||null}});
+  return o}
+let wpaK=-1,wpaMsg='',wpaFrom=null;
+function wpaOpen(k){const s=S(),w=s.pkg&&s.pkg.rt&&s.pkg.rt.wp;if(!w||!w[k]||/^-?ETP-/.test(w[k].id))return;wpaK=k;wpaMsg='';wpaFrom=document.activeElement;renderWpa();const e=$('#wpaT');if(e)try{e.focus({preventScroll:true});e.select()}catch(_){}}
+function wpaHTML(){const s=S(),w=s.pkg&&s.pkg.rt&&s.pkg.rt.wp,q=w&&w[wpaK];if(!q)return '';
+  const A=wpAct(s),a=A[wpaK],o0=rwOff0(s),pt=o0!=null?attZ(o0+q.t*60000):flogPT(s,q.t),hm=t=>{const d=new Date(t);return pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())};
+  const exp=a?a.t:o0!=null?o0+q.t*60000:null,row=(x,y,c)=>`<div class="dr"><span>${esc(x)}</span><b${c?` class="${c}"`:''}>${esc(y)}</b></div>`;
+  return `<div class="clsheet" data-act="wpa" data-n="close" data-bg="1"><div class="clpanel wpa-panel" role="dialog" aria-modal="true" aria-labelledby="wpaTitle">
+   <div class="clhead"><h2 id="wpaTitle">${esc(flName(q))}</h2><button class="sumx" type="button" data-act="wpa" data-n="close" aria-label="Close">✕</button></div>
+   ${a?`<p class="wpa-st">${a.g==='a'?'Actual entered':'Worked out from your entry at '+esc(flName(w[ev0(s,wpaK)]))}</p>`:''}
+   <div class="derive">${row('Flight plan',pt+(q.rm!=null?', '+n0(q.rm)+' kg':''))}${a&&a.g==='p'?row('Expected now',attZ(a.t)+(a.fu!=null?', '+n0(a.fu)+' kg':''),'rwfk'):''}</div>
+   <div class="gr c2"><div class="fld"><label for="wpaT"><span class="fl">Actual time, UTC</span></label><input id="wpaT" inputmode="numeric" autocomplete="off" placeholder="hh:mm" value="${a&&a.g==='a'?hm(a.t):exp!=null?hm(exp):''}"></div><div class="fld"><label for="wpaF"><span class="fl">Actual fuel on board, kg</span></label><input id="wpaF" inputmode="numeric" autocomplete="off" placeholder="${a&&a.fu!=null?n0(a.fu):q.rm!=null?n0(q.rm):'e.g. 9850'}" value="${a&&a.e&&a.e.fu!=null?a.e.fu:''}"></div></div>
+   <p class="note">The waypoints after this one turn green: their times and fuel move by your difference, following the flight plan.</p>
+   <div class="row"><button type="button" class="btn primary" data-act="wpa" data-n="save">Save</button>${a&&a.g==='a'?'<button type="button" class="btn ghost" data-act="wpa" data-n="del">Clear this entry</button>':''}<button type="button" class="btn ghost" data-act="wpa" data-n="close">Cancel</button></div>
+   <p class="flmsg" id="wpaMsg" role="status">${esc(wpaMsg)}</p></div></div>`}
+/* the entry a worked-out waypoint comes from: the last one before it */
+const ev0=(s,k)=>{const e=flEv(s).filter(x=>x.k==='at'&&x.i<=k);return e.length?e.reduce((a,b)=>b.i>a.i?b:a).i:k};
+function renderWpa(){let h=$('#wpaHost');if(!h){h=document.createElement('div');h.id='wpaHost';document.body.appendChild(h)}
+  h.innerHTML=wpaK>=0?wpaHTML():'';document.body.classList.toggle('clopen',wpaK>=0||!!(clOpen||noteOpen))}
+function wpaClose(){wpaK=-1;wpaMsg='';renderWpa();if(wpaFrom&&document.body.contains(wpaFrom))try{wpaFrom.focus({preventScroll:true})}catch(_){}wpaFrom=null}
+function wpaAct(n){const s=S(),w=s.pkg&&s.pkg.rt&&s.pkg.rt.wp,k=wpaK,say=m=>{wpaMsg=m;const e=$('#wpaMsg');if(e){e.textContent=m;e.className='flmsg'}};
+  if(n==='close'||!w||!w[k])return wpaClose();
+  let ev=flEv(s).filter(e=>!(e.k==='at'&&e.i===k));
+  if(n==='save'){
+    const A=wpAct(s),o0=rwOff0(s),near=A[k]?A[k].t:o0!=null?o0+w[k].t*60000:rwNow(),tv=(($('#wpaT')||{}).value||'').trim(),t=flTime(tv,near);
+    if(t==null)return say('Enter the time as hh:mm, in UTC.');
+    const f=(($('#wpaF')||{}).value||'').replace(/[,. ]/g,'');if(f&&!/^\d{3,5}$/.test(f))return say('Enter the fuel in kg, for example 9850.');
+    if(f&&w[0].rm!=null&&+f>w[0].rm+3000)return say('That is more fuel than at take-off. Check the figure.');
+    const to=ev.find(e=>e.k==='to');if(to&&t<to.t)return say('That is before the take-off time, '+attZ(to.t)+'.');
+    const bad=ev.find(e=>e.k==='at'&&(e.i<k&&e.t>=t||e.i>k&&e.t<=t));if(bad)return say('That time does not fit your entry at '+flName(w[bad.i])+', '+attZ(bad.t)+'. Clear that one first if it was wrong.');
+    ev.push({k:'at',id:w[k].id,i:k,t,fu:f?+f:null});ev.sort((a,b)=>(a.k==='to'?-1:0)-(b.k==='to'?-1:0)||a.t-b.t)}
+  s.fl=ev.length?{ev}:null;save();wpaK=-1;wpaMsg='';renderWpa();const y=window.scrollY;refreshLive();renderRw();window.scrollTo(0,y)}
+document.addEventListener('keydown',e=>{if(wpaK<0)return;if(e.key==='Escape'){e.preventDefault();wpaClose()}else if(e.key==='Enter'&&e.target&&(e.target.id==='wpaT'||e.target.id==='wpaF')){e.preventDefault();wpaAct('save')}});
 /* fuel difference against the flight log from the latest fuel entered; used from that waypoint on */
 function flFuel(s){if(!rwLive())return null;const w=s.pkg&&s.pkg.rt&&s.pkg.rt.wp,e=flEv(s).filter(x=>x.k==='at'&&x.fu!=null&&w&&w[x.i].rm!=null).pop();return e?{d:e.fu-w[e.i].rm,t:w[e.i].t,id:flName(w[e.i]),fu:e.fu}:null}
 /* hh:mm or hhmm in UTC, on the day that puts it closest to the expected time; empty means now */
@@ -3132,7 +3182,9 @@ function rwRouteModel(i){
   aps.filter(a=>[v.dep_icao,v.dest_icao,v.alt_icao].indexOf(a.ic)<0).forEach(a=>{const q=f(P(a.p));lab.push({p:q,s:[rwNm(s,a.ic)],c:'rwtc',f:13});dots.push({p:q,c:'rwap',r:4.5})});
   rt.etp.forEach(e=>{const q=f(P(e));lab.push({p:q,s:[e.id.replace('ETP-','E')],s2:[e.id,tm(e.m)],c:'rwtm',f:12});dots.push({p:q,c:'rwetp',r:4})});
   dots.push({p:B[0],c:'rwend',r:5.5},{p:B[n],c:'rwend',r:5.5});
-  return {W,H:F.H,F,pj,f,B,wp,lab,dots,two:w=>tm(w.t)+(w.rm!=null?'\nFOB '+(w.rm/1000).toFixed(1)+' T':''),px:rwNmPx(f,pj,wp),vk:[i,W,rwEt,v.flt,v.date].join('|'),geo:`${rwLand(rw,F)}${ring.map(r=>`<path d="${rwPath(r,f,1)}" class="rwr"/>`).join('')}${al.length?`<path d="${rwPath(al,f)}" class="rwalt"/>`:''}<path d="${rwPath(line,f)}" class="rwcase"/><path d="${rwPath(line,f)}" class="rwline"/>`};
+  /* John (v1.83): fuel on board in kg, exact; your actual time and fuel at a waypoint, and the ones after it worked out from it, in green */
+  const A=wpAct(s);if(A[n]){lab[1].s=[rwNm(s,v.dest_icao),attZ(A[n].t)];lab[1].c='rwtok'}
+  return {W,H:F.H,F,pj,f,B,wp,lab,dots,gl:1,gc:k=>A[k]?A[k].g:'',tap:wpaOpen,two:w=>{const k=wp.indexOf(w),a=A[k],fu=a&&a.fu!=null?a.fu:w.rm;return (a?(a.g==='a'?'ACT ':'')+attZ(a.t):tm(w.t))+(fu!=null?'\nFOB '+n0(fu):'')},px:rwNmPx(f,pj,wp),vk:[i,W,rwEt,v.flt,v.date].join('|'),geo:`${rwLand(rw,F)}${ring.map(r=>`<path d="${rwPath(r,f,1)}" class="rwr"/>`).join('')}${al.length?`<path d="${rwPath(al,f)}" class="rwalt"/>`:''}<path d="${rwPath(line,f)}" class="rwcase"/><path d="${rwPath(line,f)}" class="rwline"/>`};
 }
 /* put the model on the page; the svg is rebuilt only when its drawing changed */
 function rwZMount(k){
@@ -3157,19 +3209,21 @@ function rwZDraw(k){
   /* hatching keeps its size on the screen */
   $$('pattern',el).forEach(q=>q.setAttribute('patternTransform',`scale(${(1/z.k).toFixed(4)}) rotate(45)`));
   const tight=[];B.forEach((q,i)=>{if(!i)return;const a=B[i-1],st=Math.min(60,Math.ceil(Math.hypot(q[0]-a[0],q[1]-a[1])/9));for(let j=0;j<st;j++){const p=[a[0]+(q[0]-a[0])*j/st,a[1]+(q[1]-a[1])*j/st];if(in_(p))tight.push(p)}});
-  const lab=[],put=[],dots=[];m.lab.forEach(l=>{const q=T(l.p);if(in_(q))lab.push({x:q[0],y:q[1],s:(big&&l.s2||l.s).filter(Boolean),c:l.c,f:l.f,cc:l.cc})});
+  const lab=[],put=[],dots=[];m.lab.forEach(l=>{const q=T(l.p);if(in_(q))lab.push({x:q[0],y:q[1],s:(big&&l.s2||l.s).filter(Boolean),c:l.c,f:l.f,cc:l.cc,nw:l.nw})});
   m.dots.forEach(d=>{const q=T(d.p);if(in_(q))dots.push(`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${d.r}" class="${d.c}"/>`)});
   /* keep names clear of the aircraft */
   if(pos){const q=T(m.f(rwP(m.pj,pos.la,pos.lo)));put.push([q[0]-12,q[1]-12,q[0]+12,q[1]+12])}
   const h=rwLabels(lab,W,H,tight,put);let way='',mk='';
   /* waypoints: appear as there is room, the next one always first; whatever would touch something is left out */
-  const list=m.wp.map((w,i)=>i).filter(i=>i>0&&i<n&&!/^ETP-/.test(m.wp[i].id)&&(big||i===nx)&&in_(B[i])).sort((a,b)=>(b===nx)-(a===nx)||(/^TT\d+$/.test(m.wp[a].id)-/^TT\d+$/.test(m.wp[b].id))||a-b),shown=lab.map(l=>[l.x,l.y]);
+  const list=m.wp.map((w,i)=>i).filter(i=>i>0&&i<n&&!/^ETP-/.test(m.wp[i].id)&&(big||i===nx)&&in_(B[i])).sort((a,b)=>(b===nx)-(a===nx)||(/^TT\d+$/.test(m.wp[a].id)-/^TT\d+$/.test(m.wp[b].id))||a-b),shown=lab.filter(l=>!l.nw).map(l=>[l.x,l.y]),vis=new Set([n]);
   const free=b=>b[0]>2&&b[1]>2&&b[2]<W-2&&b[3]<H-2&&!put.some(q=>b[0]<q[2]+3&&q[0]<b[2]+3&&b[1]<q[3]+2&&q[1]<b[3]+2);
   list.forEach(i=>{const q=B[i];if(shown.some(p=>Math.hypot(p[0]-q[0],p[1]-q[1])<11))return;
-    const id=flName(m.wp[i]),two=px>=.6?m.two(m.wp[i]):'',old=pos&&pos.st==='air'&&i<pos.nx;let ok=null;
-    [two?[id,...String(two).split('\n')]:null,[id]].filter(Boolean).some(t=>{const f=11.5,w=Math.max(...t.map(x=>x.length))*f*.6+2,hh=t.length*f*1.14;return [[q[0]+8,q[1]-hh/2],[q[0]-8-w,q[1]-hh/2],[q[0]+6,q[1]+5],[q[0]-6-w,q[1]+5],[q[0]+6,q[1]-hh-5],[q[0]-6-w,q[1]-hh-5]].some(c=>{const b=[c[0],c[1],c[0]+w,c[1]+hh];if(!free(b))return false;let hit=0;tight.forEach(p=>{if(p[0]>b[0]&&p[0]<b[2]&&p[1]>b[1]&&p[1]<b[3])hit++});if(hit>1)return false;ok={c,b,t,f};return true})});
-    if(!ok&&i!==nx)return;shown.push(q);mk+=`<path d="M${q[0].toFixed(1)} ${(q[1]-4.5).toFixed(1)}l4.2 7.4h-8.4z" class="rwwp${i===nx?' nx':old?' old':''}"/>`;
-    if(ok){put.push(ok.b);way+=ok.t.map((x,j)=>`<text x="${ok.c[0].toFixed(1)}" y="${(ok.c[1]+ok.f*.92+j*ok.f*1.12).toFixed(1)}" class="rwt ${j?'rwt2':i===nx?'rwtn':old?'rwt2':''}" font-size="${j?ok.f-1:ok.f}">${esc(x)}</text>`).join('')}});
+    const id=flName(m.wp[i]),tw=px>=.6?m.two(m.wp[i]):'',two=tw&&typeof tw==='object'?tw.s:tw,tcc=tw&&tw.cc||{},old=pos&&pos.st==='air'&&i<pos.nx,g=m.gc?m.gc(i):'';let ok=null;
+    [two?[id,...String(two).split('\n')]:null,[id]].filter(Boolean).some(t=>{const f=11.5,w=Math.max(...t.map(x=>x.length))*f*.6+2,hh=t.length*f*1.14,bk=m.blk&&t.length>2;return (bk?[[q[0]-w/2,q[1]+9],[q[0]+8,q[1]-hh/2],[q[0]-8-w,q[1]-hh/2],[q[0]-w/2,q[1]-hh-9]]:[[q[0]+8,q[1]-hh/2],[q[0]-8-w,q[1]-hh/2],[q[0]+6,q[1]+5],[q[0]-6-w,q[1]+5],[q[0]+6,q[1]-hh-5],[q[0]-6-w,q[1]-hh-5]]).some(c=>{const b=[c[0],c[1],c[0]+w,c[1]+hh];if(!free(b))return false;let hit=0;tight.forEach(p=>{if(p[0]>b[0]&&p[0]<b[2]&&p[1]>b[1]&&p[1]<b[3])hit++});if(hit>1)return false;ok={c,b,t,f};return true})});
+    if(!ok&&i!==nx)return;shown.push(q);vis.add(i);mk+=`<path d="M${q[0].toFixed(1)} ${(q[1]-4.5).toFixed(1)}l4.2 7.4h-8.4z" class="rwwp${i===nx?' nx':g==='a'?' ok':g?' okp':old?' old':''}"/>`;
+    if(ok){put.push(ok.b);if(m.blk&&ok.t.length>2)way+=`<rect x="${(ok.b[0]-3).toFixed(1)}" y="${(ok.b[1]-2).toFixed(1)}" width="${(ok.b[2]-ok.b[0]+4).toFixed(1)}" height="${(ok.b[3]-ok.b[1]+3).toFixed(1)}" rx="3" class="rwblk"/>`;
+      way+=ok.t.map((x,j)=>`<text x="${ok.c[0].toFixed(1)}" y="${(ok.c[1]+ok.f*.92+j*ok.f*1.12).toFixed(1)}" class="rwt ${j?(tcc[j]||(g&&m.gl?'rwtok':'rwt2')):i===nx?'rwtn':g?'rwtok':old?'rwt2':''}" font-size="${j?ok.f-1:ok.f}">${esc(x)}</text>`).join('')}});
+  z.vis=vis;
   ov.innerHTML=mk+dots.join('')+way+h;rwTick(true);
 }
 /* names, hours and area labels of the vertical profile at the present zoom */
@@ -3198,7 +3252,7 @@ function rwZBind(el,k){
   el.onpointermove=e=>{if(!P.has(e.pointerId)||!z.m)return;const a=P.get(e.pointerId),b=pt(e);
     if(P.size===1){if(z.k<=1.01)return;const d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<.5)return;moved+=d;z.x+=b[0]-a[0];z.y+=b[1]-a[1];P.set(e.pointerId,b);if(z.fol)rwZFol(k,false);rwZGo(k)}
     else{moved=99;const o=[...P].find(q=>q[0]!==e.pointerId)[1],d0=Math.hypot(a[0]-o[0],a[1]-o[1]),d1=Math.hypot(b[0]-o[0],b[1]-o[1]),m0=[(a[0]+o[0])/2,(a[1]+o[1])/2],m1=[(b[0]+o[0])/2,(b[1]+o[1])/2];P.set(e.pointerId,b);z.x+=m1[0]-m0[0];z.y+=m1[1]-m0[1];if(z.fol)rwZFol(k,false);if(d0>5)rwZAt(k,m1[0],m1[1],d1/d0)}};
-  const up=e=>{const q=P.get(e.pointerId);P.delete(e.pointerId);if(e.type==='pointerup'&&q&&!P.size&&moved<8){const t=Date.now();if(z.m&&z.m.tap){let bi=-1,bd=22;z.m.B.forEach((b,j)=>{const r=rwZT(k,b),d=Math.hypot(r[0]-q[0],r[1]-q[1]);if(d<bd){bd=d;bi=j}});if(bi>0)z.m.tap(bi)}if(t-tap<320){rwZAt(k,q[0],q[1],2);tap=0}else tap=t}};
+  const up=e=>{const q=P.get(e.pointerId);P.delete(e.pointerId);if(e.type==='pointerup'&&q&&!P.size&&moved<8){const t=Date.now();if(z.m&&z.m.tap){let bi=-1,bd=22;z.m.B.forEach((b,j)=>{if(z.vis&&!z.vis.has(j))return;const r=rwZT(k,b),d=Math.hypot(r[0]-q[0],r[1]-q[1]);if(d<bd){bd=d;bi=j}});if(bi>0)z.m.tap(bi)}if(t-tap<320){rwZAt(k,q[0],q[1],2);tap=0}else tap=t}};
   el.onpointerup=up;el.onpointercancel=up;
   el.onwheel=e=>{if(!e.ctrlKey&&!e.metaKey&&z.k<=1.01)return;e.preventDefault();const q=pt(e);rwZAt(k,q[0],q[1],Math.exp(-e.deltaY*(e.ctrlKey?.012:.0022)))};
   el.onkeydown=e=>{const d={ArrowLeft:[40,0],ArrowRight:[-40,0],ArrowUp:[0,40],ArrowDown:[0,-40]}[e.key];if(e.key==='+'||e.key==='=')rwZAt(k,z.m.W/2,z.m.H/2,1.6);else if(e.key==='-')rwZAt(k,z.m.W/2,z.m.H/2,.625);else if(d&&z.k>1.01){z.x+=d[0];z.y+=d[1];rwZFol(k,false);rwZGo(k)}else return;e.preventDefault()};
@@ -4668,7 +4722,7 @@ main.addEventListener('input',e=>{
 });
 main.addEventListener('change',e=>{
   const t=e.target;let k;const s=S();
-  if(t.id==='flogWp'){rwfSel=+t.value;renderRw();return}
+  if(t.id==='flogWp'){const k=+t.value;t.value='-1';if(k>0)wpaOpen(k);return}
   if((k=t.dataset.c)){s.c[k]=t.checked;refreshLive();save()}
   else if((k=t.dataset.tk)){state.trip.c[k]=t.checked;refreshLive();save()}
   else if(t.dataset.imp){handleFiles(t.files);t.value=''}
@@ -4763,6 +4817,7 @@ document.addEventListener('click',e=>{
   if(a==='folm'){flMode=b.dataset.n;flMsg='';renderInf();return}
   if(a==='folstop'){arm(b,'Clear in-flight data',()=>flAct('stop'));return}
   if(a==='flog'){flogAct(b.dataset.n);return}
+  if(a==='wpa'){if(b.dataset.bg&&e.target!==b)return;wpaAct(b.dataset.n);return}
   if(a==='rwf'){rwfStep=b.dataset.n;renderRw();const q=$$('[data-act="rwf"]').find(x=>x.dataset.n===rwfStep);rwTick(true);if(q)try{q.focus({preventScroll:true})}catch(_){}return}
   if(a==='att-go'){const d=$('details[data-seckey="'+b.dataset.k+'"]');if(d){d.open=true;state.open[b.dataset.k]=true;save();const nv=$('.nav'),off=nv?nv.getBoundingClientRect().height:0;window.scrollTo({top:window.scrollY+d.getBoundingClientRect().top-off-8,behavior:'smooth'})}return}
   if(a==='etpwx'){etpDownload(s);return}
