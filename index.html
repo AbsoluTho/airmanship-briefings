@@ -949,7 +949,7 @@ li.ntli{list-style:none;margin:4px 0 0 -16px;padding:4px 8px;background:var(--bg
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.82.0</span></div>
+    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.82.1</span></div>
   </header>
   <div class="nav"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav><div class="sectors" id="sectors" role="group" aria-label="Sector"></div></div>
   <div class="strip" id="strip" aria-live="polite"></div>
@@ -4399,7 +4399,7 @@ function closeSumFull(){
 }
 document.addEventListener('keydown',e=>{if(flowP!=null){const m=e.target&&e.target.closest&&e.target.closest('g[data-act="flow-go"]');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flowGo(+m.dataset.i);return}if(e.key==='Escape'){flowClose();return}if(e.key==='ArrowRight'){flowGo(flowI+1);return}if(e.key==='ArrowLeft'){flowGo(flowI-1);return}}const m=e.target&&e.target.closest&&e.target.closest('g[data-act="af-step"]');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();afSet(+m.dataset.i);return}if(e.key!=='Escape')return;if(clOpen||noteOpen){closeCl();return}if(sumFull)closeSumFull()});
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&sumFull)closeSumFull()}));
-function render(){state.tab=normTab(state.tab);const lite=LITE.has(state.tab),dn=state.tab==='dsp'&&!layOld;['#strip','#sectors','#bar'].forEach(q=>{const e=$(q);if(e)e.hidden=lite||dn&&(q==='#strip'||q==='#bar'&&!state.example)});renderNav();$('#main').innerHTML=state.tab==='dsp'?dspHTML():state.tab==='cab'?cabHTML():state.tab==='pof'?pofHTML():state.tab==='brf'?brfHTML():state.tab==='kt'?ktHTML():state.tab==='jmp'?jmpHTML():state.tab==='inf'?infHTML():state.tab==='lim'?limHTML():state.tab==='mem'?memHTML():modHTML(state.tab);syncDom();renderNt();refreshLive();renderCloud();
+function render(){state.tab=normTab(state.tab);const lite=LITE.has(state.tab),dn=state.tab==='dsp'&&!layOld;['#strip','#sectors','#bar'].forEach(q=>{const e=$(q);if(e)e.hidden=lite||dn&&q==='#bar'&&!state.example});renderNav();$('#main').innerHTML=state.tab==='dsp'?dspHTML():state.tab==='cab'?cabHTML():state.tab==='pof'?pofHTML():state.tab==='brf'?brfHTML():state.tab==='kt'?ktHTML():state.tab==='jmp'?jmpHTML():state.tab==='inf'?infHTML():state.tab==='lim'?limHTML():state.tab==='mem'?memHTML():modHTML(state.tab);syncDom();renderNt();refreshLive();renderCloud();
   if(sumFull){const p=$('[data-sum="'+sumFull+'"]');if(p)p.closest('.sumbox').classList.add('full');else closeSumFull()}
   applySumFont();tabIntoView();if(state.tab==='kt'&&ktQuery){ktFilter(ktQuery);gsShow(ktQuery)}}
 function refreshLive(){
