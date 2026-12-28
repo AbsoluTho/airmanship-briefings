@@ -944,7 +944,7 @@ li.ntli{list-style:none;margin:4px 0 0 -16px;padding:4px 8px;background:var(--bg
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.79.0</span></div>
+    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.79.1</span></div>
   </header>
   <div class="nav"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav><div class="sectors" id="sectors" role="group" aria-label="Sector"></div></div>
   <div class="strip" id="strip" aria-live="polite"></div>
@@ -1628,7 +1628,7 @@ const CL={
  secure:{t:'Securing the aircraft',i:[['OXYGEN','OFF'],['EMER EXIT LT','OFF'],['EFBs','OFF'],['BATTERIES','OFF']]}
 };
 const CL_ID={'Cockpit preparation checklist':'cockpit','Before start checklist':'bstart','After start checklist':'astart','Taxi checklist':'taxi','Line-up checklist':'lineup','Approach checklist':'appr','Landing checklist':'ldg','After landing checklist':'aldg','Parking checklist':'park','Securing the aircraft checklist':'secure'};
-const TABS=[['dsp','Dispatch'],['cab','Cabin'],['jmp','Jumpseat'],['inf','In-flight data'],['pof','Phases of flight'],['brf','Briefings'],['kt','Misc key topics'],['lim','Limitations'],['mem','Memory items']];
+const TABS=[['dsp','Dispatch'],['cab','Cabin'],['jmp','Jumpseat'],['inf','In-flight data'],['brf','Briefings'],['pof','Phases of flight'],['kt','Misc key topics'],['lim','Limitations'],['mem','Memory items']];
 const IDS={};
 /* Briefings tab shows one card at a time (Departure | Arrival); remembered on this device. Old saved
    tabs (Ground flow, Departure Briefing, Arrival Briefing) open their new home. */
@@ -4280,7 +4280,7 @@ const summary=mod=>sumPlain(summaryRaw(mod));
 
 /* ---------- render ---------- */
 /* two groups of tabs: what is used for the flight, and what is studied */
-const TABG=t=>['dsp','cab','jmp','inf'].indexOf(t)>=0?'f':'s',lastTab={f:'dsp',s:'pof'};
+const TABG=t=>['dsp','cab','jmp','inf','brf'].indexOf(t)>=0?'f':'s'   /* Briefings in Flight: used in the aircraft (John) */,lastTab={f:'dsp',s:'pof'};
 function renderNav(){
   $('#sectors').innerHTML=state.secs.map((s,i)=>`<button type="button" class="sc" data-sec="${i}" aria-pressed="${i===state.sec}"><span class="n">Sector ${i+1}</span><span class="r" data-scr="${i}"></span></button>`).join('');
   const g=TABG(state.tab);lastTab[g]=state.tab;const tb=$('#tabs');tb.innerHTML=`<span class="tgr" role="group" aria-label="Tab group"><button type="button" data-grp="${lastTab.f}" aria-pressed="${g==='f'}">Flight</button><button type="button" data-grp="${lastTab.s}" aria-pressed="${g==='s'}">Study</button></span>`+TABS.filter(t=>TABG(t[0])===g).map(t=>{const c=IDS[t[0]]?`<span class="cnt" data-tc="${t[0]}"></span>`:'';return `<button class="tab" role="tab" type="button" data-tab="${t[0]}" aria-selected="${state.tab===t[0]}">${t[1]}${c}</button>`}).join('');
