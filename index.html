@@ -953,7 +953,7 @@ li.ntli{list-style:none;margin:4px 0 0 -16px;padding:4px 8px;background:var(--bg
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.83.0</span></div>
+    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.83.1</span></div>
   </header>
   <div class="nav"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav><div class="sectors" id="sectors" role="group" aria-label="Sector"></div></div>
   <div class="strip" id="strip" aria-live="polite"></div>
@@ -2913,12 +2913,13 @@ function rwWxHTML(i){
 let rwfStep='all',rwfSel=-1;
 /* fuel log (John): planned time and fuel over each waypoint, and what you actually had there. Tap a waypoint on the fuel map, or pick it in the list. */
 const flogGet=s=>s.flog&&typeof s.flog==='object'?s.flog:{};
-function flogPT(s,t){const o=rwOff(s);if(o!=null)return attZ(o+t*60000);const h=Math.floor(t/60),m=Math.round(t%60);return '+'+h+':'+String(m).padStart(2,'0')}
+/* pl: the time of the flight plan, not moved by actual entries */
+function flogPT(s,t,pl){const o=pl?rwOff0(s):rwOff(s);if(o!=null)return attZ(o+t*60000);const h=Math.floor(t/60),m=Math.round(t%60);return '+'+h+':'+String(m).padStart(2,'0')}
 function flogHTML(s,Q){const wp=s.pkg.rt.wp,A=wpAct(s),pf=w=>w.rm!=null?w.rm+Q.x:null,ks=A.map((a,k)=>a&&a.g==='a'?k:-1).filter(k=>k>0);
   const opts=wp.map((x,k)=>k&&!/^-?ETP-/.test(x.id)?`<option value="${k}">${esc(flName(x))}${A[k]&&A[k].g==='a'?' ✓':''}</option>`:'').join('');
   let h=`<div class="flog"><div class="flogh"><b>Actual time and fuel</b><span class="note">Tap a waypoint on any map, or choose it here.</span></div><div class="flogf"><select id="flogWp" aria-label="Waypoint"><option value="-1">Waypoint…</option>${opts}</select></div>`;
   if(ks.length)h+='<div class="flogl"><div class="flr flhd"><span>Waypoint</span><span>Time plan / actual</span><span>Fuel plan / actual</span><span>Diff</span></div>'+ks.map(k=>{const x=wp[k],g=A[k],p=pf(x),d=g.fu!=null&&p!=null?g.fu-p:null;
-    return `<div class="flr"><span>${esc(flName(x))}</span><span>${esc(flogPT(s,x.t))} / ${esc(attZ(g.t))}</span><span>${p!=null?n0(p):'—'} / ${g.e.fu!=null?n0(g.e.fu):'—'}</span><span class="${d!=null&&d<0?'bad':''}">${g.e.fu!=null&&d!=null?sgn(d):'—'}</span></div>`}).join('')+'</div>';
+    return `<div class="flr"><span>${esc(flName(x))}</span><span>${esc(flogPT(s,x.t,1))} / ${esc(attZ(g.t))}</span><span>${p!=null?n0(p):'—'} / ${g.e.fu!=null?n0(g.e.fu):'—'}</span><span class="${d!=null&&d<0?'bad':''}">${g.e.fu!=null&&d!=null?sgn(d):'—'}</span></div>`}).join('')+'</div>';
   return h+'</div>'}
 const RWF_CASE={o:'One engine',c:'Both engines',d:'Depressurization'};
 function rwFuel(i){
@@ -2966,7 +2967,7 @@ function rwFuelHTML(i){
   const tight=[];line.forEach((q,k)=>{if(k)for(let j=0;j<8;j++)tight.push(f([line[k-1][0]+(q[0]-line[k-1][0])*j/8,line[k-1][1]+(q[1]-line[k-1][1])*j/8]))});
   const showAl=step==='all'||step==='dest',geo=`${rwLand(rw,F)}${g}${showAl&&al.length?`<path d="${rwPath(al,f)}" class="rwalt"/>`:''}<path d="${rwPath(line,f)}" class="rwcase"/><path d="${rwPath(line,f)}" class="rwline"/>`,D0=[];
   Object.keys(pos).filter(a=>!cur||cur.ap.indexOf(a)>=0).forEach(a=>D0.push({p:f(pos[a]),c:'rwap',r:4.5}));Q.st.forEach(q=>D0.push({p:f(P(q.e)),c:'rwetp',r:q===cur?6:4}));if(showAl&&al.length)D0.push({p:f(al[al.length-1]),c:'rwalta',r:5});if(step==='dest'&&td)D0.push({p:f(P(td)),c:'rwetp',r:4});D0.push({p:f(line[0]),c:'rwend',r:5.5},{p:f(end),c:'rwend',r:5.5});
-  const FA=wpAct(s);if(rwZoom())RWM.f={W,H:F.H,F,pj,f,B:line.map(f),wp,geo,lab:lab.map(l=>({p:[l.x,l.y],s:l.s,c:l.c,f:l.f,cc:l.cc})),dots:D0,gl:1,gc:k=>FA[k]?FA[k].g:'',two:w=>{const k=wp.indexOf(w),pf=w.rm!=null?w.rm+Q.x:null,pl=[flogPT(s,w.t),pf!=null?n0(pf):''].filter(Boolean).join(' · '),a=FA[k];return pl+(a?'\n'+(a.g==='a'?'ACT ':'EXP ')+[attZ(a.t),a.fu!=null?n0(a.fu)+(a.g==='a'&&pf!=null?' ('+sgn(a.fu-pf)+')':''):''].filter(Boolean).join(' · '):'')},px:rwNmPx(f,pj,wp),tap:wpaOpen,vk:'f|'+i+'|'+W+'|'+step+'|'+(v.flt||'')+(v.date||'')};
+  const FA=wpAct(s);if(rwZoom())RWM.f={W,H:F.H,F,pj,f,B:line.map(f),wp,geo,lab:lab.map(l=>({p:[l.x,l.y],s:l.s,c:l.c,f:l.f,cc:l.cc})),dots:D0,gl:1,gc:k=>FA[k]?FA[k].g:'',two:w=>{const k=wp.indexOf(w),pf=w.rm!=null?w.rm+Q.x:null,a=FA[k],pl=[flogPT(s,w.t,!!a),pf!=null?n0(pf):''].filter(Boolean).join(' · ');return pl+(a?'\n'+(a.g==='a'?'ACT ':'EXP ')+[attZ(a.t),a.fu!=null?n0(a.fu)+(a.g==='a'&&pf!=null?' ('+sgn(a.fu-pf)+')':''):''].filter(Boolean).join(' · '):'')},px:rwNmPx(f,pj,wp),tap:wpaOpen,vk:'f|'+i+'|'+W+'|'+step+'|'+(v.flt||'')+(v.date||'')};
   const svg=rwZoom()?rwZBox('f'):`<svg viewBox="0 0 ${W} ${F.H}" class="rwm" role="img" aria-label="Fuel along the route${step==='all'?'':', '+(cur?cur.id:'destination')}"><rect width="${W}" height="${F.H}" class="rws"/>${geo}${D0.map(d=>`<circle cx="${d.p[0].toFixed(1)}" cy="${d.p[1].toFixed(1)}" r="${d.r}" class="${d.c}"/>`).join('')}${rwLabels(lab,W,F.H,tight.filter(q=>q[0]>-5&&q[1]>-5&&q[0]<W+5&&q[1]<F.H+5))}</svg>`;
   const chips=`<div class="rwfs" role="group" aria-label="Show on the map">${[['all','All']].concat(Q.st.map(q=>[q.id,q.id]),[['dest',D]]).map(c=>`<button type="button" class="tg" data-act="rwf" data-n="${esc(c[0])}" aria-pressed="${step===c[0]}">${esc(c[1])}</button>`).join('')}</div>`;
   const row=(a,b,c)=>b==null?'':`<div class="dr"><span>${esc(a)}</span><b${c?` class="${c}"`:''}>${esc(b)}</b></div>`;
