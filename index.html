@@ -949,7 +949,7 @@ li.ntli{list-style:none;margin:4px 0 0 -16px;padding:4px 8px;background:var(--bg
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.81.0</span></div>
+    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.82.0</span></div>
   </header>
   <div class="nav"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav><div class="sectors" id="sectors" role="group" aria-label="Sector"></div></div>
   <div class="strip" id="strip" aria-live="polite"></div>
@@ -1934,6 +1934,10 @@ function loadList(s){const v=s.v,lc=loadCalc(s),kg=x=>x!=null?n0(x)+' kg':null,l
     ['Limiting weight',lw?n0(lw.w)+' kg, '+lw.lbl:null],['Regulated max T/O',lw&&lw.rtom!=null?kg(lw.rtom):null],
     ['Actual underload',lc.under!=null?kg(lc.under):null,lc.under!=null&&lc.under<0],
     ['Policy underload (less '+UND_POL+' kg)',pol!=null?sgn(pol)+' kg'+(pol<0?', below the policy':''):null,pol!=null&&pol<0]]}
+function fuelList(s){const v=s.v,lc=loadCalc(s),kg=x=>x!=null?n0(x)+' kg':null,tot=lc.crewTotal==null&&num(v.ofp_ramp)!=null?num(v.ofp_ramp):lc.total,ld=tot!=null&&lc.taxi!=null&&lc.trip!=null?tot-lc.taxi-lc.trip:null,al=num(v.ofp_alt),fr=num(v.ofp_fres),need=al!=null&&fr!=null?al+fr:null;
+  return [['Total'+(lc.crewTotal!=null?' (crew)':''),kg(tot)],['Minimum required',kg(num(v.lf_planned))],['Trip',kg(lc.trip)],['At landing',kg(ld)],['Required for alternate (ALTN + FRES)',need!=null?kg(need)+' ('+n0(al)+' + '+n0(fr)+')':null,ld!=null&&need!=null&&ld<need],['Taxi',kg(lc.taxi)],['Planned extra',kg(num(v.lf_pextra))]]}
+function listHTML(a){a=a.filter(x=>x[1]!=null&&x[1]!=='');return a.length?'<div class="tk">'+a.map(x=>trow(esc(x[0]),'<b'+(x[2]?' class="bad"':'')+'>'+esc(x[1])+'</b>')).join('')+'</div>':''}
+function ofpFuelList(s){const v=s.v,kg=k=>num(v[k])!=null?n0(num(v[k]))+' kg':null;return [['Contingency',kg('ofp_cont')],['Alternate',kg('ofp_alt')],['Final reserve',kg('ofp_fres')],['Additional',kg('ofp_add')],['Hold',kg('ofp_hold')],['Min T/O fuel',kg('ofp_mintof')]]}
 function tkNextFuel(i){
   const nx=state.secs[i+1];if(!nx)return null;
   const nr=num(nx.v.ofp_ramp);return nr!=null?nr:loadCalc(nx).total;
@@ -2457,7 +2461,7 @@ function attCheck(i){
     const sh=fq.st.filter(q=>q.fob<q.min);if(sh.length)add(red,'Fuel below the OFP minimum at an ETP','Fuel','dsp.fuel',sh.map(q=>q.id+': '+n0(q.fob)+' kg on board, minimum '+n0(q.min)+' kg'));
     if(fq.dest.need!=null&&fq.dest.fob<fq.dest.need)add(red,'Landing fuel below alternate plus final reserve','Fuel','dsp.fuel',['At landing '+n0(fq.dest.fob)+' kg, required '+n0(fq.dest.need)+' kg']);
     if(fq.dest.af!=null&&fq.dest.fr!=null&&fq.dest.af<fq.dest.fr)add(red,'Fuel at the alternate below final reserve','Fuel','dsp.fuel',['At the alternate '+n0(fq.dest.af)+' kg, final reserve '+n0(fq.dest.fr)+' kg']);
-    const ov=fq.st.filter(q=>q.cs.some(c=>c.lw!=null&&fq.mx!=null&&c.lw>fq.mx));if(ov.length)add(amb,'A diversion lands overweight at '+ov.map(q=>q.id).join(', '),'Fuel','dsp.fuel',ov.map(q=>{const w=Math.max(...q.cs.map(c=>c.lw||0));return q.id+': up to '+n0(w)+' kg, '+n0(w-fq.mx)+' kg above the maximum'}));
+    const ov=[];if(ov.length)add(amb,'A diversion lands overweight at '+ov.map(q=>q.id).join(', '),'Fuel','dsp.fuel',ov.map(q=>{const w=Math.max(...q.cs.map(c=>c.lw||0));return q.id+': up to '+n0(w)+' kg, '+n0(w-fq.mx)+' kg above the maximum'}));
   }
   const pob=num(pk.pob),pax=num(v.pax);
   if(pob!=null&&pax!=null&&pob!==pax)info.push('PAX '+n0(pax)+' from the OFP. The ATC flight plan shows '+n0(pob)+' persons');
@@ -2559,16 +2563,15 @@ function dcHTML(i){
   const ln=x=>x?`<p class="dcl">${esc(x)}</p>`:'',kv=a=>{const b=a.filter(x=>x[1]);return b.length?`<div class="dckv">${b.map(x=>`<div${x[2]?' class="bad"':''}><span>${esc(x[0])}</span>${esc(x[1])}</div>`).join('')}</div>`:''},kg=x=>x!=null?n0(x)+' kg':'';
   const its=k=>A.red.filter(x=>x.sec==='dsp.'+k).map(x=>item(x,'r')).join('')+A.amb.filter(x=>x.sec==='dsp.'+k).map(x=>item(x,'a')).join('');
   DC.forEach(([k])=>{O[k]=its(k);R[k]=''});
-  const mel=!!c['mel.no'];R.info=[v.reg,v.ceoneo].filter(Boolean).join(', ');O.info+=mel?ln('No MEL / CDL'):[1,2,3].some(n=>v['mel'+n+'_ref'])?'':ln('MEL / CDL not recorded');if(v.stand)O.info+=ln('Stand '+v.stand);
+  const mel=!!c['mel.no'];R.info=[v.reg,v.ceoneo].filter(Boolean).join(', ');O.info+=mel?ln('No MEL / CDL'):[1,2,3].some(n=>v['mel'+n+'_ref'])?'':ln('MEL / CDL not recorded');if(v.stand)O.info+=ln('Stand '+v.stand);if(v.trip_incl)O.info+=ln('Fuel factor '+(/^-/.test(v.trip_incl)?'':'+')+v.trip_incl+' % (aircraft performance)');
   /* next to the title (John): (FL310, CI 15, TL 65 KT, ISA +10); the route itself is in the details, not repeated here */
   const isa=num(v.isa),rh=[v.fl?'FL'+v.fl:'',v.ci?'CI '+v.ci:'',v.wind?(v.wind_dir==='HD'||v.wind_dir==='TL'?v.wind_dir+' ':'')+v.wind+' KT':'',isa!=null?'ISA '+(isa>0?'+':'')+isa:''].filter(Boolean).join(', ');R.route=rh?'('+rh+')':'';
   O.route+=aptNotes(v,c);
   O.wx+=A.info.filter(x=>/ weather within the limits of this card at /.test(x)).map(x=>ln(x.replace(' weather within the limits of this card at ',' at ')+': nothing below the limits')).join('');if(v.dep_icao&&!v.wx_dep_metar&&!v.wx_dep_taf&&!v.wx_arr_metar&&!v.wx_arr_taf)O.wx+=ln('No METAR or TAF yet');
   if(A.nt){R.notam=A.nt.set.size+' picked of '+A.nt.tot;if(A.nt.sup.length)O.notam+=ln('AIP supplements in force, read them in the list: '+A.nt.sup.join(', '));O.notam+=ln((A.nt.tot-A.nt.set.size)+' more in the full list, not picked by the app')}else if(v.dep_icao)O.notam+=ln('No NOTAMs imported yet');
   const px=paxTxt(s);R.load=v.pax||v.lf_pax?'PAX '+(v.pax||v.lf_pax):'';O.load=(px?ln(px.charAt(0).toUpperCase()+px.slice(1)):'')+O.load+kv(loadList(s).filter(x=>x[0]!=='PAX'));
-  const tot=lc.crewTotal==null&&num(v.ofp_ramp)!=null?num(v.ofp_ramp):lc.total,ld=tot!=null&&lc.taxi!=null&&lc.trip!=null?tot-lc.taxi-lc.trip:null;
-  O.fuel+=kv([['Total'+(lc.crewTotal!=null?' (crew)':''),kg(tot)],['Minimum required',kg(num(v.lf_planned))],['Trip',kg(lc.trip)],['At landing',kg(ld)],['Required for alternate (ALTN + FRES)',num(v.ofp_alt)!=null&&num(v.ofp_fres)!=null?kg(num(v.ofp_alt)+num(v.ofp_fres))+' ('+n0(num(v.ofp_alt))+' + '+n0(num(v.ofp_fres))+')':'',ld!=null&&num(v.ofp_alt)!=null&&num(v.ofp_fres)!=null&&ld<num(v.ofp_alt)+num(v.ofp_fres)]])+(v.dsp_rmk?ln('Dispatcher: '+v.dsp_rmk):'')+(/^Planned/.test(v.tk_on||'')?ln('Tankering '+v.tk_on.toLowerCase()):'');
-  const rq=[['er','Extended range'],['rvsm','RVSM'],['pbn','PBN'],['nr','Narrow RWY'],['spa','Simultaneous parallel approach'],['pic','PIC is pilot flying']].filter(x=>c['req.'+x[0]]).map(x=>x[1]);R.req=rq.join(', ');
+  O.fuel+=kv(fuelList(s).map(x=>[x[0],x[1]||'',x[2]]))+(v.dsp_rmk?ln('Dispatcher: '+v.dsp_rmk):'')+(/^Planned/.test(v.tk_on||'')?ln('Tankering '+v.tk_on.toLowerCase()):'');
+  const rq=[['er','Extended range'],['nr','Narrow RWY'],['pic','PIC is PF (special airport)']].filter(x=>c['req.'+x[0]]).map(x=>x[1]);R.req=rq.join(', ');
   R.clr=[v.clr_sid,v.clr_awy].filter(Boolean).join(', ');
   const cr=crewOf(i)||{},nm=k=>apNm(v[k+'_icao'],v[k+'_iata']),big=(l,x)=>x?`<div><span>${l}</span>${esc(x)}</div>`:'';
   const top=!(v.dep_icao||v.dest_icao)?'':`<div class="dch"><h1>${esc(nm('dep')||'----')} to ${esc(nm('dest')||'----')}</h1><p>${esc([v.flt,fmtDate(v.date),nm('alt')?'alternate '+nm('alt'):''].filter(Boolean).join(', '))}</p><div class="dckv">${big('ETD',v.etd&&v.etd+'Z')}${big('ETA',v.eta&&v.eta+'Z')}${big('Flight time',v.ftime)}${big('To the alternate',v.alt_time)}</div>${cr.pic||cr.fo?`<p>${esc([cr.pic&&'Captain '+cr.pic,cr.fo&&'First officer '+cr.fo,cr.dsp&&'Dispatcher '+cr.dsp].filter(Boolean).join(', '))}</p>`:''}<p class="dct"><b class="r">${A.red.length} to check first</b><b class="a">${A.amb.length} to review</b></p></div>`+(A.miss.length?`<div class="dcm">${item({t:'Not found in the documents: '+A.miss.length,li:A.miss,sec:'',sub:' '},'a')}</div>`:'');
@@ -2972,7 +2975,8 @@ function rwFuelHTML(i){
     const one=(c,h)=>`<h5>${h}</h5><div class="derive">${q.ap.map(a=>row('Fuel at landing in '+nmOf(a),kg(c.re))).join('')}${row('Fuel needed from the ETP',kg(c.nd))}${wt(c.lw)}</div>`,m=q.cs[0],rest=q.cs.slice(1);
     return `<div class="rwfc ${low?'r':over?'a':'g'}"><h4>${esc(q.id)}<small>${esc(z(q.t))}</small></h4><div class="derive">${row('Fuel on board',kg(q.fob))}${row('OFP minimum here',kg(q.min),low?'bad':'')}</div>${m?one(m,RWF_CASE[m.k]):'<p class="note">No diversion fuel could be read for this ETP.</p>'}${rest.length?`<details${step==='all'?'':' open'}><summary>${esc(rest.map(c=>RWF_CASE[c.k]).join(' and '))}</summary>${rest.map(c=>one(c,RWF_CASE[c.k])).join('')}</details>`:''}</div>`};
   const d=Q.dest,dl=d.need!=null&&d.fob<d.need,dov=d.lw!=null&&Q.mx!=null&&d.lw>Q.mx,dcard=`<div class="rwfc ${dl?'r':dov?'a':'g'}"><h4>${esc(D)}<small>${esc(z(wp[wp.length-1].t))}</small></h4><div class="derive">${d.tod!=null?row('Fuel on board at T/D',kg(d.tod)):''}${row('Fuel at landing',kg(d.fob))}${wt(d.lw)}</div>${d.need!=null?`<h5>Destination alternate ${esc(A)}</h5><div class="derive">${row('Fuel to the alternate',kg(d.alt))}${row('Final reserve',kg(d.fr))}${row('Required at '+D+' to divert',kg(d.need),dl?'bad':'')}${row(dl?'Short by':'Fuel above that',n0(Math.abs(d.fob-d.need))+' kg',dl?'bad':'rwfk')}${d.af!=null?row('Fuel at landing in '+A,kg(d.af)):''}${wt(d.alw,'Landing weight in '+A)}</div>`:''}</div>`;
-  return head+chips+svg+flogHTML(s,Q)+`<div class="rwk one">${step==='all'?'<span>Figures are fuel on board in kg</span>':cur?'<span>Map: one-engine figures</span>':''}</div>`+(Q.bad.length?`<p class="wxmarg">Not shown, the figures on the OFP do not agree: ${esc(Q.bad.join(', '))}.</p>`:'')+(step==='all'?Q.st.map(card).join('')+dcard:cur?card(cur):dcard)+
+  const ovw=Q.st.filter(q=>q.cs.some(c=>c.lw!=null&&Q.mx!=null&&c.lw>Q.mx)).map(q=>{const w=Math.max(...q.cs.map(c=>c.lw||0));return q.id+': lands up to '+kg(w)+', '+kg(w-Q.mx)+' above the maximum'});
+  return head+chips+svg+(ovw.length?`<div class="fdn"><span>NOTE</span><div><b>A diversion lands overweight</b>${ovw.map(x=>'<br>'+esc(x)).join('')}</div></div>`:'')+flogHTML(s,Q)+`<div class="rwk one">${step==='all'?'<span>Figures are fuel on board in kg</span>':cur?'<span>Map: one-engine figures</span>':''}</div>`+(Q.bad.length?`<p class="wxmarg">Not shown, the figures on the OFP do not agree: ${esc(Q.bad.join(', '))}.</p>`:'')+(step==='all'?Q.st.map(card).join('')+dcard:cur?card(cur):dcard)+
    `<p class="note">OFP figures${Q.fx?', corrected by '+sgn(Q.fx.d)+' kg from '+esc(Q.fx.id)+' on, for the fuel you entered':''}${Q.x?', with '+sgn(Q.x)+' kg'+(Q.fx?' before that':'')+' for the total fuel you decided (its extra burn is not counted)':''}. Landing weight is ${Q.act?'the actual':'the planned'} ZFW plus the fuel at landing${Q.mx!=null?', against the OFP maximum of '+kg(Q.mx)+'. The runway limit at each airport is not included':''}. The OFP gives one burn figure for both airports of an ETP, and one figure for ${esc(D)}: overhead and landing are the same.</p>`;
 }
 function renderRw(){if(rwLive()&&!renderRw.in){renderRw.in=1;try{renderInf()}finally{renderRw.in=0}return}const dz=state.tab==='dsp';if(dz)RWK.forEach(k=>{RWM[k]=null});[['#rwInfo',rwInfoHTML],['#rwWx',rwWxHTML],['#rwFuel',rwFuelHTML]].forEach(([q,fn])=>{const e=$(q);if(!e)return;let h='';try{h=fn(state.sec)}catch(x){h='<p class="wxmarg">The route map could not be drawn for this flight. Use the original charts.</p>'}e.hidden=!h;if(e._h!==h){e._h=h;e.innerHTML=h}});if(dz)RWK.forEach(rwZMount)}
@@ -3358,25 +3362,28 @@ function dspHTML(){applyClrSuggest(S());
     <div class="gr c4">${fld('ofp_dom','DOM (kg)',{num:1})}${fld('lim_mzfm','Max ZFM (kg)',{num:1})}${fld('lim_tom','Max T/O mass, regulated (kg)',{num:1})}${fld('lim_ldm','Max LDG mass, regulated (kg)',{num:1})}</div>
     <div class="gr c4">${fld('lim_tom_mx','Max T/O mass, structural (kg)',{num:1})}${fld('lim_ldm_mx','Max LDG mass, structural (kg)',{num:1})}</div>
     <p class="note">Regulated limits are the MAX column of the mass and balance block on page 3 of the OFP (runway and performance included); structural ones are MAX TOM and MAX LDM on page 1.</p></details>`+minBtn;
-  const fuelBlk=`<div id="rwFuel" hidden></div><div class="gr c4">${fld('lf_taxi','Taxi fuel (kg)',{num:1})}${fld('lf_trip','Trip fuel (kg)',{num:1})}${fld('trip_incl','Fuel factor %',{num:1,ph:'3.6'})}${fld('lf_planned','Planned fuel (kg)',{num:1})}
-   ${fld('lf_pextra','Planned extra fuel (kg)',{num:1})}${fld('lf_crew_total','Crew total fuel decided (kg)',{num:1,pilot:1})}${calc('crew_extra','Crew extra fuel')}${calc('lf_total','Total fuel')}${calc('lf_landing','Landing fuel (planned)')}${calc('fl_best','Most fuel efficient FL')}${calc('fl_fastest','Lowest time FL')}</div>
-   <p class="note">Planned fuel is the OFP minimum required fuel including taxi. Total fuel is normally planned fuel plus planned extra — until the crew decides on a total fuel figure, entered below as Crew total fuel decided; from then on, that figure is the total, and Crew extra fuel is worked out backwards from it automatically (crew total fuel minus the flight plan's own total). Landing fuel (planned) is total fuel minus taxi and trip fuel — what you'd land with, before any tankering. Most fuel efficient FL and Lowest time FL both come from the OFP's own flight-level correction table (see below): the first reads its lowest ADD.COST, which already balances trip fuel against time; the second is simply whichever level has the shortest time. They're often the same level, but not always. The field in cyan — crew total fuel decided — is the one you set yourself; everything else here is normally filled from the OFP. Round-trip tankering below picks up crew total fuel and the actual ZFW (set under Load) automatically.</p>
-   ${tgs('Extra fuel due to',[['why.tank','Tankering'],['why.traffic','Traffic'],['why.wx','Weather'],['why.notam','NOTAM'],['why.other','Other']])}${fld('why_other','Other reason')}
-   <details class="ofpdet" open><summary>OFP fuel figures and checks</summary>
-    <div class="gr c4">${fld('ofp_cont','Contingency (kg)',{num:1})}${fld('ofp_alt','Alternate fuel (kg)',{num:1})}${fld('ofp_fres','Final reserve (kg)',{num:1})}${fld('ofp_add','Add fuel (kg)',{num:1})}
-    ${fld('ofp_hold','Hold (kg)',{num:1})}${fld('ofp_mintof','Min T/O fuel (kg)',{num:1})}${fld('ofp_ramp','Total fuel (OFP, kg)',{num:1})}</div>
-    ${fld('dsp_rmk','Dispatcher remarks (OFP)',{area:1,rows:2,cls:'wide'})}
-    <div class="derive" id="deriveDsp"></div></details>
+  const fuelBlk=`<div class="out" id="fuelOut"></div>
+   <div class="gr c4">${fld('lf_crew_total','Crew total fuel decided (kg)',{num:1,pilot:1})}${calc('crew_extra','Crew extra fuel')}</div>
+   ${tgs('Additional fuel as per safety risk assessment',[['why.tank','Tankering'],['why.traffic','Traffic'],['why.wx','Weather'],['why.notam','NOTAM'],['why.other','Other']])}${fld('why_other','Other reason')}
+   <div id="rwFuel" hidden></div>
+   <details class="ofpdet"><summary>OFP fuel figures and checks</summary>
+    <div class="out" id="ofpFuelOut"></div>
+    <div class="derive" id="deriveDsp"></div>
+    <details class="ofpdet"><summary>Edit the OFP fuel figures (only if the import missed one)</summary>
+     <div class="gr c4">${fld('lf_taxi','Taxi fuel (kg)',{num:1})}${fld('lf_trip','Trip fuel (kg)',{num:1})}${fld('lf_planned','Minimum required fuel (kg)',{num:1})}${fld('lf_pextra','Planned extra fuel (kg)',{num:1})}
+     ${fld('ofp_cont','Contingency (kg)',{num:1})}${fld('ofp_alt','Alternate fuel (kg)',{num:1})}${fld('ofp_fres','Final reserve (kg)',{num:1})}${fld('ofp_add','Add fuel (kg)',{num:1})}
+     ${fld('ofp_hold','Hold (kg)',{num:1})}${fld('ofp_mintof','Min T/O fuel (kg)',{num:1})}${fld('ofp_ramp','Total fuel (OFP, kg)',{num:1})}</div>
+     ${fld('dsp_rmk','Dispatcher remarks (OFP)',{area:1,rows:2,cls:'wide'})}</details></details>
    <details class="ofpdet"${S().fltbl?'':' hidden'} id="fltblBox"><summary>Flight level correction table</summary>
-    <p class="note" style="margin-top:0">From page 4 of the OFP: trip fuel and time at nearby flight levels, and how much extra fuel each one costs (ADD.COST) against the level the flight-planning system computed as optimum. The green row is the lowest ADD.COST — what "Most fuel efficient FL" above is read from. The "fastest" badge marks the shortest time — what "Lowest time FL" above is read from.</p>
+    <p class="note" style="margin-top:0">From page 4 of the OFP: trip fuel and time at nearby flight levels, and how much extra fuel each one costs (ADD.COST) against the level the flight-planning system computed as optimum. The green row is the lowest ADD.COST, the most fuel-efficient level. The "fastest" badge marks the shortest time.</p>
     <div class="out" id="fltblOut"></div></details>
-   <h3 class="blk">Round-trip tankering</h3>
+   <details class="ofpdet"><summary>Round-trip tankering</summary>
    <p class="lead">Records the tankering decision and the next sector's fuel need for reference, then checks the actual total fuel you decide to carry — Crew total fuel decided, entered above under Fuel, or the flight plan total if that hasn't been set yet — against the T/O and LDG mass limits. The next sector is read from the sector chip that follows this one.</p>
    <div class="gr c4">${seg('tk_on','Round-trip tankering',[['Not planned','No'],['Planned: full','Yes'],['Planned: partial','Partial']],'w2')}${fld('tk_next','Next leg total fuel, override (kg)',{num:1,cls:'w2'})}${calc('tk_actual_calc','Actual total fuel decided')}${fld('tk_pen','Burn penalty, optional (% per flight hour) — not used yet',{num:1,cls:'w2',ph:'e.g. 3'})}</div>
-   <p class="note">Selecting Full or Partial fills the next leg total fuel from Sector ${state.sec+2}, if that field is still empty. It is still an override you can edit — for example if the next sector is not filled in yet. Actual total fuel decided is no longer typed here: it follows Crew total fuel decided and the actual ZFW automatically, so setting either of those cyan fields is what drives the check below. The burn penalty field is kept for a future update and doesn't affect this check yet.</p>
+   <p class="note">Selecting Full or Partial fills the next leg total fuel from Sector ${state.sec+2}, if that field is still empty. It is still an override you can edit — for example if the next sector is not filled in yet. Actual total fuel decided follows Crew total fuel decided (at the top of Fuel), so setting it is what drives the check below. The burn penalty field is kept for a future update and doesn't affect this check yet.</p>
    <div class="out" id="tankOut"></div>
-   <div class="chks">${['Tankering economics confirmed with Dispatch and the fuel policy (price difference against burn penalty)','Landing performance at the destination checked for the extra weight: runway condition, brake cooling, go-around climb','Take-off performance rechecked at the higher T/O mass: runway, obstacles, climb gradient','Return-leg fuel plan and any uplift at the outstation agreed with Dispatch'].map((t,i)=>chk('dsp.tank.'+i,t)).join('')}</div>`+minBtn;
-  const req=`${tgs('Requirements for this flight',[['req.er','Extended range'],['req.rvsm','RVSM'],['req.pbn','PBN'],['req.nr','Narrow RWY'],['req.spa','Simultaneous parallel approach'],['req.pic','PIC is pilot flying']])}`+minBtn;
+   </details>`+minBtn;
+  const req=`${tgs('Requirements for this flight',[['req.er','Extended range'],['req.nr','Narrow RWY'],['req.pic','PIC is PF (special airport)']])}`+minBtn;
   const SUMB=`<section class="sumbox"><div class="sumhead"><h2>Summary</h2><button class="btn sm" type="button" data-act="sum-expand" aria-label="Expand summary to full screen">Expand ⤢</button><button class="sumx" type="button" data-act="sum-close" aria-label="Close full screen">✕</button>${sumSecHTML()}</div><pre class="sum" data-sum="dsp"></pre><div class="row sumfoot"><button class="btn primary" type="button" data-act="copy" data-mod="dsp">Copy summary</button><span class="sumfs" role="group" aria-label="Summary text size"><button class="btn sm" type="button" data-act="sum-font" data-d="-1" aria-label="Smaller text" title="Smaller text"><span class="a-sm">A</span></button><button class="btn sm" type="button" data-act="sum-font" data-d="1" aria-label="Larger text" title="Larger text"><span class="a-lg">A</span></button></span></div></section>`;
   if(!layOld){
     const key=wxApiKey?wxKeyBox:'',rdb=rwydbBlockHTML(),mp='<div id="rwInfo" hidden></div>',B={info:info.replace(mp,'').replace(rdb,''),route:mp+route,wx:key?wxb.replace(wxKeyBox,''):wxb,notam:ntm.replace('in the box at the top of this tab.','in the box under Settings and tools.'),load:loadBlk,fuel:fuelBlk,req,clr};
@@ -4421,6 +4428,7 @@ function refreshLive(){
     if(k==='fl_fastest'){const ft=s.fltbl,fr=ft&&ft.rows[ft.fastest];if(fr)t='FL'+fr.fl+' ('+fr.time+' min)'}
     e.textContent=t;e.classList.toggle('bad',bad)});
   const lo=$('#loadOut');if(lo)lo.innerHTML=loadPanelHTML(i);
+  {const e=$('#fuelOut');if(e)e.innerHTML=listHTML(fuelList(s))||'<p class="muted">Import the OFP to see the fuel.</p>';const o=$('#ofpFuelOut');if(o)o.innerHTML=listHTML(ofpFuelList(s))+(s.v.dsp_rmk?'<p class="note">Dispatcher: '+esc(s.v.dsp_rmk)+'</p>':'')}
   const to=$('#tankOut');if(to)to.innerHTML=tankHTML(i);
   const fo=$('#fltblOut');if(fo)fo.innerHTML=fltblHTML(s);
   renderAtt();renderRw();
