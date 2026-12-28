@@ -1,6 +1,6 @@
 # Airmanship Briefings
 
-A flight preparation aid built on Airbus FCTM concepts. Import the full flight package from Mission Plus in one step (or the OFP and NOTAM PDFs separately), see what needs attention first and the weather along the route, follow the estimated position in flight, work through the Dispatch Briefing in form order, check tankering and underload, run the cabin crew, departure, arrival and jumpseat briefings and the approach briefing flow, keep the phases of flight and normal checklists at hand, and study the misc key topics with the GACA oral questions, with a read-aloud mode (natural recorded voices for the approach briefing, the phone’s own voices elsewhere). Up to four sectors.
+A flight preparation aid built on Airbus FCTM concepts. Import the full flight package from Mission Plus in one step (or the OFP and NOTAM PDFs separately), see what needs attention first and the weather along the route, follow your position in flight by GPS or by estimate, work through the Dispatch Briefing in form order, check tankering and underload, run the cabin crew, departure, arrival and jumpseat briefings and the approach briefing flow, keep the phases of flight and normal checklists at hand, and study the misc key topics with the GACA oral questions, with a read-aloud mode (natural recorded voices for the approach briefing, the phone’s own voices elsewhere). Up to four sectors.
 
 - Works in any modern browser and installs as an app on iPhone, iPad and Android.
 - Works offline after the first visit.
@@ -19,4 +19,4 @@ Flight deck image in the Approach Flow: FlyByWire Simulations, A32NX documentati
 
 Recorded voices in the Approach Flow and the Typical ILS briefing: Kokoro-82M (open-source voice model, Apache 2.0 licence).
 
-Version 1.77.0
+Version 1.78.0
