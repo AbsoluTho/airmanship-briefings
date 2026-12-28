@@ -3185,7 +3185,7 @@ function rwSideOv(k,pos,nx){
     const q=X(W[i].t);if(used.some(u=>Math.abs(u-q)<13))return;used.push(q);
     const fl=m.alt(W[i].t),yy=y(fl),end=i===0||i===n,id=end?(i?m.dest:m.dep):flName(W[i]),old=pos&&pos.st==='air'&&i<pos.nx,cl=i===nx?'rwtn':old?'rwt2':'',tm=z.k>=2.5&&!end&&m.off!=null?' '+m.tm(W[i].t):'',up=fl<130;
     const room=y(W[i].mora||0)-yy-12,full=id+tm,tx=up||full.length*6.7<=room?full:id;
-    if(z.k>=2.5&&!end){const mo=W[i].mora,tp=rwTrAt(m.tr,W[i].t);if(mo)o+=`<text x="${q.toFixed(1)}" y="${(y(mo)-3).toFixed(1)}" text-anchor="middle" class="rwax rwmol">MORA ${mo}</text>`;if(tp)o+=`<text x="${q.toFixed(1)}" y="${(y(tp)-4).toFixed(1)}" text-anchor="middle" class="rwax rwtrl">TROP ${tp}</text>`}   /* John: tropopause and MORA of each waypoint */
+    if(z.k>=2.5&&!end){const mo=W[i].mora,tp=rwTrAt(m.tr,W[i].t);if(mo)o+=`<text transform="translate(${(q-3).toFixed(1)} ${(y(mo)+4).toFixed(1)}) rotate(-90)" text-anchor="end" class="rwax rwmol">MORA ${mo}</text>`;if(tp)o+=`<text transform="translate(${(q-3).toFixed(1)} ${(y(tp)-4).toFixed(1)}) rotate(-90)" text-anchor="start" class="rwax rwtrl">TROP ${tp}</text>`}   /* John: tropopause and MORA of each waypoint */
     o+=`<path d="M${q.toFixed(1)} ${(yy-4).toFixed(1)}l3.6 6.4h-7.2z" class="rwwp${i===nx?' nx':old?' old':''}"/><text transform="translate(${(q+4).toFixed(1)} ${(up?yy-9:yy+9).toFixed(1)}) rotate(-90)" text-anchor="${up?'start':'end'}" class="rwt ${cl}" font-size="11">${esc(tx)}</text>`});
   return o;
 }
