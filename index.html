@@ -944,7 +944,7 @@ li.ntli{list-style:none;margin:4px 0 0 -16px;padding:4px 8px;background:var(--bg
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.79.1</span></div>
+    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.79.2</span></div>
   </header>
   <div class="nav"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav><div class="sectors" id="sectors" role="group" aria-label="Sector"></div></div>
   <div class="strip" id="strip" aria-live="polite"></div>
@@ -1628,16 +1628,16 @@ const CL={
  secure:{t:'Securing the aircraft',i:[['OXYGEN','OFF'],['EMER EXIT LT','OFF'],['EFBs','OFF'],['BATTERIES','OFF']]}
 };
 const CL_ID={'Cockpit preparation checklist':'cockpit','Before start checklist':'bstart','After start checklist':'astart','Taxi checklist':'taxi','Line-up checklist':'lineup','Approach checklist':'appr','Landing checklist':'ldg','After landing checklist':'aldg','Parking checklist':'park','Securing the aircraft checklist':'secure'};
-const TABS=[['dsp','Dispatch'],['cab','Cabin'],['jmp','Jumpseat'],['inf','In-flight data'],['brf','Briefings'],['pof','Phases of flight'],['kt','Misc key topics'],['lim','Limitations'],['mem','Memory items']];
+const TABS=[['dsp','Dispatch'],['cab','Cabin'],['inf','In-flight data'],['brf','Briefings'],['pof','Phases of flight'],['kt','Misc key topics'],['lim','Limitations'],['mem','Memory items']];
 const IDS={};
 /* Briefings tab shows one card at a time (Departure | Arrival); remembered on this device. Old saved
    tabs (Ground flow, Departure Briefing, Arrival Briefing) open their new home. */
 const BRFKEY='line-brief.brfmode.v1';
-let brfMode='dep';try{const m=localStorage.getItem(BRFKEY);if(m==='arr'||m==='app')brfMode=m}catch(e){}
-function setBrf(m){brfMode=(m==='arr'||m==='app')?m:'dep';try{localStorage.setItem(BRFKEY,brfMode)}catch(e){}}
+let brfMode='dep';try{const m=localStorage.getItem(BRFKEY);if(m==='arr'||m==='app'||m==='jmp')brfMode=m}catch(e){}
+function setBrf(m){brfMode=(m==='arr'||m==='app'||m==='jmp')?m:'dep';try{localStorage.setItem(BRFKEY,brfMode)}catch(e){}}
 /* tabs that don't depend on the sector: no flight data strip, sector chips or Clear sector bar */
 const LITE=new Set(['jmp','pof','brf','kt','lim','mem']);
-function normTab(t){if(t==='gf')return 'pof';if(t==='dep'||t==='arr'){setBrf(t);return 'brf'}return TABS.some(x=>x[0]===t)?t:'dsp'}
+function normTab(t){if(t==='gf')return 'pof';if(t==='dep'||t==='arr'||t==='jmp'){setBrf(t);return 'brf'}   /* the Jumpseat briefing lives in Briefings now (John) */return TABS.some(x=>x[0]===t)?t:'dsp'}
 
 /* ---------- state ---------- */
 const newSec=()=>({v:{},c:{'req.rvsm':true,'req.pbn':true},src:{},tem:[],tem2:[],nt:null,fltbl:null,pkg:null,fl:null,rwx:null});
@@ -3419,9 +3419,10 @@ function sumCab(){
   L.push('');L.push(ttl('Do you have any questions for me?'));
   return L.join('\n');
 }
-function jmpHTML(){
+function jmpHTML(inBrf){
   const M=MODS.jmp;let n=0;
   const body=M.sections.filter(x=>x.checks).map(sc=>`<section class="jl"><h2 class="pofg">${esc(sc.t)}${sc.sub?`<small>${esc(sc.sub)}</small>`:''}</h2><ol class="jl-l">${sc.checks.map(c=>{n++;return `<li value="${n}"><b>${esc(c[0])}</b><span>${/^</.test(c[1])?c[1]:esc(c[1])}</span></li>`}).join('')}</ol></section>`).join('');
+  if(inBrf)return `<h2 class="pofg">${esc(M.title)}</h2><p class="lead">${esc(M.lead)}</p>`+body;   /* inside Briefings, under its buttons */
   return `<div class="mhead"><h1>${esc(M.title)}</h1><p class="lead">${esc(M.lead)}</p></div>`+body;
 }
 /* ---------- Phases of Flight ---------- */
@@ -3804,7 +3805,7 @@ function gxClick(e){if(state.tab!=='lim'&&state.tab!=='mem')return false;const t
   if((b=t.closest('[data-fc]'))){const n=b.dataset.fc;if(!decks[n].flip){fcAct(n,'flip');rerenderDeck(n)}return true}
   return false}
 /* ---------- Search the whole app (Misc Key Topics search box) ---------- */
-const GS_TABS=[['dsp','Dispatch'],['cab','Cabin'],['jmp','Jumpseat'],['pof','Phases of flight'],['brf:dep','Briefings · Departure'],['brf:arr','Briefings · Arrival'],['brf:app','Briefings · Approach flow'],['lim','Limitations'],['mem','Memory items']];
+const GS_TABS=[['dsp','Dispatch'],['cab','Cabin'],['pof','Phases of flight'],['brf:dep','Briefings · Departure'],['brf:arr','Briefings · Arrival'],['brf:app','Briefings · Approach flow'],['brf:jmp','Briefings · Jumpseat'],['lim','Limitations'],['mem','Memory items']];
 const GS_SEL='li,p,td,th,summary,h2,h3,h4,label,.pt-f,.pt-r>div,.pt-nb .nt,.pt-cl,.af-lh,.bt-r>div,.jl-l b,.jl-l span,.cf,.gx .ln,.gx .cond';
 let gsIdx=null,gsHits=[],gsTimer=0;
 const gsStrip=h=>String(h||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
@@ -4116,11 +4117,12 @@ function ttsIls(){
 }
 function brfHead(){
   const b=(m,l)=>`<button type="button" data-act="brf" data-m="${m}" aria-pressed="${brfMode===m}">${l}</button>`;
-  return `<div class="mhead"><h1>Briefings</h1><p class="lead">Departure and arrival briefing cards, and the approach briefing flow.</p>
-   <div class="seg brfseg" role="group" aria-label="Briefing">${b('dep','Departure')}${b('arr','Arrival')}${b('app','Approach Flow')}</div></div>`;
+  return `<div class="mhead"><h1>Briefings</h1><p class="lead">Departure and arrival briefing cards, the approach briefing flow and the jumpseat briefing.</p>
+   <div class="seg brfseg" role="group" aria-label="Briefing">${b('dep','Departure')}${b('arr','Arrival')}${b('app','Approach Flow')}${b('jmp','Jumpseat')}</div></div>`;
 }
 function brfHTML(){
   if(brfMode==='app')return brfHead()+afHTML();
+  if(brfMode==='jmp')return brfHead()+jmpHTML(true);
   const dep=brfMode==='dep',PF=dep?DEP_PF:ARR_PF,PM=dep?DEP_PM:ARR_PM;
   const step1=dep?'Cockpit door closed. Establish a distraction-free environment':'Set an environment with no distraction';
   const li=a=>'<ul class="bt-ul">'+a.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
@@ -4280,7 +4282,7 @@ const summary=mod=>sumPlain(summaryRaw(mod));
 
 /* ---------- render ---------- */
 /* two groups of tabs: what is used for the flight, and what is studied */
-const TABG=t=>['dsp','cab','jmp','inf','brf'].indexOf(t)>=0?'f':'s'   /* Briefings in Flight: used in the aircraft (John) */,lastTab={f:'dsp',s:'pof'};
+const TABG=t=>['dsp','cab','inf','brf'].indexOf(t)>=0?'f':'s'   /* Briefings in Flight: used in the aircraft (John) */,lastTab={f:'dsp',s:'pof'};
 function renderNav(){
   $('#sectors').innerHTML=state.secs.map((s,i)=>`<button type="button" class="sc" data-sec="${i}" aria-pressed="${i===state.sec}"><span class="n">Sector ${i+1}</span><span class="r" data-scr="${i}"></span></button>`).join('');
   const g=TABG(state.tab);lastTab[g]=state.tab;const tb=$('#tabs');tb.innerHTML=`<span class="tgr" role="group" aria-label="Tab group"><button type="button" data-grp="${lastTab.f}" aria-pressed="${g==='f'}">Flight</button><button type="button" data-grp="${lastTab.s}" aria-pressed="${g==='s'}">Study</button></span>`+TABS.filter(t=>TABG(t[0])===g).map(t=>{const c=IDS[t[0]]?`<span class="cnt" data-tc="${t[0]}"></span>`:'';return `<button class="tab" role="tab" type="button" data-tab="${t[0]}" aria-selected="${state.tab===t[0]}">${t[1]}${c}</button>`}).join('');
