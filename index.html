@@ -949,7 +949,7 @@ li.ntli{list-style:none;margin:4px 0 0 -16px;padding:4px 8px;background:var(--bg
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.82.0</span></div>
+    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.82.2</span></div>
   </header>
   <div class="nav"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav><div class="sectors" id="sectors" role="group" aria-label="Sector"></div></div>
   <div class="strip" id="strip" aria-live="polite"></div>
@@ -2563,7 +2563,7 @@ function dcHTML(i){
   const ln=x=>x?`<p class="dcl">${esc(x)}</p>`:'',kv=a=>{const b=a.filter(x=>x[1]);return b.length?`<div class="dckv">${b.map(x=>`<div${x[2]?' class="bad"':''}><span>${esc(x[0])}</span>${esc(x[1])}</div>`).join('')}</div>`:''},kg=x=>x!=null?n0(x)+' kg':'';
   const its=k=>A.red.filter(x=>x.sec==='dsp.'+k).map(x=>item(x,'r')).join('')+A.amb.filter(x=>x.sec==='dsp.'+k).map(x=>item(x,'a')).join('');
   DC.forEach(([k])=>{O[k]=its(k);R[k]=''});
-  const mel=!!c['mel.no'];R.info=[v.reg,v.ceoneo].filter(Boolean).join(', ');O.info+=mel?ln('No MEL / CDL'):[1,2,3].some(n=>v['mel'+n+'_ref'])?'':ln('MEL / CDL not recorded');if(v.stand)O.info+=ln('Stand '+v.stand);if(v.trip_incl)O.info+=ln('Fuel factor '+(/^-/.test(v.trip_incl)?'':'+')+v.trip_incl+' % (aircraft performance)');
+  const mel=!!c['mel.no'];{const ri=[v.reg,v.ceoneo].filter(Boolean).join(', ');R.info=ri?'('+ri+')':''}O.info+=mel?ln('No MEL / CDL'):[1,2,3].some(n=>v['mel'+n+'_ref'])?'':ln('MEL / CDL not recorded');if(v.stand)O.info+=ln('Stand '+v.stand);if(v.trip_incl)O.info+=ln('Fuel factor '+(/^-/.test(v.trip_incl)?'':'+')+v.trip_incl+' % (aircraft performance)');
   /* next to the title (John): (FL310, CI 15, TL 65 KT, ISA +10); the route itself is in the details, not repeated here */
   const isa=num(v.isa),rh=[v.fl?'FL'+v.fl:'',v.ci?'CI '+v.ci:'',v.wind?(v.wind_dir==='HD'||v.wind_dir==='TL'?v.wind_dir+' ':'')+v.wind+' KT':'',isa!=null?'ISA '+(isa>0?'+':'')+isa:''].filter(Boolean).join(', ');R.route=rh?'('+rh+')':'';
   O.route+=aptNotes(v,c);
@@ -3391,7 +3391,7 @@ function dspHTML(){applyClrSuggest(S());
     const box=`<section class="impn"><label class="drop" id="drop" for="pdfIn"><strong>${S().v.dep_icao?'Load another package':'Load the flight package'}</strong><span>Flight package, OFP or NOTAM PDFs, up to 4</span></label><input class="sr" type="file" id="pdfIn" data-imp="1" accept="application/pdf,.pdf" multiple><details class="imprep" id="impRep"${state.impWarn?' open':''}${state.impMsg?'':' hidden'}><summary>Import report</summary><div class="status${state.impWarn?' warn':''}" id="impStatus" role="status">${state.impMsg||''}</div></details></section>`;
     const tools=`<div class="row"><button class="btn sm" id="clrSec2" data-act="clear-sec" type="button">Clear sector</button><button class="btn sm" id="clrAll2" data-act="clear-all" type="button">Clear all</button><button class="btn sm" data-act="layout" type="button">Use the previous layout</button></div>
      ${imp.slice(imp.indexOf('<details class="paste" id="paste">'),imp.indexOf('<div class="status'))}${imp.slice(imp.indexOf('<details class="rawbox"'),imp.lastIndexOf('</section>'))}${rdb}${key}`+minBtn;
-    return box+`<div id="dcTop"></div>`+DC.map(([k,t])=>`<section class="dc"><div class="dcx">${k==='route'?`<h2>${t} <span id="dcr-${k}" class="dcrin"></span></h2>`:`<h2>${t}</h2><span id="dcr-${k}"></span>`}</div><div id="dc-${k}" class="dcb"></div>${sec(T[k],B[k],k==='notam'?'nt':k==='req'?'checks':'fields','dsp.'+k)}</section>`).join('')+
+    return box+`<div id="dcTop"></div>`+DC.map(([k,t])=>`<section class="dc"><div class="dcx">${k==='route'||k==='info'?`<h2>${t} <span id="dcr-${k}" class="dcrin"></span></h2>`:`<h2>${t}</h2><span id="dcr-${k}"></span>`}</div><div id="dc-${k}" class="dcb"></div>${sec(T[k],B[k],k==='notam'?'nt':k==='req'?'checks':'fields','dsp.'+k)}</section>`).join('')+
      SUMB+`<section class="dc">${sec('Settings and tools',tools,'','dsp.tools')}</section>`;
   }
   return `<div class="mhead"><h1>Dispatch Briefing</h1><p class="lead">The sequence of the Dispatch Briefing form: technical condition of the aircraft, route planning, weather, NOTAM, load, fuel, company operational requirements, and last your suggested clearance. Sector ${state.sec+1} is open; change sector with the chips above.</p></div><section class="att" id="attOut" aria-label="Attention" hidden></section>`+imp+
@@ -4399,7 +4399,7 @@ function closeSumFull(){
 }
 document.addEventListener('keydown',e=>{if(flowP!=null){const m=e.target&&e.target.closest&&e.target.closest('g[data-act="flow-go"]');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flowGo(+m.dataset.i);return}if(e.key==='Escape'){flowClose();return}if(e.key==='ArrowRight'){flowGo(flowI+1);return}if(e.key==='ArrowLeft'){flowGo(flowI-1);return}}const m=e.target&&e.target.closest&&e.target.closest('g[data-act="af-step"]');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();afSet(+m.dataset.i);return}if(e.key!=='Escape')return;if(clOpen||noteOpen){closeCl();return}if(sumFull)closeSumFull()});
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&sumFull)closeSumFull()}));
-function render(){state.tab=normTab(state.tab);const lite=LITE.has(state.tab),dn=state.tab==='dsp'&&!layOld;['#strip','#sectors','#bar'].forEach(q=>{const e=$(q);if(e)e.hidden=lite||dn&&(q==='#strip'||q==='#bar'&&!state.example)});renderNav();$('#main').innerHTML=state.tab==='dsp'?dspHTML():state.tab==='cab'?cabHTML():state.tab==='pof'?pofHTML():state.tab==='brf'?brfHTML():state.tab==='kt'?ktHTML():state.tab==='jmp'?jmpHTML():state.tab==='inf'?infHTML():state.tab==='lim'?limHTML():state.tab==='mem'?memHTML():modHTML(state.tab);syncDom();renderNt();refreshLive();renderCloud();
+function render(){state.tab=normTab(state.tab);const lite=LITE.has(state.tab),dn=state.tab==='dsp'&&!layOld;['#strip','#sectors','#bar'].forEach(q=>{const e=$(q);if(e)e.hidden=lite||dn&&q==='#bar'&&!state.example});renderNav();$('#main').innerHTML=state.tab==='dsp'?dspHTML():state.tab==='cab'?cabHTML():state.tab==='pof'?pofHTML():state.tab==='brf'?brfHTML():state.tab==='kt'?ktHTML():state.tab==='jmp'?jmpHTML():state.tab==='inf'?infHTML():state.tab==='lim'?limHTML():state.tab==='mem'?memHTML():modHTML(state.tab);syncDom();renderNt();refreshLive();renderCloud();
   if(sumFull){const p=$('[data-sum="'+sumFull+'"]');if(p)p.closest('.sumbox').classList.add('full');else closeSumFull()}
   applySumFont();tabIntoView();if(state.tab==='kt'&&ktQuery){ktFilter(ktQuery);gsShow(ktQuery)}}
 function refreshLive(){
