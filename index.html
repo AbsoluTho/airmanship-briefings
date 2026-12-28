@@ -953,14 +953,14 @@ li.ntli{list-style:none;margin:4px 0 0 -16px;padding:4px 8px;background:var(--bg
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.83.1</span></div>
+    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.83.2</span></div>
   </header>
   <div class="nav"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav><div class="sectors" id="sectors" role="group" aria-label="Sector"></div></div>
   <div class="strip" id="strip" aria-live="polite"></div>
-  <div class="bar" id="bar"><span id="barMsg"></span><div class="row"><button class="btn sm" id="clrSec" data-act="clear-sec" type="button">Clear sector</button><button class="btn sm" id="clrAll" data-act="clear-all" type="button">Clear all</button></div></div>
   <div class="cloudbox" id="cloudBox"></div>
+  <div class="bar" id="bar"><span id="barMsg"></span><div class="row"><button class="btn sm" id="clrSec" data-act="clear-sec" type="button">Clear sector</button><button class="btn sm" id="clrAll" data-act="clear-all" type="button">Clear all</button></div></div>
   <main id="main"></main>
-  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.79.0.</footer>
+  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.83.2.</footer>
 </div>
 
 <script src="vendor/pdf.min.js"></script>
@@ -1789,7 +1789,9 @@ function cloudResolveConflict(useRemote){
   if(useRemote)cloudAdoptRemote(pr.data.state);else cloudPush(true);
   renderCloud();
 }
-function renderCloud(){
+/* the clear bar under Cloud sync; signed in, a clear also reaches the other devices */
+function barTxt(){const e=$('#barMsg');if(e)e.textContent=state.example?'Example data: the figures are illustrative and not for operational use. Load a package or tap Clear all to start your own flight.':'New flight? Tap Clear all, then load the new package.'+(cloudUser?' This also clears your other devices signed in to Cloud sync.':' Your data is saved on this device only.')}
+function renderCloud(){barTxt();
   const el=$('#cloudBox');if(!el)return;
   if(pendingRemote){el.innerHTML='<div class="cloudrow"><span class="cloudtxt">Cloud data found on your account, different from what\'s on this device.</span><div class="row"><button class="btn sm primary" data-act="cloud-use-remote" type="button">Use cloud data</button><button class="btn sm ghost" data-act="cloud-use-local" type="button">Keep this device\'s data</button></div></div>';return}
   if(!cloudCfg){
@@ -3444,7 +3446,7 @@ function dspHTML(){applyClrSuggest(S());
     const key=wxApiKey?wxKeyBox:'',rdb=rwydbBlockHTML(),mp='<div id="rwInfo" hidden></div>',B={info:info.replace(mp,'').replace(rdb,''),route:mp+route,wx:key?wxb.replace(wxKeyBox,''):wxb,notam:ntm.replace('in the box at the top of this tab.','in the box under Settings and tools.'),load:loadBlk,fuel:fuelBlk,req,clr};
     const T={info:'Flight data, EFB check, MEL and OEB',route:'Map, ETP airports and route data',wx:'METAR, TAF and route weather map',notam:'All NOTAMs',load:'Limits and loadsheet',fuel:'Fuel map, OFP figures and tankering',req:'Change requirements',clr:'Fill in C.R.A.F.T.'};
     const box=`<section class="impn"><label class="drop" id="drop" for="pdfIn"><strong>${S().v.dep_icao?'Load another package':'Load the flight package'}</strong><span>Flight package, OFP or NOTAM PDFs, up to 4</span></label><input class="sr" type="file" id="pdfIn" data-imp="1" accept="application/pdf,.pdf" multiple><details class="imprep" id="impRep"${state.impWarn?' open':''}${state.impMsg?'':' hidden'}><summary>Import report</summary><div class="status${state.impWarn?' warn':''}" id="impStatus" role="status">${state.impMsg||''}</div></details></section>`;
-    const tools=`<div class="row"><button class="btn sm" id="clrSec2" data-act="clear-sec" type="button">Clear sector</button><button class="btn sm" id="clrAll2" data-act="clear-all" type="button">Clear all</button><button class="btn sm" data-act="layout" type="button">Use the previous layout</button></div>
+    const tools=`<div class="row"><button class="btn sm" data-act="layout" type="button">Use the previous layout</button></div>
      ${imp.slice(imp.indexOf('<details class="paste" id="paste">'),imp.indexOf('<div class="status'))}${imp.slice(imp.indexOf('<details class="rawbox"'),imp.lastIndexOf('</section>'))}${rdb}${key}`+minBtn;
     return box+`<div id="dcTop"></div>`+DC.map(([k,t])=>`<section class="dc"><div class="dcx">${k==='route'||k==='info'?`<h2>${t} <span id="dcr-${k}" class="dcrin"></span></h2>`:`<h2>${t}</h2><span id="dcr-${k}"></span>`}</div><div id="dc-${k}" class="dcb"></div>${sec(T[k],B[k],k==='notam'?'nt':k==='req'?'checks':'fields','dsp.'+k)}</section>`).join('')+
      SUMB+`<section class="dc">${sec('Settings and tools',tools,'','dsp.tools')}</section>`;
@@ -4454,7 +4456,7 @@ function closeSumFull(){
 }
 document.addEventListener('keydown',e=>{if(flowP!=null){const m=e.target&&e.target.closest&&e.target.closest('g[data-act="flow-go"]');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flowGo(+m.dataset.i);return}if(e.key==='Escape'){flowClose();return}if(e.key==='ArrowRight'){flowGo(flowI+1);return}if(e.key==='ArrowLeft'){flowGo(flowI-1);return}}const m=e.target&&e.target.closest&&e.target.closest('g[data-act="af-step"]');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();afSet(+m.dataset.i);return}if(e.key!=='Escape')return;if(clOpen||noteOpen){closeCl();return}if(sumFull)closeSumFull()});
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&sumFull)closeSumFull()}));
-function render(){state.tab=normTab(state.tab);const lite=LITE.has(state.tab),dn=state.tab==='dsp'&&!layOld;['#strip','#sectors','#bar'].forEach(q=>{const e=$(q);if(e)e.hidden=lite||dn&&q==='#bar'&&!state.example});renderNav();$('#main').innerHTML=state.tab==='dsp'?dspHTML():state.tab==='cab'?cabHTML():state.tab==='pof'?pofHTML():state.tab==='brf'?brfHTML():state.tab==='kt'?ktHTML():state.tab==='jmp'?jmpHTML():state.tab==='inf'?infHTML():state.tab==='lim'?limHTML():state.tab==='mem'?memHTML():modHTML(state.tab);syncDom();renderNt();refreshLive();renderCloud();
+function render(){state.tab=normTab(state.tab);const lite=LITE.has(state.tab);['#strip','#sectors','#bar'].forEach(q=>{const e=$(q);if(e)e.hidden=lite});renderNav();$('#main').innerHTML=state.tab==='dsp'?dspHTML():state.tab==='cab'?cabHTML():state.tab==='pof'?pofHTML():state.tab==='brf'?brfHTML():state.tab==='kt'?ktHTML():state.tab==='jmp'?jmpHTML():state.tab==='inf'?infHTML():state.tab==='lim'?limHTML():state.tab==='mem'?memHTML():modHTML(state.tab);syncDom();renderNt();refreshLive();renderCloud();
   if(sumFull){const p=$('[data-sum="'+sumFull+'"]');if(p)p.closest('.sumbox').classList.add('full');else closeSumFull()}
   applySumFont();tabIntoView();if(state.tab==='kt'&&ktQuery){ktFilter(ktQuery);gsShow(ktQuery)}}
 function refreshLive(){
@@ -4464,7 +4466,7 @@ function refreshLive(){
   const st=$('#strip');st.className='strip'+(state.example?' ex':'');
   st.innerHTML=cells.map(c=>`<div class="cell"><span class="lbl">${c[0]}</span><span class="val">${c[1]?esc(String(c[1]).toUpperCase()):'—'}</span></div>`).join('');
   $('#bar').className='bar'+(state.example?'':' real');
-  $('#barMsg').textContent=state.example?'Example data: the figures are illustrative and not for operational use. Import an OFP or clear all to start your own flight.':'Your data is saved in this browser only.';
+  barTxt();
   $$('[data-scr]').forEach(e=>{const x=state.secs[+e.dataset.scr].v;e.textContent=x.dep_icao||x.dest_icao?((x.dep_icao||'----')+'→'+(x.dest_icao||'----')):'empty'});
   $$('[data-mirror]').forEach(e=>{const k=e.dataset.mirror,x=v[k];e.textContent=x?String(x).toUpperCase():'—'});
   $$('[data-srctag]').forEach(e=>{e.hidden=s.src[e.dataset.srctag]!=='ofp'});
