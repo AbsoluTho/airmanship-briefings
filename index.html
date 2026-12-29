@@ -953,14 +953,14 @@ li.ntli{list-style:none;margin:4px 0 0 -16px;padding:4px 8px;background:var(--bg
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.83.3</span></div>
+    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.83.4</span></div>
   </header>
   <div class="nav"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav><div class="sectors" id="sectors" role="group" aria-label="Sector"></div></div>
   <div class="strip" id="strip" aria-live="polite"></div>
   <div class="cloudbox" id="cloudBox"></div>
   <div class="bar" id="bar"><span id="barMsg"></span><div class="row"><button class="btn sm" id="clrSec" data-act="clear-sec" type="button">Clear sector</button><button class="btn sm" id="clrAll" data-act="clear-all" type="button">Clear all</button></div></div>
   <main id="main"></main>
-  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.83.3.</footer>
+  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.83.4.</footer>
 </div>
 
 <script src="vendor/pdf.min.js"></script>
@@ -1052,7 +1052,9 @@ function rwyAutoSave(inputEl,k,s){
 const CREWKEY='line-brief.crew.v1';
 let crewDb={};try{const r=JSON.parse(localStorage.getItem(CREWKEY)||'{}');if(r&&typeof r==='object')crewDb=r}catch(e){}
 const saveCrew=()=>{try{localStorage.setItem(CREWKEY,JSON.stringify(crewDb))}catch(e){}};
-function crewOf(i){const c=crewDb[i],v=state.secs[i].v;return c&&c.flt&&c.flt===v.flt&&c.date===v.date?c:null}
+/* same date and same flight number; FAD9127, 9127 and FAD 9127 are the same flight */
+const fltNo=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^[A-Z]+0*(?=\d)|^0+(?=\d)/,'');
+function crewOf(i){const c=crewDb[i],v=state.secs[i].v;return c&&c.flt&&fltNo(c.flt)===fltNo(v.flt)&&c.date===v.date?c:null}
 
 /*PARSER_START*/
 const pad=n=>('0'+n).slice(-2);
@@ -4300,7 +4302,7 @@ const sumHTML=s=>esc(s).replace(/\u0001([\s\S]*?)\u0002/g,'<b class="sh">$1</b>'
 function sumDsp(i){
   const s=state.secs[i],v=s.v,c=s.c,L=[];const add=(l,x)=>{if(x)L.push(l+': '+x)};
   L.push(ttl(`DISPATCH BRIEFING | SECTOR ${i+1} | ${v.flt||'---'} ${(v.dep_icao||'----')}-${(v.dest_icao||'----')} ${fmtDate(v.date)}`.trim()));
-  {const cr=crewOf(i);if(cr){add('Captain',cr.pic);add('First officer',cr.fo);add('Dispatcher',cr.dsp)}}
+  {const cr=crewOf(i);if(cr){add('Captain',cr.pic);add('First officer',cr.fo);add('Dispatcher (FDO)',cr.dsp)}else if(s.pkg&&s.pkg.rt)L.push('Captain, first officer, dispatcher: load the flight package on this device to see the names')}
   add('ETD / ETA',[v.etd,v.eta].filter(Boolean).join(' / '));
   add('Flight time',v.ftime);
   add('Alternate',apNm(v.alt_icao,v.alt_iata));
