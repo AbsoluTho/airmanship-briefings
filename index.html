@@ -2567,7 +2567,8 @@ const TIBA_F='122.8',FRS_F='133.5';
 function aptLines(v,c){const o=[];[['dep','DEP',v.dep_icao],['arr','ARR',v.dest_icao]].forEach(([k,w,id])=>{const a=[c['tiba.'+k]?'TIBA '+TIBA_F+' MHz':'',c['frs.'+k]?'FRS '+FRS_F+' MHz':''].filter(Boolean);if(a.length)o.push(w+(id?' '+String(id).toUpperCase():'')+': '+a.join(', '))});
   if(String(v.dest_icao||'').toUpperCase()==='OEJN')o.push('IHRAM ZONE: inbound Jeddah, remind the cabin crew to inform the passengers');return o}
 function aptNotes(v,c){return aptLines(v,c||{}).map(x=>`<div class="fdn"><span>NOTE</span><div>${esc(x)}</div></div>`).join('')}
-const DC=[['info','Aircraft'],['route','Route'],['wx','Weather'],['notam','NOTAM'],['load','Load'],['fuel','Fuel'],['req','Company requirements'],['clr','Suggested clearance']];
+const FCOM_SPECIAL=[['etops','Extended Range Operations (ETOPS)'],['rvsm','RVSM'],['pbn','PBN'],['narrow','Narrow Runways'],['parallel','Simultaneous Parallel Approach / Departure Operations'],['intermix','CEO Aircraft – Intermix Engines']];
+const DC=[['info','Aircraft'],['route','Route'],['wx','Weather'],['notam','NOTAM'],['load','Load'],['fuel','Fuel'],['req','Company requirements'],['fcom','FCOM special operations'],['clr','Suggested clearance']];
 function dcHTML(i){
   const s=state.secs[i],v=s.v,A=attCheck(i),lc=loadCalc(s),c=s.c,O={},R={};
   const item=(x,cl)=>{const k=cl+x.t,sub=x.sec==='dsp.notam'&&cl==='a'&&x.sub.length>90?'':x.sub||(x.li.length&&x.sec!=='dsp.notam'?x.li[0]:'');return `<details class="att-i dci ${cl}" data-att="${esc(k)}"${ATT_OPEN.has(i+k)?' open':''}><summary><b>${esc(x.t)}</b>${sub?`<small>${esc(sub)}</small>`:''}</summary>${x.li.length?`<ul>${x.li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}</details>`};
@@ -2586,7 +2587,7 @@ function dcHTML(i){
   /* John (v1.83.3): PAX under the title, then the split, then the underload, then the rest */
   O.load=(pn?`<p class="dcpax">PAX ${esc(pn)}</p>`:'')+(px?ln(px.charAt(0).toUpperCase()+px.slice(1)):'')+O.load+(lc.under!=null&&lc.under>=ATT_UNDER?ln('Underload '+n0(lc.under)+' kg, limited by '+lc.by+' mass'):'')+kv(loadList(s).filter(x=>x[0]!=='PAX'));
   O.fuel+=kv(fuelList(s).map(x=>[x[0],x[1]||'',x[2]]))+(v.dsp_rmk?ln('Dispatcher: '+v.dsp_rmk):'')+(/^Planned/.test(v.tk_on||'')?ln('Tankering '+v.tk_on.toLowerCase()):'');
-  const rq=[['er','Extended range'],['nr','Narrow RWY'],['pic','PIC is PF (special airport)']].filter(x=>c['req.'+x[0]]).map(x=>x[1]);R.req=rq.join(', ');
+  const rq=[['er','Extended range'],['nr','Narrow RWY'],['pic','PIC is PF (special airport)']].filter(x=>c['req.'+x[0]]).map(x=>x[1]);R.req=rq.join(', ');R.fcom=FCOM_SPECIAL.filter(x=>c['fcom.'+x[0]]).map(x=>x[1]).join(', ');
   R.clr=[v.clr_sid,v.clr_awy].filter(Boolean).join(', ');
   const cr=crewOf(i)||{},nm=k=>apNm(v[k+'_icao'],v[k+'_iata']),big=(l,x)=>x?`<div><span>${l}</span>${esc(x)}</div>`:'';
   const top=!(v.dep_icao||v.dest_icao)?'':`<div class="dch"><h1>${esc(nm('dep')||'----')} to ${esc(nm('dest')||'----')}</h1><p>${esc([v.flt,fmtDate(v.date),nm('alt')?'alternate '+nm('alt'):''].filter(Boolean).join(', '))}</p><div class="dckv">${big('ETD',v.etd&&v.etd+'Z')}${big('ETA',v.eta&&v.eta+'Z')}${big('Flight time',v.ftime)}${big('To the alternate',v.alt_time)}</div>${cr.pic||cr.fo?`<p>${esc([cr.pic&&'Captain '+cr.pic,cr.fo&&'First officer '+cr.fo,cr.dsp&&'Dispatcher '+cr.dsp].filter(Boolean).join(', '))}</p>`:''}<p class="dct"><b class="r">${A.red.length} to check first</b><b class="a">${A.amb.length} to review</b></p></div>`+(A.miss.length?`<div class="dcm">${item({t:'Not found in the documents: '+A.miss.length,li:A.miss,sec:'',sub:' '},'a')}</div>`:'');
@@ -3582,10 +3583,11 @@ function dspHTML(){applyClrSuggest(S());
    <div class="out" id="tankOut"></div>
    </details>`+minBtn;
   const req=`${tgs('Requirements for this flight',[['req.er','Extended range'],['req.nr','Narrow RWY'],['req.pic','PIC is PF (special airport)']])}`+minBtn;
+  const fcom=`${tgs('FCOM special operations',FCOM_SPECIAL.map(x=>['fcom.'+x[0],x[1]]))}`+minBtn;
   const SUMB=`<section class="sumbox"><div class="sumhead"><h2>Summary</h2><button class="btn sm" type="button" data-act="sum-expand" aria-label="Expand summary to full screen">Expand ⤢</button><button class="sumx" type="button" data-act="sum-close" aria-label="Close full screen">✕</button>${sumSecHTML()}</div><pre class="sum" data-sum="dsp"></pre><div class="row sumfoot"><button class="btn primary" type="button" data-act="copy" data-mod="dsp">Copy summary</button><span class="sumfs" role="group" aria-label="Summary text size"><button class="btn sm" type="button" data-act="sum-font" data-d="-1" aria-label="Smaller text" title="Smaller text"><span class="a-sm">A</span></button><button class="btn sm" type="button" data-act="sum-font" data-d="1" aria-label="Larger text" title="Larger text"><span class="a-lg">A</span></button></span></div></section>`;
   if(!layOld){
-    const key=wxApiKey?wxKeyBox:'',rdb=rwydbBlockHTML(),mp='<div id="rwInfo" hidden></div>',B={info:info.replace(mp,'').replace(rdb,''),route:mp+route,wx:key?wxb.replace(wxKeyBox,''):wxb,notam:ntm.replace('in the box at the top of this tab.','in the box under Settings and tools.'),load:loadBlk,fuel:fuelBlk,req,clr};
-    const T={info:'Flight data, EFB check, MEL and OEB',route:'Map, ETP airports and route data',wx:'METAR, TAF and route weather map',notam:'All NOTAMs',load:'Limits and loadsheet',fuel:'Fuel map, OFP figures and tankering',req:'Change requirements',clr:'Fill in C.R.A.F.T.'};
+    const key=wxApiKey?wxKeyBox:'',rdb=rwydbBlockHTML(),mp='<div id="rwInfo" hidden></div>',B={info:info.replace(mp,'').replace(rdb,''),route:mp+route,wx:key?wxb.replace(wxKeyBox,''):wxb,notam:ntm.replace('in the box at the top of this tab.','in the box under Settings and tools.'),load:loadBlk,fuel:fuelBlk,req,fcom,clr};
+    const T={info:'Flight data, EFB check, MEL and OEB',route:'Map, ETP airports and route data',wx:'METAR, TAF and route weather map',notam:'All NOTAMs',load:'Limits and loadsheet',fuel:'Fuel map, OFP figures and tankering',req:'Change requirements',fcom:'Select special operations',clr:'Fill in C.R.A.F.T.'};
     const box=`<section class="impn"><label class="drop" id="drop" for="pdfIn"><strong>${S().v.dep_icao?'Load another package':'Load the flight package'}</strong><span>Flight package, OFP or NOTAM PDFs, up to 4</span></label><input class="sr" type="file" id="pdfIn" data-imp="1" accept="application/pdf,.pdf" multiple><details class="imprep" id="impRep"${state.impWarn?' open':''}${state.impMsg?'':' hidden'}><summary>Import report</summary><div class="status${state.impWarn?' warn':''}" id="impStatus" role="status">${state.impMsg||''}</div></details></section>`;
     const tools=`<div class="row"><button class="btn sm" data-act="layout" type="button">Use the previous layout</button></div>
      ${imp.slice(imp.indexOf('<details class="paste" id="paste">'),imp.indexOf('<div class="status'))}${imp.slice(imp.indexOf('<details class="rawbox"'),imp.lastIndexOf('</section>'))}${rdb}${key}`+minBtn;
@@ -3593,7 +3595,7 @@ function dspHTML(){applyClrSuggest(S());
      SUMB+`<section class="dc">${sec('Settings and tools',tools,'','dsp.tools')}</section>`;
   }
   return `<div class="mhead"><h1>Dispatch Briefing</h1><p class="lead">The sequence of the Dispatch Briefing form: technical condition of the aircraft, route planning, weather, NOTAM, load, fuel, company operational requirements, and last your suggested clearance. Sector ${state.sec+1} is open; change sector with the chips above.</p></div><section class="att" id="attOut" aria-label="Attention" hidden></section>`+imp+
-   sec('Flight information / technical condition of the aircraft',info,'fields','dsp.info')+sec('Route planning',route,'fields','dsp.route')+sec('Weather',wxb,'fields','dsp.wx')+sec('NOTAM',ntm,'nt','dsp.notam')+sec('Load',loadBlk,'fields','dsp.load')+sec('Fuel',fuelBlk,'fields','dsp.fuel')+sec('Company operational requirements',req,'checks','dsp.req')+sec('Suggested clearance',clr,'fields','dsp.clr')+
+   sec('Flight information / technical condition of the aircraft',info,'fields','dsp.info')+sec('Route planning',route,'fields','dsp.route')+sec('Weather',wxb,'fields','dsp.wx')+sec('NOTAM',ntm,'nt','dsp.notam')+sec('Load',loadBlk,'fields','dsp.load')+sec('Fuel',fuelBlk,'fields','dsp.fuel')+sec('Company operational requirements',req,'checks','dsp.req')+sec('FCOM special operations',fcom,'checks','dsp.fcom')+sec('Suggested clearance',clr,'fields','dsp.clr')+
    SUMB+`<div class="row"><button class="btn sm" data-act="layout" type="button">Use the new layout</button></div>`;
 }
 /* ---------- Cabin crew briefing ----------
@@ -4537,8 +4539,10 @@ function sumDsp(i){
      T/O and LDG mass within limits — the total itself is already the first fuel line */
   {const tk=tkActualCheck(s),dec=v.tk_on?tkValLabel(v.tk_on):'',leg=tk&&tk.ready?((tk.mT>=0&&tk.mL>=0)?'within T/O and LDG mass limits':'OVER A MASS LIMIT — check before loading'):'';
    add('  Tankering',[dec,leg].filter(Boolean).join(' | '))}
-  const rq=['er','rvsm','pbn','nr','spa','pic'].filter(k=>c['req.'+k]).map(k=>({er:'Extended range',rvsm:'RVSM',pbn:'PBN',nr:'Narrow RWY',spa:'Simultaneous parallel approach',pic:'PIC is pilot flying'}[k]));
+  const rq=['er','nr','pic'].filter(k=>c['req.'+k]).map(k=>({er:'Extended range',nr:'Narrow RWY',pic:'PIC is pilot flying (special airport)'}[k]));
   L.push('');L.push(ttl('COMPANY OPERATIONAL REQUIREMENTS')+': '+(rq.join(', ')||'none ticked'));
+  const fcomSelected=FCOM_SPECIAL.filter(x=>c['fcom.'+x[0]]).map(x=>x[1]);
+  L.push('');L.push(ttl('FCOM SPECIAL OPERATIONS')+': '+(fcomSelected.join(', ')||'none ticked'));
   /* suggested clearance comes last: it's only a working guess until the real one is copied in the aircraft */
   const cr=clrCraft(v);
   if(cr.length){L.push('');L.push(ttl('SUGGESTED CLEARANCE (C.R.A.F.T.)'));cr.forEach(x=>L.push('  '+x[0]+': '+(x[1]||'—')))}
