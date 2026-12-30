@@ -284,6 +284,9 @@ table.fltbl tr.best td{color:var(--ok);font-weight:600}
 .rwfc .dr{padding:6px 10px;flex-wrap:nowrap}.rwfc .dr b{white-space:nowrap}.rwfo{color:var(--warn)}.rwfk{color:var(--ok)}.rwfc b.bad{color:var(--bad)}
 .fdn{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:var(--bg);border:1px solid var(--line);margin-top:10px;font-size:14px;color:var(--ink2)}.fdn span{flex:0 0 auto;padding:3px 8px;border-radius:2px;background:var(--accent-soft);color:var(--accent);font:600 12px var(--f-display);letter-spacing:.08em}.fdn ul{margin:4px 0 0;padding-left:18px;color:var(--ink)}
 .inf{display:flex;flex-direction:column;gap:12px;margin-top:10px}.inf #flPan{display:flex;flex-direction:column;gap:10px}.rwzb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.rwzb [aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.rwzm{position:relative}.wsc{position:absolute;left:0;top:0;transform-origin:0 0}#rwZm-s>svg{position:relative;display:block}#rwZm-s .rws{fill:none}#rwZm-s .wsl path{fill:none;stroke:#ffe9a8;stroke-opacity:.75;stroke-width:1}#rwZm-s.fc::after{content:'';position:absolute;inset:0;border:3px dashed #ffb43c;pointer-events:none}#rwZm-s .rwt{fill:#fff;stroke:#10141a}
+.wsb{border-left:4px solid var(--line);background:var(--surface);padding:8px 12px;margin:8px 0}.wsb b{display:block;font-size:15px}.wsb span{font-size:13px;color:var(--ink2)}.wsb.ob{border-left-color:var(--accent)}.wsb.old,.wsb.fc{border-left-color:var(--warn)}.wsb.fc b,.wsb.old span{color:var(--warn)}
+.wsp{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.wsp input{flex:1 1 140px;min-width:120px;min-height:44px;accent-color:var(--accent)}.wsk i.wscb{background:repeating-linear-gradient(45deg,#ff7a1a 0 3px,#444 3px 5px)}.wsk i.wsnd{background:repeating-linear-gradient(45deg,#464c54 0 1px,#262a30 1px 5px)}.wsh{font-size:15px;margin:12px 0 6px;color:var(--warn)}
 .rwzm{overflow:hidden;user-select:none;-webkit-user-select:none;cursor:grab}.rwgeo path,.rwgeo polyline,.rwgeo rect{vector-effect:non-scaling-stroke}.rwm.rwz{overflow:hidden}
 .rwwp{fill:var(--surface);stroke:var(--mag);stroke-width:1.4}.rwwp.nx{fill:var(--mag)}.rwwp.old{stroke:var(--ink3)}.rwtn{fill:var(--mag)}
 /* v1.83: a waypoint with your actual time and fuel is solid green; the ones after it, worked out from it, are green outlines (John) */
@@ -953,14 +956,14 @@ li.ntli{list-style:none;margin:4px 0 0 -16px;padding:4px 8px;background:var(--bg
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.83.4</span></div>
+    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.84.0</span></div>
   </header>
   <div class="nav"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav><div class="sectors" id="sectors" role="group" aria-label="Sector"></div></div>
   <div class="strip" id="strip" aria-live="polite"></div>
   <div class="cloudbox" id="cloudBox"></div>
   <div class="bar" id="bar"><span id="barMsg"></span><div class="row"><button class="btn sm" id="clrSec" data-act="clear-sec" type="button">Clear sector</button><button class="btn sm" id="clrAll" data-act="clear-all" type="button">Clear all</button></div></div>
   <main id="main"></main>
-  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.83.4.</footer>
+  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.84.0.</footer>
 </div>
 
 <script src="vendor/pdf.min.js"></script>
@@ -2991,7 +2994,7 @@ function flogMig(s){const G=s&&s.flog,w=s&&s.pkg&&s.pkg.rt&&s.pkg.rt.wp;if(!G||t
   Object.keys(G).map(Number).filter(k=>w[k]&&!ev.some(e=>e.k==='at'&&e.i===k)).sort((a,b)=>a-b).forEach(k=>{const g=G[k],near=o0!=null?o0+w[k].t*60000:null;if(near==null)return;const t=g.t?flTime(g.t,near):near;if(t==null)return;
     if(ev.some(e=>e.k==='at'&&(e.i<k&&e.t>=t||e.i>k&&e.t<=t)))return;ev.push({k:'at',id:w[k].id,i:k,t,fu:g.fu!=null?+g.fu:null})});
   ev.sort((a,b)=>(a.k==='to'?-1:0)-(b.k==='to'?-1:0)||a.t-b.t);s.fl=ev.length?{ev}:null;delete s.flog;return true}
-function renderRw(){if(state.secs.map(flogMig).some(Boolean))save();if(rwLive()&&!renderRw.in){renderRw.in=1;try{renderInf()}finally{renderRw.in=0}return}const dz=state.tab==='dsp';if(dz)RWK.forEach(k=>{RWM[k]=null});[['#rwInfo',rwInfoHTML],['#rwWx',rwWxHTML],['#rwFuel',rwFuelHTML]].forEach(([q,fn])=>{const e=$(q);if(!e)return;let h='';try{h=fn(state.sec)}catch(x){h='<p class="wxmarg">The route map could not be drawn for this flight. Use the original charts.</p>'}e.hidden=!h;if(e._h!==h){e._h=h;e.innerHTML=h}});if(dz)RWK.forEach(rwZMount)}
+function renderRw(){if(state.secs.map(flogMig).some(Boolean))save();if(rwLive()&&!renderRw.in){renderRw.in=1;try{renderInf()}finally{renderRw.in=0}return}const dz=state.tab==='dsp';if(dz)RWK.forEach(k=>{RWM[k]=null});[['#rwInfo',rwInfoHTML],['#rwWx',rwWxHTML],['#wsBox',wsHTML],['#rwFuel',rwFuelHTML]].forEach(([q,fn])=>{const e=$(q);if(!e)return;let h='';try{h=fn(state.sec)}catch(x){h='<p class="wxmarg">The route map could not be drawn for this flight. Use the original charts.</p>'}e.hidden=!h;if(e._h!==h){e._h=h;e.innerHTML=h}});if(dz)RWK.forEach(rwZMount)}
 let rwT=0;window.addEventListener('resize',()=>{clearTimeout(rwT);rwT=setTimeout(renderRw,200)});
 /* ---------- in-flight data ----------
    The aircraft is moved along the flight log by the clock, from the take-off time and the position updates the
@@ -3171,13 +3174,13 @@ function flStatus(s,p){
    Four pictures share one engine: z route, w weather, v vertical profile (zooms along the route only), f fuel.
    RWM[k] is what the page wants drawn, in unzoomed points; RWV[k] is how the pilot is looking at it. */
 const ETKEY='line-brief.etops.v1';let rwEt=true;try{rwEt=localStorage.getItem(ETKEY)!=='0'}catch(e){}
-const RWK=['z','w','v','f'],RWM={},RWV={};RWK.forEach(k=>{RWV[k]={k:1,x:0,y:0,fol:false,vk:'',m:null,nx:-2,raf:0}});
-const RWT={z:'Route map',w:'Weather map',v:'Vertical profile',f:'Fuel map'};
+const RWK=['z','w','s','v','f'],RWM={},RWV={};RWK.forEach(k=>{RWV[k]={k:1,x:0,y:0,fol:false,vk:'',m:null,nx:-2,raf:0}});
+const RWT={z:'Route map',w:'Weather map',s:'Satellite and forecast map',v:'Vertical profile',f:'Fuel map'};
 /* screen points per NM of an unzoomed map */
 const rwNmPx=(f,pj,wp)=>{const a=wp[Math.floor(wp.length/2)];return rwHyp(f(rwP(pj,a.la,a.lo)),f(rwP(pj,a.la+1,a.lo)))/60};
 function rwZBox(k,et){
   const s=S(),b=(n,t,l,p)=>`<button type="button" class="btn sm" data-act="rwz" data-m="${k}" data-n="${n}"${l?` aria-label="${l}"`:''}${p!=null?` aria-pressed="${p}"`:''}>${t}</button>`;
-  return `<div class="rwzb">${b('in','+','Zoom in')}${b('out','−','Zoom out')}${b('fit','Whole route')}${rwLive()&&(flEv(s).length||gps.on)?b('ac','Aircraft','',RWV[k].fol):''}${et?b('et','ETOPS circles','',rwEt):''}</div><div id="rwZm-${k}" class="rwzm" tabindex="0" role="application" aria-label="${RWT[k]}. Pinch, or use plus and minus, to zoom; drag or use the arrow keys to move."></div>`;
+  return `<div class="rwzb">${b('in','+','Zoom in')}${b('out','−','Zoom out')}${b('fit','Whole route')}${rwLive()&&k!=='s'&&(flEv(s).length||gps.on)?b('ac','Aircraft','',RWV[k].fol):''}${et?b('et','ETOPS circles','',rwEt):''}</div><div id="rwZm-${k}" class="rwzm" tabindex="0" role="application" aria-label="${RWT[k]}. Pinch, or use plus and minus, to zoom; drag or use the arrow keys to move."></div>`;
 }
 function rwRouteModel(i){
   const s=state.secs[i],v=s.v,pk=s.pkg,rt=pk.rt,wp=rt.wp,W=rwW(),pj=rwProj(s),P=p=>rwP(pj,p.la,p.lo),line=wp.map(P),rw=pk.rw&&pk.rw.pj?pk.rw:null,off=rwOff(s),tm=t=>off!=null?attZ(flReal(s,t,off)):'';
@@ -3200,7 +3203,7 @@ function rwZMount(k){
     if(keep){const q=m.f(rwP(m.pj,z.c[0],z.c[1]));z.x=m.W/2-q[0]*z.k;z.y=m.H/2-q[1]*z.k}else{z.k=1;z.x=z.y=0}}
   z.m=m;
   if(el._g!==m.geo){el._g=m.geo;const L=m.side?m.l:0;
-    el.innerHTML=`<svg viewBox="0 0 ${m.W} ${m.H}" class="rwm rwz"><defs>${m.defs||''}<clipPath id="rwc-${k}"><rect x="${L}" y="0" width="${m.W-L-(m.r||0)}" height="${m.H}"/></clipPath></defs><rect width="${m.W}" height="${m.H}" class="${m.side?'rwbg':'rws'}"/>${m.under||''}<g clip-path="url(#rwc-${k})"><g class="rwgeo">${m.geo}</g></g><g class="rwov"></g><g clip-path="url(#rwc-${k})">${rwAcG(k)}</g></svg>`;rwZBind(el,k)}
+    el.innerHTML=`<svg viewBox="0 0 ${m.W} ${m.H}" class="rwm rwz"><defs>${m.defs||''}<clipPath id="rwc-${k}"><rect x="${L}" y="0" width="${m.W-L-(m.r||0)}" height="${m.H}"/></clipPath></defs><rect width="${m.W}" height="${m.H}" class="${m.side?'rwbg':'rws'}"/>${m.under||''}<g clip-path="url(#rwc-${k})"><g class="rwgeo">${m.geo}</g></g><g class="rwov"></g>${m.noac?'':`<g clip-path="url(#rwc-${k})">${rwAcG(k)}</g>`}</svg>`;rwZBind(el,k)}
   rwZDraw(k);
 }
 function rwZClamp(k){const z=RWV[k],m=z.m,w=m.side?m.W-m.l-m.r:m.W;z.k=Math.max(1,Math.min(m.side?30:60,z.k));z.x=Math.min(0,Math.max(w-w*z.k,z.x));z.y=m.side?0:Math.min(0,Math.max(m.H-m.H*z.k,z.y));$('#rwZm-'+k).style.touchAction=z.k>1.01&&!m.side?'none':'pan-y'}
@@ -3231,7 +3234,7 @@ function rwZDraw(k){
     if(ok){put.push(ok.b);if(m.blk&&ok.t.length>2)way+=`<rect x="${(ok.b[0]-3).toFixed(1)}" y="${(ok.b[1]-2).toFixed(1)}" width="${(ok.b[2]-ok.b[0]+4).toFixed(1)}" height="${(ok.b[3]-ok.b[1]+3).toFixed(1)}" rx="3" class="rwblk"/>`;
       way+=ok.t.map((x,j)=>`<text x="${ok.c[0].toFixed(1)}" y="${(ok.c[1]+ok.f*.92+j*ok.f*1.12).toFixed(1)}" class="rwt ${j?(tcc[j]||(g&&m.gl?'rwtok':'rwt2')):i===nx?'rwtn':g?'rwtok':old?'rwt2':''}" font-size="${j?ok.f-1:ok.f}">${esc(x)}</text>`).join('')}});
   z.vis=vis;
-  ov.innerHTML=mk+dots.join('')+way+h;rwTick(true);
+  ov.innerHTML=mk+dots.join('')+way+h;if(m.post)m.post(z);rwTick(true);
 }
 /* names, hours and area labels of the vertical profile at the present zoom */
 function rwSideOv(k,pos,nx){
@@ -3354,7 +3357,7 @@ function infHTML(){
   const s=S(),ok=s.pkg&&s.pkg.rt&&s.pkg.rt.wp&&s.pkg.rt.wp.length>2,old=ok&&!s.pkg.rt.wp.some(w=>w.gs);
   const head='<div class="mhead"><h1>In-flight data</h1><p class="lead">Your position on every map, from the GPS of this device or estimated from the departure time and the updates you enter.</p></div>';
   if(!ok||old)return head+`<p class="note">${old?'Load the flight package again in Dispatch: this tab needs data that the older version did not keep.':'Load the flight package in Dispatch for this sector first.'}</p>`;
-  return head+'<p class="wxmarg">Situational awareness only. Not for navigation.</p><div class="inf"><div id="gpsBar"></div><div id="infMap"></div><div id="flStat"></div><div id="flPan"></div><div id="rwWx" hidden></div><div id="rwFuel" hidden></div><div id="etpWx"></div></div>';
+  return head+'<p class="wxmarg">Situational awareness only. Not for navigation.</p><div class="inf"><div id="gpsBar"></div><div id="infMap"></div><div id="flStat"></div><div id="flPan"></div><div id="rwWx" hidden></div><div id="wsBox" hidden></div><div id="rwFuel" hidden></div><div id="etpWx"></div></div>';
 }
 /* parts that hold typed text are redrawn only when their own content changes */
 function renderInf(){
@@ -3365,6 +3368,140 @@ function renderInf(){
   renderRw.in=1;try{renderRw()}finally{renderRw.in=0}
   RWK.forEach(rwZMount);gpsKeep();rwTick();
 }
+/* ---------- satellite and forecast weather ----------
+   One map with a time bar: the last three hours of satellite pictures (observed), then hourly model forecast up to
+   the arrival. The two never share a frame, and every frame says which one it is and for what time.
+   Satellite: EUMETSAT EUMETView, Meteosat over the Indian Ocean. Forecast: Open-Meteo, on points along the route.
+   Everything is downloaded with the button and kept on this device, so it works without internet; it never goes to
+   Cloud sync. Points without a value are hatched, not shown as clear. */
+const WSKEY='line-brief.ws.v1',WSC='airmanship-wximg',WSU='https://view.eumetsat.int/geoserver/',WSH=3600000;
+let wsDb={};try{const r=JSON.parse(localStorage.getItem(WSKEY)||'{}');if(r&&typeof r==='object')wsDb=r}catch(e){}
+const ws={i:null,fk:'',play:0,rain:true,busy:'',msg:'',err:false,img:new Map(),cv:'',tm:null,ac:null};
+const wsGet=s=>wsDb[gpsFk(s)]||null;
+function wsSave(){const k=Object.keys(wsDb).sort((a,b)=>(wsDb[b].dl||0)-(wsDb[a].dl||0));k.slice(4).forEach(x=>delete wsDb[x]);
+  try{localStorage.setItem(WSKEY,JSON.stringify(wsDb))}catch(e){ws.msg='There is no room to keep this download after the app is closed.';ws.err=true}}
+/* start and end of the flight on the clock */
+function wsSpan(s){const w=s.pkg&&s.pkg.rt&&s.pkg.rt.wp,o=rwOff(s);if(!w||w.length<3||o==null)return null;return {a:flReal(s,0,o),b:flReal(s,w[w.length-1].t,o)}}
+/* plan minute at a clock time */
+function wsMin(s,T){const w=s.pkg.rt.wp,o=rwOff(s),end=w[w.length-1].t;let a=0,b=end;if(o==null||T<=flReal(s,0,o))return 0;if(T>=flReal(s,end,o))return end;for(let k=0;k<24;k++){const m=(a+b)/2;if(flReal(s,m,o)<T)a=m;else b=m}return (a+b)/2}
+const wsFrames=d=>d?(d.sat||[]).map(t=>({t,o:1})).concat(((d.fc&&d.fc.t)||[]).map((t,k)=>({t,k}))):[];
+const wsUrl=(d,l,t)=>WSU+'ows?service=WMS&version=1.3.0&request=GetMap&layers=msg_iodc:'+l+'&styles=&crs=CRS:84&bbox='+d.box.join(',')+'&width='+d.px[0]+'&height='+d.px[1]+'&format=image/png'+(l==='h63'?'&transparent=true':'')+'&time='+new Date(t).toISOString().slice(0,19)+'Z';
+/* the part of the world the map shows */
+function wsBoxOf(m){const j=m.F.f([0,0]),K=m.F.k,b=[999,999,-999,-999];for(let x=0;x<=12;x++)for(let y=0;y<=12;y++){const p=rwInv(m.pj,[(m.W*x/12-j[0])/K,(m.H*y/12-j[1])/K]);b[0]=Math.min(b[0],p[1]);b[1]=Math.min(b[1],p[0]);b[2]=Math.max(b[2],p[1]);b[3]=Math.max(b[3],p[0])}
+  return [Math.max(-35,Math.floor(b[0]-2)),Math.max(-76,Math.floor(b[1]-2)),Math.min(118,Math.ceil(b[2]+2)),Math.min(76,Math.ceil(b[3]+2))]}
+/* forecast points: a square grid, only near the route, as fine as about 220 points allow */
+function wsGrid(w){const la=w.map(p=>p.la),lo=w.map(p=>p.lo);for(let st=1;;st+=.25){const R=Math.max(130,st*100),pt=[];
+  for(let a=Math.floor((Math.min(...la)-3)/st);a*st<=Math.max(...la)+3;a++)for(let b=Math.floor((Math.min(...lo)-4)/st);b*st<=Math.max(...lo)+4;b++)if(gpsPlan(w,{la:a*st,lo:b*st},null).d<=R)pt.push([a,b]);
+  if(pt.length<=220||st>=4)return {st,pt}}}
+async function wsTimed(u,o,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await fetch(u,Object.assign({signal:c.signal},o))}finally{clearTimeout(t)}}
+/* latest picture the service really has; asking for a later time would silently return an older picture */
+async function wsLatest(l){const r=await wsTimed(WSU+'msg_iodc/'+l+'/ows?service=WMS&version=1.3.0&request=GetCapabilities',{cache:'no-store'},20000),x=await r.text(),m=x.match(/<Dimension[^>]*name="time"[^>]*default="([^"]+)"/i);const t=m?Date.parse(m[1]):NaN;if(!isFinite(t))throw 0;return t}
+const wsLoad=u=>{const h=ws.img.get(u);if(h)return h.p;const g=new Image(),o={g,ok:false};o.p=new Promise(z=>{g.onload=()=>{o.ok=true;z(o)};g.onerror=()=>{ws.img.delete(u);z(o)}});ws.img.set(u,o);g.src=u;return o.p};
+async function wsSat(d,now,say){
+  let last=null,sure=true;try{last=Math.min(...await Promise.all([wsLatest('ir108'),wsLatest('h63')]))}catch(e){sure=false;last=now-45*60000}
+  last=Math.floor(last/900000)*900000;const T=[];for(let k=6;k>=0;k--)T.push(last-k*1800000);
+  let c=null;try{c=await caches.open(WSC)}catch(e){}
+  const got=[];let n=0;for(const t of T){const one=async l=>{const u=wsUrl(d,l,t);if(c){try{let r=null;try{r=await wsTimed(u,{mode:'cors'},45000)}catch(e){r=await wsTimed(u,{mode:'no-cors'},45000)}
+        if(r&&(r.type==='opaque'||r.ok&&/image/.test(r.headers.get('content-type')||'')))await c.put(u,r)}catch(e){}}
+      const o=await wsLoad(u);if(!o.ok&&c)try{await c.delete(u)}catch(e){}return o.ok};
+    const a=await Promise.all([one('ir108'),one('h63')]);if(a[0])got.push([t,a[1]]);say('Satellite picture '+(++n)+' of '+T.length)}
+  if(!got.length)throw new Error('The satellite service did not answer.');
+  return {sat:got.map(x=>x[0]),rn:got.filter(x=>x[1]).map(x=>x[0]),sure};
+}
+const WSV=['cloud_cover_high','precipitation','showers','cape'];
+async function wsFc(w,a,b){
+  const g=wsGrid(w),h=t=>new Date(t).toISOString().slice(0,13)+':00',n=Math.round((b-a)/WSH)+1,out={st:g.st,pt:g.pt,t:Array.from({length:n},(_,k)=>a+k*WSH),v:WSV.map(()=>[])};
+  for(let k=0;k<g.pt.length;k+=110){const p=g.pt.slice(k,k+110),r=await wsTimed('https://api.open-meteo.com/v1/forecast?latitude='+p.map(x=>+(x[0]*g.st).toFixed(2)).join(',')+'&longitude='+p.map(x=>+(x[1]*g.st).toFixed(2)).join(',')+'&hourly='+WSV.join(',')+'&start_hour='+h(a)+'&end_hour='+h(b)+'&timezone=GMT',{cache:'no-store'},45000);
+    let j=null;try{j=await r.json()}catch(e){}if(j&&j.error)throw new Error('The forecast service refused: '+String(j.reason||'no reason given'));if(!r.ok||!j)throw new Error('The forecast service did not answer.');
+    const L=Array.isArray(j)?j:[j];if(L.length!==p.length)throw new Error('The forecast answer was not complete.');
+    L.forEach(q=>{const H=q.hourly||{},ix=out.t.map(t=>(H.time||[]).findIndex(x=>Date.parse(x+':00Z')===t));WSV.forEach((v,m)=>out.v[m].push(ix.map(i=>{const x=i<0||!H[v]?null:H[v][i];return typeof x==='number'&&isFinite(x)?Math.round(x*(m===1||m===2?10:1))/(m===1||m===2?10:1):null})))})}
+  if(!out.v[0].some(r=>r.some(x=>x!=null)))throw new Error('The forecast answer had no values.');
+  return out;
+}
+async function wsDownload(){
+  if(ws.busy)return;const s=S(),fk=gpsFk(s),w=s.pkg.rt.wp,m=RWM.s,sp=wsSpan(s);if(!m||!sp)return;
+  const say=x=>{ws.busy=x;const e=$('#wsMsg');if(e){e.className='flmsg';e.textContent=x}},now=rwNow(),old=wsDb[fk]||{},er=[];
+  ws.msg='';ws.err=false;say('Asking for the latest satellite picture');const box=wsBoxOf(m),wd=Math.min(1100,Math.round((box[2]-box[0])*24)),d={dl:now,box,px:[wd,Math.max(50,Math.round(wd*(box[3]-box[1])/Math.max(1,box[2]-box[0])))],sat:[],rn:[],fc:null};
+  try{const r=await wsSat(d,now,say);Object.assign(d,r)}catch(e){er.push(e.message||'No satellite pictures.');if(old.sat&&old.sat.length){d.box=old.box;d.px=old.px;d.sat=old.sat;d.rn=old.rn;d.sure=old.sure}}
+  const h0=Math.floor(now/WSH)*WSH+WSH,b=Math.ceil(sp.b/WSH)*WSH,a=Math.max(h0,b-sp.a>30*WSH?h0:Math.floor(sp.a/WSH)*WSH-(sp.a-now<4*WSH?4*WSH:WSH));
+  if(b<h0)er.push('This flight has already ended, so there is no forecast to download.');
+  else try{say('Forecast along the route');d.fc=await wsFc(w,Math.max(a,h0),Math.min(b,Math.max(a,h0)+14*WSH));d.fd=rwNow()}catch(e){er.push(e.name==='AbortError'?'The forecast service took too long.':/fetch|network|load/i.test(e.message||'')?'No forecast: check the internet connection.':e.message);if(old.fc){d.fc=old.fc;d.fd=old.fd}}
+  if(d.sat.length||d.fc){wsDb[fk]=d;wsSave();if(!er.length)wsTrim()}
+  ws.busy='';if(er.length){ws.msg=er.join(' ')+(d.sat.length||d.fc?' What was already saved is kept.':'');ws.err=true}else if(!ws.msg)ws.msg='Saved for use without internet.';
+  if(gpsFk(S())===fk){ws.i=null;ws.cv='';renderRw()}
+}
+/* drop pictures no saved flight uses */
+async function wsTrim(){try{const c=await caches.open(WSC),keep=new Set();Object.values(wsDb).forEach(d=>(d.sat||[]).forEach(t=>{keep.add(wsUrl(d,'ir108',t));keep.add(wsUrl(d,'h63',t))}));for(const r of await c.keys())if(!keep.has(r.url))await c.delete(r);for(const u of [...ws.img.keys()])if(!keep.has(u))ws.img.delete(u)}catch(e){}}
+/* forecast value at a place: between the four points around it; null when the points there have no value */
+function wsVal(fc,ix,m,k,la,lo){const y=la/fc.st,x=lo/fc.st,a=Math.floor(y),b=Math.floor(x);let sm=0,wt=0;for(let p=0;p<2;p++)for(let q=0;q<2;q++){const i=ix.get((a+p)*1000+b+q);if(i==null)continue;const v=fc.v[m][i][k];if(v==null)continue;const g=(p?y-a:1-y+a)*(q?x-b:1-x+b);sm+=v*g;wt+=g}return wt>=.5?sm/wt:null}
+const wsIx=fc=>{if(!fc._ix){Object.defineProperty(fc,'_ix',{value:new Map(fc.pt.map((p,i)=>[p[0]*1000+p[1],i]))})}return fc._ix};
+/* the model gives showers and unstable air together: the app calls it possible CB. Not a CB forecast. */
+const wsCb=(sh,cp)=>sh!=null&&cp!=null&&sh>=.5&&cp>=500;
+const wsRainC=r=>r>=4?[33,102,190]:r>=1.5?[65,160,205]:r>=.5?[120,205,185]:[215,240,170];
+function wsDrawSat(c,m,d,l,t){
+  const o=ws.img.get(wsUrl(d,l,t));if(!o){wsLoad(wsUrl(d,l,t)).then(q=>{if(q.ok){ws.cv='';wsShow()}else{ws.cv='';ws.lost=true;wsShow()}});return false}if(!o.ok)return false;
+  const g=o.g,[x0,y0,x1,y1]=d.box,iw=g.naturalWidth,ih=g.naturalHeight,nx=Math.max(8,Math.ceil((x1-x0)/1.5)),ny=Math.max(8,Math.ceil((y1-y0)/1.5)),P=(u,v)=>m.f(rwP(m.pj,y1-(y1-y0)*v,x0+(x1-x0)*u)),sw=iw/nx,sh=ih/ny;
+  for(let a=0;a<nx;a++)for(let b=0;b<ny;b++){const p=P(a/nx,b/ny),q=P((a+1)/nx,b/ny),r=P(a/nx,(b+1)/ny),z=P((a+1)/nx,(b+1)/ny);if(Math.max(p[0],q[0],r[0],z[0])<0||Math.min(p[0],q[0],r[0],z[0])>m.W||Math.max(p[1],q[1],r[1],z[1])<0||Math.min(p[1],q[1],r[1],z[1])>m.H)continue;
+    const ux=(q[0]-p[0]+z[0]-r[0])/2,uy=(q[1]-p[1]+z[1]-r[1])/2,vx=(r[0]-p[0]+z[0]-q[0])/2,vy=(r[1]-p[1]+z[1]-q[1])/2;
+    c.save();c.transform(ux/sw,uy/sw,vx/sh,vy/sh,p[0],p[1]);const ex=l==='ir108'?1:0,w=Math.min(sw+ex,iw-a*sw),h=Math.min(sh+ex,ih-b*sh);c.drawImage(g,a*sw,b*sh,w,h,0,0,w,h);c.restore()}
+  return true;
+}
+function wsDrawFc(c,m,fc,k){
+  const ix=wsIx(fc),st=3,j=m.F.f([0,0]),K=m.F.k,nx=Math.ceil(m.W/st),ny=Math.ceil(m.H/st),t=document.createElement('canvas');t.width=nx;t.height=ny;const g=t.getContext('2d'),D=g.createImageData(nx,ny),cb=[];
+  for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const p=rwInv(m.pj,[((x+.5)*st-j[0])/K,((y+.5)*st-j[1])/K]),hi=wsVal(fc,ix,0,k,p[0],p[1]),o=(y*nx+x)*4;let C;
+    if(hi==null)C=(x+y)%6<1?[70,76,84]:[38,42,48];else{const e=Math.max(0,Math.min(1,hi/100)),b=46+150*e;C=[b,b+3,b+8];const r=wsVal(fc,ix,1,k,p[0],p[1]);if(ws.rain&&r!=null&&r>=.2)C=wsRainC(r).map((q,n)=>q*.75+C[n]*.25);
+      if(wsCb(wsVal(fc,ix,2,k,p[0],p[1]),wsVal(fc,ix,3,k,p[0],p[1])))C=(x+y)%4<2?[255,122,26]:C.map(q=>q*.6)}
+    D.data[o]=C[0];D.data[o+1]=C[1];D.data[o+2]=C[2];D.data[o+3]=255}
+  g.putImageData(D,0,0);c.imageSmoothingEnabled=true;c.drawImage(t,0,0,nx*st,ny*st);
+}
+/* what the model gives where the aircraft is planned to be, at that time */
+function wsAlong(s,d){
+  const fc=d&&d.fc,sp=wsSpan(s);if(!fc||!sp)return null;const w=s.pkg.rt.wp,ix=wsIx(fc),end=w[w.length-1].t,o=rwOff(s),R=[];let miss=0,n=0;
+  for(let t=0;t<=end;t+=5){const T=flReal(s,t,o),p=flInt(w,t),x=(T-fc.t[0])/WSH,a=Math.max(0,Math.min(fc.t.length-1,Math.floor(x))),b=Math.min(fc.t.length-1,a+1),V=(m,k)=>wsVal(fc,ix,m,k,p.la,p.lo);n++;
+    if(x<-.5||x>fc.t.length-.5||V(0,a)==null&&V(0,b)==null){miss++;continue}
+    const cb=wsCb(V(2,a),V(3,a))||wsCb(V(2,b),V(3,b)),rn=Math.max(V(1,a)||0,V(1,b)||0),hi=Math.max(V(0,a)||0,V(0,b)||0),l=cb?3:rn>=1.5?2:hi>=70?1:0,q=R[R.length-1];if(q&&q.l===l&&t-q.b<=5)q.b=t;else R.push({l,a:t,b:t})}
+  return {R:R.filter(q=>q.l),miss,n};
+}
+function wsHTML(i){
+  const s=state.secs[i],pk=s.pkg||{},w=pk.rt&&pk.rt.wp;if(!w||w.length<3)return '';const head='<h3 class="blk">Satellite and forecast weather</h3>',sp=wsSpan(s);
+  if(!sp)return head+'<p class="note">Set the date, ETD and flight time first.</p>';
+  if(ws.fk!==gpsFk(s)){ws.fk=gpsFk(s);ws.i=null;ws.cv='';ws.msg='';ws.lost=false;wsStop()}
+  const d=wsGet(s),M=rwRouteModel(i),rw=pk.rw&&pk.rw.pj?pk.rw:null,v=s.v,Fr=wsFrames(d);
+  RWM.s=Object.assign({},M,{lab:M.lab.filter(l=>l.f>=13),dots:M.dots.filter(q=>q.c!=='rwetp'),tap:null,gc:null,vk:'s|'+M.vk,noac:1,post:wsPost,geo:`<g class="wsl">${rwLand(rw,M.F)}</g><path d="${rwPath(w.map(p=>rwP(M.pj,p.la,p.lo)),M.f)}" class="rwcase"/><path d="${rwPath(w.map(p=>rwP(M.pj,p.la,p.lo)),M.f)}" class="rwline"/>`});
+  const A=wsAlong(s,d),z=t=>attZ(flReal(s,t,rwOff(s))),near=t=>{const k=w.findIndex(q=>q.t>=t&&!/^(ETP-|TT\d)/.test(q.id));return k>=0?' near '+flName(w[k]):''},N=['','High cloud, 70 % or more','Rain or snow below you, 1.5 mm/h or more','Possible CB: showers and unstable air'];
+  return head+`<div class="row"><button type="button" class="btn${d?'':' primary'}" data-act="ws" data-n="dl">${d?'Refresh satellite and forecast':'Download satellite and forecast'}</button></div><p class="flmsg${ws.err?'':' ok'}" id="wsMsg" role="status">${esc(ws.busy||ws.msg)}</p>`+
+   (d?'':'<p class="note">Needs internet, about 5 MB. It is then kept on this device for the flight.</p>')+
+   `<div id="wsBadge" class="wsb" role="status"></div>${rwZBox('s')}`+
+   (Fr.length?`<div class="wsp"><button type="button" class="btn sm" data-act="ws" data-n="prev" aria-label="Previous picture">‹</button><button type="button" class="btn sm" data-act="ws" data-n="play" id="wsPlay">Play</button><button type="button" class="btn sm" data-act="ws" data-n="next" aria-label="Next picture">›</button><input type="range" id="wsR" min="0" max="${Fr.length-1}" step="1" aria-label="Time of the weather picture"><button type="button" class="btn sm" data-act="ws" data-n="rain" aria-pressed="${ws.rain}">Rain</button></div>
+    <div class="rwk wsk"><span><i style="background:#c8cbd0"></i>${d.sat.length?'Cloud':'High cloud'}</span><span><i style="background:#d7f0aa"></i>Light rain</span><span><i style="background:#41a0cd"></i>Moderate</span><span><i style="background:#2166be"></i>Heavy</span>${d.fc?'<span><i class="wscb"></i>Possible CB (forecast)</span><span><i class="wsnd"></i>No forecast here</span>':''}</div>`:'')+
+   (A?`<h4 class="wsh">Forecast weather along your route, at the time you pass. Not observed.</h4>${A.R.length?A.R.map(q=>`<div class="rwx ${q.l===3?'r':q.l===2?'a':'n'}"><span>${z(q.a)} to ${z(q.b)}</span><b>${N[q.l]}${esc(near(q.a))}</b></div>`).join(''):A.miss<A.n?'<p class="note">The model flags nothing on the part of the route it covers. That is not a clear route.</p>':''}${A.miss?`<p class="wxmarg">No forecast for ${Math.round(A.miss/A.n*100)} % of the flight. Refresh it.</p>`:''}`:'')+
+   `<p class="note">Forecast points are about ${d&&d.fc?Math.round(d.fc.st*60):60} NM apart: single storms are smaller than that and can be missing. Possible CB is the app’s own rule: showers of 0.5 mm/h or more with CAPE of 500 J/kg or more. No turbulence or icing here. Use the SIGWX charts, SIGMET and your weather radar.${d&&d.sure===false?' The service did not confirm the time of the pictures, so they may be older than shown.':''}</p><p class="note">Satellite: © EUMETSAT ${new Date(rwNow()).getUTCFullYear()}, Meteosat, infrared and estimated rain. Forecast: Open-Meteo.com, CC BY 4.0.</p>`;
+}
+const wsAge=m=>m<90?Math.max(0,Math.round(m))+' min':Math.floor(m/60)+' h '+pad(Math.round(m%60));
+/* follows zoom and pan */
+function wsPost(z){const el=$('#rwZm-s');if(!el||!z.m)return;let c=$('canvas',el);if(!c){c=document.createElement('canvas');c.className='wsc';el.insertBefore(c,el.firstChild);ws.cv=''}const r=(el.clientWidth||z.m.W)/z.m.W;c.style.width=z.m.W*r+'px';c.style.height=z.m.H*r+'px';c.style.transform=`translate(${(z.x*r).toFixed(2)}px,${(z.y*r).toFixed(2)}px) scale(${z.k.toFixed(4)})`;wsShow()}
+function wsShow(){
+  const el=$('#rwZm-s'),m=RWV.s.m,s=S();if(!el||!m||!m.noac)return;const d=wsGet(s),Fr=wsFrames(d),c=$('canvas',el),b=$('#wsBadge');if(!c)return;
+  if(ws.i==null||ws.i>=Fr.length)ws.i=d&&d.sat.length?d.sat.length-1:0;const f=Fr[ws.i],key=[ws.fk,m.W,ws.i,ws.rain,d&&d.dl].join('|');let lost=false;
+  if(ws.cv!==key){ws.cv=key;const q=Math.min(2,window.devicePixelRatio||1);c.width=Math.round(m.W*q);c.height=Math.round(m.H*q);const x=c.getContext('2d');x.scale(q,q);x.fillStyle='#262a30';x.fillRect(0,0,m.W,m.H);
+    if(f&&f.o){const ok=wsDrawSat(x,m,d,'ir108',f.t);if(!ok){ws.cv='';const o=ws.img.get(wsUrl(d,'ir108',f.t));lost=!o&&ws.lost}else{if(ws.rain&&(d.rn||[]).indexOf(f.t)>=0){x.globalAlpha=.85;wsDrawSat(x,m,d,'h63',f.t);x.globalAlpha=1}ws.lost=false}}
+    else if(f){wsDrawFc(x,m,d.fc,f.k);x.save();x.translate(m.W/2,m.H/2);x.rotate(-.35);x.font='700 '+Math.round(m.W/9)+'px sans-serif';x.textAlign='center';x.fillStyle='rgba(255,190,60,.17)';x.fillText('FORECAST',0,0);x.restore()}}
+  el.classList.toggle('fc',!!(f&&!f.o));
+  if(b){const now=rwNow(),dt=x=>{const u=new Date(x);return pad(u.getUTCDate())+' '+['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][u.getUTCMonth()]+' '+attZ(x)};let h='',k='';
+    if(!f)h='<b>No weather pictures yet</b>';else if(f.o){const a=(now-f.t)/60000;k=a>60?'old':'ob';h=`<b>OBSERVED, satellite ${dt(f.t)}</b><span>${lost?'This picture is no longer saved on this device':wsAge(a)+' old'+(a>60?'. The weather has moved since':'')}</span>`}
+    else{const g=(f.t-now)/60000,hr=(now-(d.fd||d.dl))/60000;k='fc';h=`<b>FORECAST WEATHER, NOT OBSERVED. Valid ${dt(f.t)}</b><span>${g>0?'in '+wsAge(g):wsAge(-g)+' ago'}, model data downloaded ${wsAge(hr)} ago</span>`}
+    if(b._h!==h){b._h=h;b.className='wsb '+k;b.innerHTML=h}}
+  const r=$('#wsR');if(r&&+r.value!==ws.i)r.value=ws.i;const pb=$('#wsPlay');if(pb){const t=ws.play?'Pause':'Play';if(pb.textContent!==t)pb.textContent=t}
+  /* the aircraft where it is, or is planned to be, at the time of the picture */
+  let g=$('.wsac',el);const sv=$('svg',el);if(!g&&sv){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','wsac rwacg');g.innerHTML=rwAcG('s').replace(/^<g[^>]*>|<\/g>$/g,'').replace('<path class="rwdto"/>','');sv.appendChild(g)}
+  if(g){if(!f){g.setAttribute('visibility','hidden');return}const w=s.pkg.rt.wp,t=wsMin(s,f.t),e=w[w.length-1].t,p=flInt(w,t),q=flInt(w,Math.min(e,t+2)),o=flInt(w,Math.max(0,Math.min(e,t+2)-3)),T=y=>rwZT('s',m.f(rwP(m.pj,y.la,y.lo))),a=T(p),u=T(o),v=T(q);g.setAttribute('visibility','visible');g.setAttribute('transform',`translate(${a[0].toFixed(1)} ${a[1].toFixed(1)}) rotate(${(Math.atan2(v[0]-u[0],u[1]-v[1])*180/Math.PI).toFixed(1)})`)}
+}
+function wsStop(){if(ws.tm)clearInterval(ws.tm);ws.tm=null;ws.play=0}
+function wsStep(n){const N=wsFrames(wsGet(S())).length;if(!N)return;ws.i=((ws.i||0)+n+N)%N;wsShow()}
+function wsAct(n){if(n==='dl')wsDownload();else if(n==='prev'||n==='next'){wsStop();wsStep(n==='next'?1:-1)}
+  else if(n==='rain'){ws.rain=!ws.rain;ws.cv='';const b=$('[data-act="ws"][data-n="rain"]');if(b)b.setAttribute('aria-pressed',ws.rain);wsShow()}
+  else if(n==='play'){if(ws.play){wsStop();wsShow();return}ws.play=1;ws.tm=setInterval(()=>{if(!$('#wsR')||document.hidden){wsStop();return}wsStep(1)},1000);wsShow()}}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='wsR'){e.stopImmediatePropagation();wsStop();ws.i=+e.target.value;wsShow()}},true);
 /*RW_END*/
 
 /* ---------- views ---------- */
@@ -3393,7 +3530,7 @@ function dspHTML(){applyClrSuggest(S());
    <p class="note">Downloads the latest METAR and TAF straight from CheckWX for the ICAOs above. Get a free key (no card, 200 lookups a day) at <a href="https://www.checkwxapi.com/signup" target="_blank" rel="noopener">checkwxapi.com/signup</a>, then paste it here once. It is saved only in this browser, never in the app’s files.</p>
    <div class="fld"><label for="wxApiKey"><span class="fl">CheckWX API key</span></label><input id="wxApiKey" type="password" autocomplete="off" value="${esc(wxApiKey)}" placeholder="Paste your key"></div></div></details>`;
   const wxTools=`${wxKeyBox}<div class="row"><button type="button" class="btn" data-act="wx-dl" data-wx="all">Download all weather (DEP · ARR · ALT)</button></div><div class="status" id="wxMsg" role="status"></div>`;
-  const wxb='<div id="rwWx" hidden></div>'+wxTools+[['dep','DEP','dep_icao'],['arr','ARR','dest_icao'],['alt','ALT','alt_icao']].map(x=>`<h3 class="blk">${x[1]} <span class="mir" data-mirror="${x[2]}"></span><button type="button" class="chip wxb" data-act="wx-dl" data-wx="${x[0]}">Download</button></h3>
+  const wxb='<div id="rwWx" hidden></div><div id="wsBox" hidden></div>'+wxTools+[['dep','DEP','dep_icao'],['arr','ARR','dest_icao'],['alt','ALT','alt_icao']].map(x=>`<h3 class="blk">${x[1]} <span class="mir" data-mirror="${x[2]}"></span><button type="button" class="chip wxb" data-act="wx-dl" data-wx="${x[0]}">Download</button></h3>
    <div class="wxmarg" data-wxmarg="${x[0]}" role="status" hidden></div>
    <div class="gr c4">${fld('wx_'+x[0]+'_t','Time (day / UTC)',{ph:'dd/hhmm'})}${fld('wx_'+x[0]+'_rwy','RWY (best headwind, auto)',{rwy:x[2],ph:'unknown runway, insert runway'})}${calc('wxwind_'+x[0],'Wind component','wide')}</div>${fld('wx_'+x[0]+'_metar','METAR',{area:1,rows:2,cls:'wide'})}${fld('wx_'+x[0]+'_taf','TAF',{area:1,rows:2,cls:'wide'})}
    <div class="fld wide"><label for="v_wx_${x[0]}_tempo"><span class="fl">BECMG / TEMPO relevant to your ${x[0]==='dep'?'ETD':'ETA'}<button type="button" class="chip" data-act="wx-tempo" data-wx="${x[0]}">Work out from TAF</button></span></label><textarea id="v_wx_${x[0]}_tempo" data-v="wx_${x[0]}_tempo" rows="3" placeholder="Filled automatically after a TAF download, or tap “Work out from TAF” after pasting one">${esc(V('wx_'+x[0]+'_tempo'))}</textarea></div>`).join('')+`<h3 class="blk">Max shear</h3><div class="gr c4">${fld('shear_v','Max shear',{num:1})}${fld('shear_w','Shear waypoint')}${seg('shear_ph','Max shear phase',[['CLB','Climb'],['CRZ','Cruise'],['DES','Descent']],'w2')}</div><div class="gr c4">${fld('shear_ete','Max shear ETE (h:mm)',{ph:'0:54'})}</div>`+minBtn;
@@ -4818,6 +4955,7 @@ document.addEventListener('click',e=>{
   if(a==='pof-all'){const o=b.dataset.open==='1';$$('details[data-seckey^="pof."]').forEach(d=>{d.open=o;state.open[d.dataset.seckey]=o});save();return}
   if(a==='rwz'){rwZAct(b.dataset.m,b.dataset.n);return}
   if(a==='gps'){gpsAct(b.dataset.n);return}
+  if(a==='ws'){wsAct(b.dataset.n);return}
   if(a==='layout'){layOld=!layOld;try{localStorage.setItem(LAYKEY,layOld?'old':'new')}catch(e){}render();window.scrollTo(0,0);return}
   if(b.dataset.grp){state.tab=b.dataset.grp;render();save();window.scrollTo(0,0);return}
   if(a==='fol'){flAct(b.dataset.n);return}

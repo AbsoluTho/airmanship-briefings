@@ -1,5 +1,5 @@
-/* Airmanship Briefings service worker (fresh files on update, v1.83.4). Change CACHE_VERSION on every release so devices drop the old files. */
-const CACHE_VERSION='1.83.4';
+/* Airmanship Briefings service worker (fresh files on update, v1.84.0). Change CACHE_VERSION on every release so devices drop the old files. */
+const CACHE_VERSION='1.84.0';
 const CACHE='airmanship-briefings-'+CACHE_VERSION;
 /* Priority topic pages live in their own cache, so an app update does not download them again. Change PAGES_VERSION when any page image changes. */
 const PAGES_VERSION='1';
@@ -39,6 +39,8 @@ self.addEventListener('fetch',e=>{
   const r=e.request;
   if(r.method!=='GET')return;
   const u=new URL(r.url);
+  /* satellite pictures the pilot downloaded: from the device first, so they work in flight */
+  if(u.hostname==='view.eumetsat.int'&&/GetMap/.test(u.search)&&r.destination==='image'){e.respondWith(caches.open('airmanship-wximg').then(c=>c.match(r.url)).then(h=>h||fetch(r)));return}
   if(u.origin!==location.origin)return;
   e.respondWith(caches.match(r,{ignoreSearch:true}).then(hit=>{
     if(hit&&u.pathname.includes('/annex/'))return hit;
