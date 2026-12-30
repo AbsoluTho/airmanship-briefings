@@ -285,6 +285,10 @@ table.fltbl tr.best td{color:var(--ok);font-weight:600}
 .fdn{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:var(--bg);border:1px solid var(--line);margin-top:10px;font-size:14px;color:var(--ink2)}.fdn span{flex:0 0 auto;padding:3px 8px;border-radius:2px;background:var(--accent-soft);color:var(--accent);font:600 12px var(--f-display);letter-spacing:.08em}.fdn ul{margin:4px 0 0;padding-left:18px;color:var(--ink)}
 .inf{display:flex;flex-direction:column;gap:12px;margin-top:10px}.inf #flPan{display:flex;flex-direction:column;gap:10px}.rwzb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.rwzb [aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
 .rwzm{position:relative}.wsc{position:absolute;left:0;top:0;transform-origin:0 0}#rwZm-s>svg{position:relative;display:block}#rwZm-s .rws{fill:none}#rwZm-s .wsl path{fill:none;stroke:#ffe9a8;stroke-opacity:.75;stroke-width:1}#rwZm-s.fc::after{content:'';position:absolute;inset:0;border:3px dashed #ffb43c;pointer-events:none}#rwZm-s .rwt{fill:#fff;stroke:#10141a}
+.recpl{fill:none;stroke:var(--mag);stroke-width:2;stroke-dasharray:7 5}.rectk{fill:none;stroke:var(--ok);stroke-width:2;opacity:.6}.recgo{fill:none;stroke:var(--ok);stroke-width:4}.recgp{fill:none;stroke:var(--ink3);stroke-width:1.8;stroke-dasharray:2 5}.recac path{fill:#4CE08A}
+.recr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-left:4px solid var(--line);background:var(--surface);padding:8px 12px;margin:0 0 6px}.recr.on{border-left-color:var(--accent)}.recr>div{flex:1 1 180px}.recr b{display:block;font-size:15px}.recr span{font-size:13px;color:var(--ink2)}.gpsd.rect4{grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0}@media(max-width:520px){.gpsd.rect4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.recpf{display:block;width:100%;margin-top:10px}.recal{fill:none;stroke:var(--accent);stroke-width:2}.recgs{fill:none;stroke:var(--ok);stroke-width:1.6;opacity:.9}.reccu{stroke:var(--warn);stroke-width:2}.recgr{stroke:var(--line);stroke-width:1}.reco{color:var(--ink)}.recb{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.rwk i.k-ra{background:var(--accent)}.rwk i.k-rg{background:var(--ok)}.rwk i.k-rt{background:var(--ok)}.rwk i.k-rp{background:repeating-linear-gradient(90deg,var(--mag) 0 4px,transparent 4px 7px)}.rwk i.k-rx{background:repeating-linear-gradient(90deg,var(--ink3) 0 2px,transparent 2px 6px)}
 .wsb{border-left:4px solid var(--line);background:var(--surface);padding:8px 12px;margin:8px 0}.wsb b{display:block;font-size:15px}.wsb span{font-size:13px;color:var(--ink2)}.wsb.ob{border-left-color:var(--accent)}.wsb.old,.wsb.fc{border-left-color:var(--warn)}.wsb.fc b,.wsb.old span{color:var(--warn)}
 .wsp{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.wsp input{flex:1 1 140px;min-width:120px;min-height:44px;accent-color:var(--accent)}.wsk i.wscb{background:repeating-linear-gradient(45deg,#ff7a1a 0 3px,#444 3px 5px)}.wsk i.wsnd{background:repeating-linear-gradient(45deg,#464c54 0 1px,#262a30 1px 5px)}.wsh{font-size:15px;margin:12px 0 6px;color:var(--warn)}
 .rwzm{touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none;cursor:grab}.rwgeo path,.rwgeo polyline,.rwgeo rect{vector-effect:non-scaling-stroke}.rwm.rwz{overflow:hidden}
@@ -956,14 +960,14 @@ li.ntli{list-style:none;margin:4px 0 0 -16px;padding:4px 8px;background:var(--bg
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.86.0</span></div>
+    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.87.0</span></div>
   </header>
   <div class="nav"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav><div class="sectors" id="sectors" role="group" aria-label="Sector"></div></div>
   <div class="strip" id="strip" aria-live="polite"></div>
   <div class="cloudbox" id="cloudBox"></div>
   <div class="bar" id="bar"><span id="barMsg"></span><div class="row"><button class="btn sm" id="clrSec" data-act="clear-sec" type="button">Clear sector</button><button class="btn sm" id="clrAll" data-act="clear-all" type="button">Clear all</button></div></div>
   <main id="main"></main>
-  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.86.0.</footer>
+  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.87.0.</footer>
 </div>
 
 <script src="vendor/pdf.min.js"></script>
@@ -3176,13 +3180,13 @@ function flStatus(s,p){
    Four pictures share one engine: z route, w weather, v vertical profile (zooms along the route only), f fuel.
    RWM[k] is what the page wants drawn, in unzoomed points; RWV[k] is how the pilot is looking at it. */
 const ETKEY='line-brief.etops.v1';let rwEt=true;try{rwEt=localStorage.getItem(ETKEY)!=='0'}catch(e){}
-const RWK=['z','w','s','v','f'],RWM={},RWV={};RWK.forEach(k=>{RWV[k]={k:1,x:0,y:0,fol:false,vk:'',m:null,nx:-2,raf:0}});
-const RWT={z:'Route map',w:'Weather map',s:'Satellite and forecast map',v:'Vertical profile',f:'Fuel map'};
+const RWK=['z','w','s','v','f','r'],RWM={},RWV={};RWK.forEach(k=>{RWV[k]={k:1,x:0,y:0,fol:false,vk:'',m:null,nx:-2,raf:0}});
+const RWT={z:'Route map',w:'Weather map',s:'Satellite and forecast map',v:'Vertical profile',f:'Fuel map',r:'Flight replay map'};
 /* screen points per NM of an unzoomed map */
 const rwNmPx=(f,pj,wp)=>{const a=wp[Math.floor(wp.length/2)];return rwHyp(f(rwP(pj,a.la,a.lo)),f(rwP(pj,a.la+1,a.lo)))/60};
 function rwZBox(k,et){
   const s=S(),b=(n,t,l,p)=>`<button type="button" class="btn sm" data-act="rwz" data-m="${k}" data-n="${n}"${l?` aria-label="${l}"`:''}${p!=null?` aria-pressed="${p}"`:''}>${t}</button>`;
-  return `<div class="rwzb">${b('in','+','Zoom in')}${b('out','−','Zoom out')}${b('fit','Whole route')}${rwLive()&&k!=='s'&&(flEv(s).length||gps.on)?b('ac','Aircraft','',RWV[k].fol):''}${et?b('et','ETOPS circles','',rwEt):''}</div><div id="rwZm-${k}" class="rwzm" tabindex="0" role="application" aria-label="${RWT[k]}. Pinch, or use plus and minus, to zoom; drag or use the arrow keys to move."></div>`;
+  return `<div class="rwzb">${b('in','+','Zoom in')}${b('out','−','Zoom out')}${b('fit','Whole route')}${rwLive()&&k!=='s'&&k!=='r'&&(flEv(s).length||gps.on)?b('ac','Aircraft','',RWV[k].fol):''}${et?b('et','ETOPS circles','',rwEt):''}</div><div id="rwZm-${k}" class="rwzm" tabindex="0" role="application" aria-label="${RWT[k]}. Pinch, or use plus and minus, to zoom; drag or use the arrow keys to move."></div>`;
 }
 function rwRouteModel(i){
   const s=state.secs[i],v=s.v,pk=s.pkg,rt=pk.rt,wp=rt.wp,W=rwW(),pj=rwProj(s),P=p=>rwP(pj,p.la,p.lo),line=wp.map(P),rw=pk.rw&&pk.rw.pj?pk.rw:null,off=rwOff(s),tm=t=>off!=null?attZ(flReal(s,t,off)):'';
@@ -3213,7 +3217,7 @@ function rwZClamp(k){const z=RWV[k],m=z.m,w=m.side?m.W-m.l-m.r:m.W;z.k=Math.max(
 const rwZT=(k,p)=>{const z=RWV[k],m=z.m;return m.side?[(p[0]-m.l)*z.k+m.l+z.x,p[1]]:[p[0]*z.k+z.x,p[1]*z.k+z.y]};
 function rwZDraw(k){
   const z=RWV[k],m=z.m,el=$('#rwZm-'+k);if(!m||!el||!el.firstChild)return;rwZClamp(k);
-  const geo=$('.rwgeo',el),ov=$('.rwov',el),s=S(),pos=flPos(s,rwNow()),nx=pos&&pos.st==='air'?pos.nx:-1;z.nx=nx;
+  const geo=$('.rwgeo',el),ov=$('.rwov',el),s=S(),pos=m.rec?null:flPos(s,rwNow()),nx=pos&&pos.st==='air'?pos.nx:-1;z.nx=nx;
   if(m.side){geo.setAttribute('transform',`translate(${(m.l+z.x-m.l*z.k).toFixed(2)} 0) scale(${z.k.toFixed(4)} 1)`);ov.innerHTML=rwSideOv(k,pos,nx);rwTick(true);return}
   const W=m.W,H=m.H,T=p=>rwZT(k,p),in_=q=>q[0]>4&&q[1]>4&&q[0]<W-4&&q[1]<H-4,px=m.px*z.k,big=px>=.3,B=m.B.map(T),n=B.length-1;
   {const j=m.F.f([0,0]),K=m.F.k;z.c=rwInv(m.pj,[((W/2-z.x)/z.k-j[0])/K,((H/2-z.y)/z.k-j[1])/K])}
@@ -3328,6 +3332,7 @@ function gpsPlan(w,p,exp){
   const m=Math.min(...L.map(x=>x.d)),near=L.filter(x=>x.d<=m+4);return exp==null?near[0]:near.reduce((a,b)=>Math.abs(b.t-exp)<Math.abs(a.t-exp)?b:a);
 }
 function gpsFix(o){
+  try{recFix(o)}catch(e){}
   const s=S(),w=s.pkg&&s.pkg.rt&&s.pkg.rt.wp,c=o.coords;if(!w||!rwLive())return;
   /* a time stamp from the receiver that is not near this device's clock is not used */
   const now=rwNow(),t=Math.abs(o.timestamp-now)<120000?o.timestamp:now,fk=gpsFk(s);if(gps.fk!==fk){gps.fk=fk;gps.last=gps.q=null;gps.h=[]}
@@ -3363,7 +3368,7 @@ function gpsFix(o){
 function gpsErr(e){gps.err=e.code===1?'Location is blocked for this app. On the iPad: Settings, Privacy & Security, Location Services, turn it on, and allow it for Safari Websites. Then tap Use GPS again.':'No GPS position yet. Keep the device close to a window; the first fix without internet can take a few minutes.';if(e.code===1){gpsStop();gps.on=false;gpsSave(true)}gpsBar();rwTick()}
 function gpsStop(){if(gps.id!=null){try{navigator.geolocation.clearWatch(gps.id)}catch(e){}gps.id=null}}
 /* on only while this tab is open */
-function gpsKeep(){const want=gps.on&&rwLive()&&!document.hidden&&'geolocation' in navigator;if(want&&gps.id==null)gps.id=navigator.geolocation.watchPosition(gpsFix,gpsErr,{enableHighAccuracy:true,maximumAge:2000,timeout:60000});else if(!want&&gps.id!=null)gpsStop();if(rwLive())gpsBar()}
+function gpsKeep(){const want=gps.on&&(rwLive()||recLive())&&!document.hidden&&'geolocation' in navigator;recLock(want);if(want&&gps.id==null)gps.id=navigator.geolocation.watchPosition(gpsFix,gpsErr,{enableHighAccuracy:true,maximumAge:2000,timeout:60000});else if(!want&&gps.id!=null)gpsStop();if(rwLive())gpsBar()}
 function gpsAct(n){
   if(n==='on'){if(!('geolocation' in navigator)){gps.err='This device does not give its position to web apps.';gpsBar();return}gps.on=!gps.on;gps.err='';gps.bad=null;gps.weak=0;gps.t0=rwNow();if(!gps.on)gpsStop();gpsSave(true);gpsKeep();renderInf()}
   else if(n==='force'){gps.force=true;gps.bad=null;gps.last=gps.q=null;gpsBar()}
@@ -3384,18 +3389,18 @@ function gpsBar(){
 function infHTML(){
   const s=S(),ok=s.pkg&&s.pkg.rt&&s.pkg.rt.wp&&s.pkg.rt.wp.length>2,old=ok&&!s.pkg.rt.wp.some(w=>w.gs);
   const head='<div class="mhead"><h1>In-flight data</h1><p class="lead">Your position on every map, from the GPS of this device or estimated from the departure time and the updates you enter.</p></div>';
-  if(!ok||old)return head+`<p class="note">${old?'Load the flight package again in Dispatch: this tab needs data that the older version did not keep.':'Load the flight package in Dispatch for this sector first.'}</p>`;
-  return head+'<p class="wxmarg">Situational awareness only. Not for navigation.</p><div class="inf"><div id="gpsBar"></div><div id="gpsData"></div><div id="pfPan"></div><div id="flPred"></div><div id="infMap"></div><div id="flStat"></div><div id="flPan"></div><div id="rwWx" hidden></div><div id="wsBox" hidden></div><div id="rwFuel" hidden></div><div id="etpWx"></div></div>';
+  if(!ok||old)return head+`<p class="note">${old?'Load the flight package again in Dispatch: this tab needs data that the older version did not keep.':'Load the flight package in Dispatch for this sector first.'}</p><div class="inf"><div id="recBox"></div></div>`;
+  return head+'<p class="wxmarg">Situational awareness only. Not for navigation.</p><div class="inf"><div id="gpsBar"></div><div id="gpsData"></div><div id="pfPan"></div><div id="flPred"></div><div id="infMap"></div><div id="flStat"></div><div id="flPan"></div><div id="rwWx" hidden></div><div id="wsBox" hidden></div><div id="rwFuel" hidden></div><div id="etpWx"></div><div id="recBox"></div></div>';
 }
 /* parts that hold typed text are redrawn only when their own content changes */
 function renderInf(){
-  if(!rwLive()||!$('#infMap'))return;const put=(q,h,k)=>{const e=$(q);if(e&&e._h!==k){e._h=k;e.innerHTML=h;return true}return false},s=S(),i=state.sec,ev=JSON.stringify(flEv(s)),et=s.pkg.rt.etp.length&&s.pkg.rt.ed;
+  if(rwLive()&&!$('#infMap'))recRender();if(!rwLive()||!$('#infMap'))return;const put=(q,h,k)=>{const e=$(q);if(e&&e._h!==k){e._h=k;e.innerHTML=h;return true}return false},s=S(),i=state.sec,ev=JSON.stringify(flEv(s)),et=s.pkg.rt.etp.length&&s.pkg.rt.ed;
   RWK.forEach(k=>{RWM[k]=null});
   put('#infMap',rwZBox('z',et),i+'|'+rwEt+'|'+!!et+'|'+(flEv(s).length>0)+gps.on);RWM.z=rwRouteModel(i);
   {const k=i+'|'+JSON.stringify(s.pf||0)+'|'+pfMsg+(s.fltbl?1:0);if(!($('#pfPan')||{})._h||$('#pfPan')._h!==k)put('#pfPan',pfHTML(i),k)}{const h=flPredHTML(i);put('#flPred',h,h)}
   put('#flPan',flPanel(i),i+'|'+ev+'|'+flMode);{const h=etpWxHTML(i);put('#etpWx',h,h)}
   renderRw.in=1;try{renderRw()}finally{renderRw.in=0}
-  RWK.forEach(rwZMount);gpsKeep();rwTick();
+  RWK.forEach(rwZMount);recRender();gpsKeep();rwTick();
 }
 /* ---------- actual figures and prediction ----------
    s.pf = {gw,ff,fl,fu}, each {v,t,p}: what the pilot read, when, and the flight plan minute of the position then.
@@ -3494,11 +3499,112 @@ function flPredHTML(i){
   return `<h3 class="blk">Prediction</h3><div class="flogl flpr">${hd}${a.map(row).join('')}</div>${b.length?`<details class="flall" id="flAll"${flAllOpen?' open':''}><summary>All waypoints ahead</summary><div class="flogl flpr">${b.map(row).join('')}</div></details>`:''}<div class="flogl flpr fldst">${row(n)}</div>${ld!=null&&need!=null?`<div class="derive"><div class="dr"><span>Required at the destination to divert</span><b>${n0(need)} kg</b></div><div class="dr"><span>${ld<need?'Short by':'Fuel above that'}</span><b class="${ld<need?'bad':'rwfk'}">${n0(Math.round(Math.abs(ld-need)/10)*10)} kg</b></div>${P&&P.zf!=null&&Q.dest.lw!=null?`<div class="dr"><span>Predicted landing weight${Q.mx!=null?', maximum '+n0(Q.mx):''}</span><b class="${Q.mx!=null&&Q.dest.lw>Q.mx?'bad':''}">${n0(Math.round(Q.dest.lw/10)*10)} kg</b></div>`:''}</div>`:ld==null?'<p class="note">Enter the fuel on board, the fuel flow or the fuel at a waypoint to predict the fuel.</p>':''}<p class="note">${how.length?'Based on '+esc(how.join('; '))+'. ':''}The rest follows the flight plan. An estimate: compare it with the FMS and your fuel checks.</p>`;
 }
 let flAllOpen=false;document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='flAll')flAllOpen=e.target.open},true);
+/* ---------- flight record and replay ----------
+   While GPS is on and the app is on the screen, the positions of the flight are kept: every 30 s in cruise, more often
+   in turns, speed changes and below 10,000 ft. A web app gets no position in the background, so other apps or a locked
+   screen leave a gap; gaps are drawn dashed, never as if they were flown. Records stay on this device, not in Cloud
+   sync, and carry their own copy of the plan, so they can be replayed after the sector is cleared.
+   Point: [time, lat x 1e5, lon x 1e5, ground speed kt, GPS altitude ft or null]. */
+const rec={cur:null,list:[],sv:0,open:null,T:0,play:0,tm:null,sp:300,ask:'',bad:'',h:null,lock:null,lt:0},RECMAX=30;
+const recDb=(()=>{let p=null;return ()=>p||(p=new Promise((ok,no)=>{const q=indexedDB.open('airmanship-rec',1);q.onupgradeneeded=()=>q.result.createObjectStore('r',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>{p=null;no(q.error)}}))})();
+const recDo=async(mode,fn)=>{const d=await recDb();return new Promise((ok,no)=>{const x=d.transaction('r',mode),q=fn(x.objectStore('r'));x.oncomplete=()=>ok(q&&q.result);x.onerror=x.onabort=()=>no(x.error)})};
+function recSave(f){const r=rec.cur,t=Date.now();if(!r||!f&&t-rec.sv<15000)return;rec.sv=t;recDo('readwrite',o=>o.put(r)).then(()=>{rec.bad=''},()=>{rec.bad='The record could not be saved on this device. It is lost when the app closes.'})}
+recDo('readonly',o=>o.getAll()).then(L=>{const have=new Set(rec.list.map(r=>r.id));rec.list=rec.list.concat((L||[]).filter(r=>!have.has(r.id))).sort((a,b)=>b.id-a.id);const r=rec.list[0];if(!rec.cur&&r&&rwNow()-recEnd(r)<21600000)rec.cur=r;if(rwLive())recRender()}).catch(()=>{});
+const recEnd=r=>r.p.length?r.p[r.p.length-1][0]:r.id,recLL=q=>({la:q[1]/1e5,lo:q[2]/1e5});
+function recFix(o){
+  const c=o.coords,s=S(),w=s.pkg&&s.pkg.rt&&s.pkg.rt.wp,ok=w&&w.length>2,fk=gpsFk(s),now=rwNow(),t=Math.round(Math.abs(o.timestamp-now)<120000?o.timestamp:now);if(!(c.accuracy<=500))return;
+  const p={la:c.latitude,lo:c.longitude};let r=rec.cur,l=r&&r.p[r.p.length-1];
+  const sp=l?rwDist(recLL(l),p)/(Math.max(1,t-l[0])/3600000):0,g=c.speed!=null&&c.speed>=0?c.speed*1.943844:sp;
+  /* another flight: only on the ground, so looking at another sector in the air does not split the record */
+  if(r&&(t-l[0]>21600000||r.fk!==fk&&ok&&g<40&&(l[3]||0)<40)){recSave(true);r=null}
+  if(!r&&ok){r=rec.list.find(q=>q.fk===fk&&t-recEnd(q)<21600000&&t>=recEnd(q))||null;
+    if(!r){/* nothing starts far from the planned route: wrong flight, or GPS interference */
+      if(gpsPlan(w,p,null).d>150)return;const v=s.v,k=s.pkg;r={id:t,fk,flt:v.flt||'',date:v.date||'',dep:rwNm(s,v.dep_icao),dest:rwNm(s,v.dest_icao),w:w.map(q=>({id:q.id,t:q.t,la:q.la,lo:q.lo,mt:q.mt})),pj:rwProj(s),ld:k.rw&&k.rw.pj?k.rw.ld:null,p:[]};rec.list.unshift(r);
+      rec.list.splice(RECMAX).forEach(q=>recDo('readwrite',x=>x.delete(q.id)).catch(()=>{}))}
+    rec.cur=r;l=r.p[r.p.length-1]}
+  if(!r)return;const alt=c.altitude!=null&&isFinite(c.altitude)?Math.round(c.altitude*3.28084):null,q=[t,Math.round(p.la*1e5),Math.round(p.lo*1e5),Math.round(g),alt];
+  if(l){const dt=t-l[0],d=rwDist(recLL(l),p);if(dt<4000||d>dt/3600000*750+.6)return;
+    let skip=false;if(d<.02&&g<30)skip=dt<120000;
+    else if(dt<30000){const b=r.p[r.p.length-2],tr=b&&rwDist(recLL(b),recLL(l))>.05&&d>.05?Math.abs(d180(rwBrg(recLL(l),p)-rwBrg(recLL(b),recLL(l)))):0;skip=!(alt!=null&&alt<10500||alt==null&&g<330||tr>=3||Math.abs(g-l[3])>=8||alt!=null&&l[4]!=null&&Math.abs(alt-l[4])>=300)}
+    if(skip){rec.h=q;return}
+    /* the fix just before a change is kept too, so a turn or the take-off run starts where it really did */
+    const h=rec.h;if(h&&h[0]>l[0]+4000&&h[0]<t&&t-h[0]<=30000)r.p.push(h)}
+  rec.h=null;
+  r.p.push(q);r._i=null;recSave(false);recNow();
+}
+/* keep the screen on while recording: a dark screen stops the GPS */
+async function recLock(on){if(on&&!rec.lock&&navigator.wakeLock&&Date.now()-rec.lt>30000){rec.lt=Date.now();try{const k=await navigator.wakeLock.request('screen');rec.lock=k;k.addEventListener('release',()=>{if(rec.lock===k)rec.lock=null;rec.lt=0})}catch(e){}}else if(!on&&rec.lock){const k=rec.lock;rec.lock=null;try{k.release()}catch(e){}}}
+const recLive=()=>!!(rec.cur&&rwNow()-recEnd(rec.cur)<1800000);
+/* what happened: take-off, landing, distances, and the parts away from the planned route */
+function recInfo(r){
+  if(r._i)return r._i;const p=r.p,w=r.w,n=p.length,I={gap:[],off:[],cum:[0],to:null,ld:null,plan:0};for(let k=1;k<w.length;k++)I.plan+=rwDist(w[k-1],w[k]);
+  for(let i=1;i<n;i++){const d=rwDist(recLL(p[i-1]),recLL(p[i]));I.cum[i]=I.cum[i-1]+d;if(p[i][0]-p[i-1][0]>75000&&d>.5)I.gap.push(i)}
+  let a=p.findIndex(q=>q[3]>=100),b=n-1;while(b>=0&&p[b][3]<100)b--;
+  if(a>=0&&b>a){I.a=a;I.b=b;/* a record that begins in the air has no take-off time */if(a>0&&p[a-1][3]<100&&p[a][0]-p[a-1][0]<=75000)I.to=p[a][0];if(b<n-1&&p[b+1][0]-p[b][0]<=75000)I.ld=p[b+1][0];I.nm=I.cum[Math.min(n-1,b+1)]-I.cum[a];
+    let e=null,cur=null;const nm=k=>flName(w[k]),real=q=>!/^(-T|ETP-|TT\d)/.test(q.id),end=()=>{if(cur&&cur.t1-cur.t0>=120000&&cur.d>=3){const A=cur.pa,B=cur.pb;let i=0;for(let k=0;k<w.length;k++)if(real(w[k])&&w[k].t<=A+.05)i=k;let j=w.length-1;for(let k=w.length-1;k>=0;k--)if(real(w[k])&&w[k].t>=B-.05)j=k;
+        I.off.push({t0:cur.t0,t1:cur.t1,d:cur.d,side:cur.side,from:nm(i),to:nm(j),skip:w.filter((q,k)=>k>i&&k<j&&real(q)&&!p.some(z=>z[0]>=cur.t0-900000&&z[0]<=cur.t1+900000&&rwDist(recLL(z),q)<=3)).map(flName)})}cur=null};
+    for(let i=a;i<=b;i++){const x=gpsPlan(w,recLL(p[i]),e==null?null:e+(i>a?(p[i][0]-p[i-1][0])/60000:0));e=x.t;if(x.d>2){if(!cur)cur={t0:p[i][0],pa:x.t,d:0};cur.t1=p[i][0];cur.pb=x.t;if(x.d>cur.d){cur.d=x.d;cur.side=x.side}}else if(cur&&p[i][0]-cur.t1>60000)end()}end()}
+  return r._i=I;
+}
+/* where the aircraft was at a time: between two points; in a gap it is only a straight line */
+function recAt(r,T){const p=r.p;let a=0,b=p.length-1;if(b<1)return null;while(b-a>1){const m=(a+b)>>1;if(p[m][0]<=T)a=m;else b=m}const x=p[a],y=p[b],f=Math.max(0,Math.min(1,(T-x[0])/Math.max(1,y[0]-x[0]))),A=recLL(x),B=recLL(y);let i=a,j=b;while(j<p.length-1&&rwDist(recLL(p[i]),recLL(p[j]))<.05)j++;while(i>0&&rwDist(recLL(p[i]),recLL(p[j]))<.05)i--;
+  return {la:A.la+(B.la-A.la)*f,lo:A.lo+(B.lo-A.lo)*f,g:x[3]+(y[3]-x[3])*f,alt:x[4]!=null&&y[4]!=null?x[4]+(y[4]-x[4])*f:null,trk:rwBrg(recLL(p[i]),recLL(p[j])),i:a,f,gap:recInfo(r).gap.indexOf(b)>=0}}
+const recDay=r=>r.date?String(r.date):new Date(r.id).toISOString().slice(0,10),recDur=m=>Math.floor(m/60)+':'+pad(Math.round(m)%60);
+function recModel(r){
+  const W=rwW(),pj=r.pj,P=q=>rwP(pj,q.la,q.lo),line=r.w.map(P),tr=r.p.map(q=>P(recLL(q))),F=rwFrame(line.concat(tr),W,.06,1),f=F.f,B=line.map(f),n=B.length-1,I=recInfo(r),G=new Set(I.gap);let d='',gd='';r._s=[];
+  tr.forEach((q,i)=>{const c=f(q),x=c[0].toFixed(2)+' '+c[1].toFixed(2);if(!i||G.has(i)){if(i){const o=f(tr[i-1]);gd+=`M${o[0].toFixed(2)} ${o[1].toFixed(2)}L${x}`}r._s[i]='M'+x}else r._s[i]='L'+x});d=r._s.join('');
+  return {W,H:F.H,F,pj,f,B,wp:r.w,rec:1,noac:1,gc:()=>'',tap:null,two:()=>'',px:rwNmPx(f,pj,r.w),lab:[{p:B[0],s:[r.dep],f:14},{p:B[n],s:[r.dest],f:14}],dots:[{p:B[0],c:'rwend',r:5},{p:B[n],c:'rwend',r:5}],vk:'rec|'+r.id+'|'+W,post:recShow,
+    geo:`${rwLand(r.ld?{ld:r.ld}:null,F)}<path d="${rwPath(line,f)}" class="recpl"/>${gd?`<path d="${gd}" class="recgp"/>`:''}<path d="${d}" class="rectk"/><path class="recgo" d=""/>`};
+}
+/* altitude and ground speed over time */
+function recProf(r){const W=rwW(),H=120,t0=r.p[0][0],t1=recEnd(r),X=t=>34+(W-38)*(t-t0)/Math.max(1,t1-t0),A=Math.max(10000,...r.p.map(q=>q[4]||0))*1.08,V=Math.max(200,...r.p.map(q=>q[3]))*1.1,G=new Set(recInfo(r).gap);let a='',g='',up=true;
+  r.p.forEach((q,i)=>{const x=X(q[0]).toFixed(1);if(q[4]==null)up=true;else{a+=(up||G.has(i)?'M':'L')+x+' '+(H-16-(H-22)*q[4]/A).toFixed(1);up=false}g+=(!i||G.has(i)?'M':'L')+x+' '+(H-16-(H-22)*q[3]/V).toFixed(1)});
+  const st=[1,2,3,6].find(h=>(t1-t0)/3600000/h<=7)||6;let ax='';for(let t=Math.ceil(t0/3600000/st)*3600000*st;t<=t1;t+=3600000*st)ax+=`<line x1="${X(t)}" x2="${X(t)}" y1="6" y2="${H-16}" class="recgr"/><text x="${Math.min(W-16,Math.max(48,X(t)))}" y="${H-3}" text-anchor="middle" class="rwax">${attZ(t)}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="rwm recpf" role="img" aria-label="GPS altitude and ground speed over the flight">${ax}<path d="${a}" class="recal"/><path d="${g}" class="recgs"/><line id="recCur" y1="4" y2="${H-16}" class="reccu" data-a="${X(t0)}" data-b="${X(t1)}"/></svg><div class="rwk"><span><i class="k-ra"></i>GPS altitude</span><span><i class="k-rg"></i>Ground speed</span></div>`}
+function recNow(){const e=$('#recNow');if(!e)return;const r=rec.cur,on=gps.on&&recLive();let h=on?'<b>Recording.</b> '+n0(r.p.length)+' points since '+attZ(r.p[0][0])+'.':gps.on?'Recording starts with the first good GPS position.':'Turn on Use GPS at the top of this tab before departure and the app records the flight.';if(rec.bad)h+=' '+esc(rec.bad);if(e._h!==h){e._h=h;e.innerHTML=h;e.className='flmsg'+(rec.bad?'':on?' ok':'')}}
+function recHTML(){
+  const L=rec.list.filter(r=>r.p.length>1),o=L.find(r=>r.id===rec.open);let h='<h3 class="blk">Flight record</h3><p id="recNow" class="flmsg" role="status"></p><p class="note">It records only while this app is open on the screen, and keeps the screen on. With another app in front or the iPad locked, no position comes in: that part is a gap, drawn dashed. Split View keeps it recording.</p>';
+  if(L.length)h+='<div class="recl">'+L.map(r=>{const I=recInfo(r),m=((I.ld||recEnd(r))-(I.to||r.p[0][0]))/60000;return `<div class="recr${o===r?' on':''}"><div><b>${esc([r.flt,r.dep+' to '+r.dest].filter(Boolean).join(', '))}</b><span>${esc(recDay(r))}, ${recDur(m)} ${I.to&&I.ld?'flight time':'recorded'}</span></div><button type="button" class="btn sm" data-act="rec" data-n="open" data-id="${r.id}" aria-pressed="${o===r}">${o===r?'Close':'Replay'}</button><button type="button" class="btn sm" data-act="rec" data-n="del" data-id="${r.id}">${rec.ask===r.id?'Tap again to delete':'Delete'}</button></div>`}).join('')+'</div>';
+  if(!o)return h;const I=recInfo(o),t0=o.p[0][0],row=(k,v)=>`<div class="dr"><span>${k}</span><b>${v}</b></div>`,cov=(()=>{let g=0;I.gap.forEach(i=>{g+=o.p[i][0]-o.p[i-1][0]});return Math.round(100*(1-g/Math.max(1,recEnd(o)-t0)))})();
+  return h+`<div id="recT" class="gpsd rect4"></div>${rwZBox('r')}<div class="wsp"><button type="button" class="btn sm" data-act="rec" data-n="play" id="recPlay">Play</button><input type="range" id="recR" min="0" max="${Math.max(1,Math.round((recEnd(o)-t0)/1000))}" step="1" aria-label="Time of the flight"><button type="button" class="btn sm" data-act="rec" data-n="sp" id="recSp" aria-label="Replay speed">${rec.sp}×</button></div>
+   <div class="rwk"><span><i class="k-rt"></i>Flown</span><span><i class="k-rp"></i>Planned</span>${I.gap.length?'<span><i class="k-rx"></i>No GPS, straight line</span>':''}</div>${recProf(o)}
+   <div class="derive">${row('Take-off',I.to?attZ(I.to):'not recorded')}${row('Landing',I.ld?attZ(I.ld):'not recorded')}${I.nm!=null?row(I.to&&I.ld?'Distance flown':'Distance recorded',n0(I.nm)+' NM, plan '+n0(I.plan)+' NM'):''}${row('Recorded',cov+' % of the time')}</div>
+   <h4 class="wsh reco">Away from the planned route, 3 NM or more</h4>${I.off.length?I.off.map(q=>`<button type="button" class="rwx n recb" data-act="rec" data-n="go" data-t="${q.t0}"><span>${attZ(q.t0)} to ${attZ(q.t1)}</span><b>${q.from===q.to?'Near '+esc(q.from):esc(q.from)+' to '+esc(q.to)}: up to ${n0(q.d)} NM ${q.side}${q.skip.length?'. Not overflown: '+esc(q.skip.join(', ')):''}</b></button>`).join(''):'<p class="note">None in the recorded part.</p>'}
+   <p class="note">Vectors, direct routings, weather deviations and SID, STAR or approach differences all show here: the app sees the track, not the clearance. GPS altitude is not the flight level.</p>`;
+}
+function recRender(){
+  const e=$('#recBox');if(!e)return;const L=rec.list.filter(r=>r.p.length>1),o=L.find(r=>r.id===rec.open);if(!o&&rec.open!=null){rec.open=null;recStop()}
+  /* the list follows a running record slowly; an open replay is not redrawn under the finger */
+  const k=[rwW(),rec.open,rec.ask,L.map(r=>r.id+':'+(r===rec.cur&&recLive()?Math.floor(r.p.length/(r===o?1e9:20)):r.p.length)).join()].join('|');if(e._h!==k){e._h=k;e.innerHTML=recHTML()}
+  RWM.r=o?recModel(o):null;rwZMount('r');recNow();if(o)recShow();
+}
+function recShow(){
+  const r=rec.list.find(q=>q.id===rec.open),el=$('#rwZm-r'),m=RWV.r.m;if(!r||!el||!m)return;const t0=r.p[0][0],t1=recEnd(r);rec.T=Math.max(t0,Math.min(t1,rec.T||t0));const q=recAt(r,rec.T),go=$('.recgo',el);if(!q)return;
+  if(go&&r._s){const c=m.f(rwP(m.pj,q.la,q.lo));go.setAttribute('d',r._s.slice(0,q.i+1).join('')+(q.gap?'':'L'+c[0].toFixed(2)+' '+c[1].toFixed(2)))}
+  let g=$('.recac',el);const sv=$('svg',el);if(!g&&sv){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','recac rwacg');g.innerHTML=rwAcG('r').replace(/^<g[^>]*>|<\/g>$/g,'').replace('<path class="rwdto"/><path class="rwtrk"/>','');sv.appendChild(g)}
+  if(g){const T=y=>rwZT('r',m.f(rwP(m.pj,y.la,y.lo))),a=T(q),b=T(rwDest(q,q.trk,5));g.setAttribute('transform',`translate(${a[0].toFixed(1)} ${a[1].toFixed(1)}) rotate(${(Math.atan2(b[0]-a[0],a[1]-b[1])*180/Math.PI).toFixed(1)})`)}
+  const x=gpsPlan(r.w,q,null),v=flVar(r.w,x.k),air=q.g>=30,h=[['Time',attZ(rec.T),q.gap?'no GPS here':''],['Ground speed',q.gap?'–':n0(q.g)+' kt',''],['GPS altitude',q.gap||q.alt==null?'–':n0(Math.round(q.alt/10)*10)+' ft',''],['Track',q.gap||!air?'–':recDeg(v!=null?q.trk-v:q.trk)+'° '+(v!=null?'M':'T'),x.d>=1?n0(x.d)+' NM '+x.side+' of the route':'on the route']].map(z=>`<div><span>${z[0]}</span><b>${z[1]}</b><small>${z[2]}</small></div>`).join(''),e=$('#recT');if(e&&e._h!==h){e._h=h;e.innerHTML=h}
+  const R=$('#recR');if(R)R.value=Math.round((rec.T-t0)/1000);const cu=$('#recCur');if(cu){const p=+cu.dataset.a+(cu.dataset.b-cu.dataset.a)*(rec.T-t0)/Math.max(1,t1-t0);cu.setAttribute('x1',p);cu.setAttribute('x2',p)}
+  const B=$('#recPlay');if(B){const t=rec.play?'Pause':'Play';if(B.textContent!==t)B.textContent=t}
+}
+const recDeg=x=>String(((Math.round(x)%360)+360)%360||360).padStart(3,'0');
+function recStop(){if(rec.tm)clearInterval(rec.tm);rec.tm=null;rec.play=0}
+function recAct(b){
+  const n=b.dataset.n,id=+b.dataset.id,r=rec.list.find(q=>q.id===rec.open);if(n!=='del')rec.ask='';
+  if(n==='open'){recStop();rec.open=rec.open===id?null:id;rec.T=0;recRender()}
+  else if(n==='del'){if(rec.ask!==id){rec.ask=id;recRender();return}rec.ask='';if(rec.open===id){recStop();rec.open=null}if(rec.cur&&rec.cur.id===id)rec.cur=null;rec.list=rec.list.filter(q=>q.id!==id);recDo('readwrite',o=>o.delete(id)).catch(()=>{});recRender()}
+  else if(n==='sp'){const L=[60,120,300,600];rec.sp=L[(L.indexOf(rec.sp)+1)%L.length];b.textContent=rec.sp+'×'}
+  else if(n==='go'){recStop();rec.T=+b.dataset.t;recShow();const e=$('#rwZm-r');if(e)e.scrollIntoView({block:'nearest'})}
+  else if(n==='play'&&r){if(rec.play){recStop();recShow();return}if(rec.T>=recEnd(r))rec.T=r.p[0][0];rec.play=1;let l=performance.now();rec.tm=setInterval(()=>{const x=performance.now(),q=rec.list.find(z=>z.id===rec.open);if(!q||!$('#recR')||document.hidden){recStop();return}rec.T+=(x-l)*rec.sp;l=x;if(rec.T>=recEnd(q)){rec.T=recEnd(q);recStop()}recShow()},100);recShow()}
+}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='recR'){e.stopImmediatePropagation();const r=rec.list.find(q=>q.id===rec.open);recStop();if(r){rec.T=r.p[0][0]+e.target.value*1000;recShow()}}},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){recSave(true);recStop()}});addEventListener('pagehide',()=>recSave(true));
 /* ---------- satellite and forecast weather ----------
    One map with a time bar: the last three hours of satellite pictures (observed), then hourly model forecast up to
    the arrival. The two never share a frame, and every frame says which one it is and for what time.
-   Satellite: EUMETSAT EUMETView, Meteosat over the Indian Ocean. Forecast: Open-Meteo, on a fine grid along the
-   route and a wider grid over the rest of the map.
+   Satellite: EUMETSAT EUMETView, Meteosat over the Indian Ocean. Forecast: NOAA GFS global model
+   (13 km grid), read for the whole map from the open data files of Open-Meteo; if those cannot be reached, a coarse
+   grid over the whole map from the Open-Meteo service. Both become the same kind of picture, drawn like the satellite.
    Everything is downloaded with the button and kept on this device, so it works without internet; it never goes to
    Cloud sync. Points without a value are hatched, not shown as clear. */
 const WSKEY='line-brief.ws.v1',WSC='airmanship-wximg',WSU='https://view.eumetsat.int/geoserver/',WSH=3600000;
@@ -3511,21 +3617,13 @@ function wsSave(){const k=Object.keys(wsDb).sort((a,b)=>(wsDb[b].dl||0)-(wsDb[a]
 function wsSpan(s){const w=s.pkg&&s.pkg.rt&&s.pkg.rt.wp,o=rwOff(s);if(!w||w.length<3||o==null)return null;return {a:flReal(s,0,o),b:flReal(s,w[w.length-1].t,o)}}
 /* plan minute at a clock time */
 function wsMin(s,T){const w=s.pkg.rt.wp,o=rwOff(s),end=w[w.length-1].t;let a=0,b=end;if(o==null||T<=flReal(s,0,o))return 0;if(T>=flReal(s,end,o))return end;for(let k=0;k<24;k++){const m=(a+b)/2;if(flReal(s,m,o)<T)a=m;else b=m}return (a+b)/2}
-const wsFrames=d=>d?(d.sat||[]).map(t=>({t,o:1})).concat(((d.fc&&d.fc.t)||[]).map((t,k)=>({t,k}))):[];
+const wsFrames=d=>d?(d.sat||[]).map(t=>({t,o:1})).concat(((d.fc&&d.fc.id&&d.fc.t)||[]).map((t,k)=>({t,k}))):[];
 const wsUrl=(d,l,t)=>WSU+'ows?service=WMS&version=1.3.0&request=GetMap&layers=msg_iodc:'+l+'&styles=&crs=CRS:84&bbox='+d.box.join(',')+'&width='+d.px[0]+'&height='+d.px[1]+'&format=image/png'+(l==='h63'?'&transparent=true':'')+'&time='+new Date(t).toISOString().slice(0,19)+'Z';
 /* the part of the world the map shows */
 function wsBoxOf(m){const j=m.F.f([0,0]),K=m.F.k,b=[999,999,-999,-999];for(let x=0;x<=12;x++)for(let y=0;y<=12;y++){const p=rwInv(m.pj,[(m.W*x/12-j[0])/K,(m.H*y/12-j[1])/K]);b[0]=Math.min(b[0],p[1]);b[1]=Math.min(b[1],p[0]);b[2]=Math.max(b[2],p[1]);b[3]=Math.max(b[3],p[0])}
   return [Math.max(-35,Math.floor(b[0]-2)),Math.max(-76,Math.floor(b[1]-2)),Math.min(118,Math.ceil(b[2]+2)),Math.min(76,Math.ceil(b[3]+2))]}
-/* forecast points: a square grid, only near the route, as fine as about 220 points allow */
-function wsGrid(w){const la=w.map(p=>p.la),lo=w.map(p=>p.lo);for(let st=1;;st+=.25){const R=Math.max(130,st*100),pt=[];
-  for(let a=Math.floor((Math.min(...la)-3)/st);a*st<=Math.max(...la)+3;a++)for(let b=Math.floor((Math.min(...lo)-4)/st);b*st<=Math.max(...lo)+4;b++)if(gpsPlan(w,{la:a*st,lo:b*st},null).d<=R)pt.push([a,b]);
-  if(pt.length<=220||st>=4)return {st,pt}}}
-/* the rest of the map: a wider square grid, only where the fine one does not reach, as fine as 580 points
-   for both grids allow: the service gives 600 a minute */
-function wsWide(m,g){const j=m.F.f([0,0]),K=m.F.k,N=90,has=new Set(g.pt.map(p=>p[0]*1000+p[1])),q=[];
-  for(let x=0;x<=N;x++)for(let y=0;y<=N;y++){const p=rwInv(m.pj,[(m.W*x/N-j[0])/K,(m.H*y/N-j[1])/K]),a=Math.floor(p[0]/g.st),b=Math.floor(p[1]/g.st);if(!(has.has(a*1000+b)&&has.has(a*1000+b+1)&&has.has(a*1000+1000+b)&&has.has(a*1000+1001+b)))q.push(p)}
-  for(let st=1;;st+=.25){const c=new Map();for(const p of q){const a=Math.floor(p[0]/st),b=Math.floor(p[1]/st);for(let u=0;u<2;u++)for(let v=0;v<2;v++)c.set((a+u)*1000+b+v,[a+u,b+v])}
-    if(c.size<=580-g.pt.length||st>=5)return {st,pt:[...c.values()]}}}
+/* backup source: a square grid over the whole map box, as fine as about 380 points allow */
+function wsPts(d){const [x0,y0,x1,y1]=d.box;for(let st=1.5;;st+=.25){const nx=Math.ceil((x1-x0)/st)+1,ny=Math.ceil((y1-y0)/st)+1;if(nx*ny<=380)return {st,nx,ny,x0,y0}}}
 async function wsTimed(u,o,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await fetch(u,Object.assign({signal:c.signal},o))}finally{clearTimeout(t)}}
 /* latest picture the service really has; asking for a later time would silently return an older picture */
 async function wsLatest(l){const r=await wsTimed(WSU+'msg_iodc/'+l+'/ows?service=WMS&version=1.3.0&request=GetCapabilities',{cache:'no-store'},20000),x=await r.text(),m=x.match(/<Dimension[^>]*name="time"[^>]*default="([^"]+)"/i);const t=m?Date.parse(m[1]):NaN;if(!isFinite(t))throw 0;return t}
@@ -3541,21 +3639,55 @@ async function wsSat(d,now,say){
   if(!got.length)throw new Error('The satellite service did not answer.');
   return {sat:got.map(x=>x[0]),rn:got.filter(x=>x[1]).map(x=>x[0]),sure};
 }
-const WSV=['cloud_cover_high','precipitation','showers','cape'];
-async function wsFcPt(g,T){
-  const h=t=>new Date(t).toISOString().slice(0,13)+':00',V=WSV.map(()=>[]);
-  for(let k=0;k<g.pt.length;k+=110){const p=g.pt.slice(k,k+110),r=await wsTimed('https://api.open-meteo.com/v1/forecast?latitude='+p.map(x=>+(x[0]*g.st).toFixed(2)).join(',')+'&longitude='+p.map(x=>+(x[1]*g.st).toFixed(2)).join(',')+'&hourly='+WSV.join(',')+'&start_hour='+h(T[0])+'&end_hour='+h(T[T.length-1])+'&timezone=GMT',{cache:'no-store'},45000);
+/* The forecast is kept as pictures of numbers, one per hour, each with four values per grid point:
+   brightness of the cloud (0-254), high cloud %, rain in mm/h x 20, possible CB 0/1. 255 = no value. */
+const WSO='https://openmeteo.s3.amazonaws.com/data_spatial/',wsKey=(id,k)=>new URL('wxfc/'+id+'/'+k,location.href).href;
+/* cloud seen from above: high cloud brightest, low cloud faint, as in an infrared picture */
+const wsBr=(h,m,l)=>Math.round(254*(1-(1-.74*h/100)*(1-.42*m/100)*(1-.2*l/100)));
+/* showers and unstable air together in the model: the app calls it possible CB. Not a CB forecast. */
+const wsCb=(sh,cp)=>sh!=null&&cp!=null&&sh>=.5&&cp>=500;
+function wsPack(n,get){const P=new Uint8Array(n*4),ok=x=>x!=null&&isFinite(x),c=x=>Math.max(0,Math.min(100,x));let any=0;for(let i=0;i<n;i++){const [h,m,l,r,sh,cp]=get(i);
+  if(ok(h)){P[i]=wsBr(c(h),ok(m)?c(m):0,ok(l)?c(l):0);P[n+i]=Math.round(c(h));any++}else P[i]=P[n+i]=255;P[2*n+i]=ok(r)?Math.min(254,Math.round(Math.max(0,r)*20)):255;P[3*n+i]=ok(sh)&&ok(cp)?+wsCb(sh,cp):255}
+  if(any<n*.98)throw new Error('The forecast had gaps.');return P}
+const wsLib=()=>window.OmR?Promise.resolve():new Promise((ok,no)=>{const e=document.createElement('script');e.src='vendor/om-reader.js';e.onload=()=>window.OmR?ok():no(new Error('reader'));e.onerror=()=>{e.remove();no(new Error('reader'))};document.head.appendChild(e)});
+/* regular global grids: first row and column, step, size. The size is checked against the file */
+const WSG={a:{m:'ncep_gfs013',la:-89.912126125,dy:.11714935,dx:.1171875,ny:1536,nx:3072},b:{m:'ncep_gfs025',la:-90,dy:.25,dx:.25,ny:721,nx:1440}};
+const wsWin=(g,[x0,y0,x1,y1])=>({x0:Math.max(0,Math.floor((x0+180)/g.dx)),x1:Math.min(g.nx,Math.ceil((x1+180)/g.dx)+1),y0:Math.max(0,Math.floor((y0-g.la)/g.dy)),y1:Math.min(g.ny,Math.ceil((y1-g.la)/g.dy)+1)});
+async function wsMeta(m){const r=await wsTimed(WSO+m+'/latest.json',{cache:'no-store'},20000);if(!r.ok)throw new Error('meta');const j=await r.json(),R=j.reference_time;return {run:Date.parse(R),dir:WSO+m+'/'+R.slice(0,10).replace(/-/g,'/')+'/'+R.slice(11,13)+R.slice(14,16)+'Z/',t:(j.valid_times||[]).map(x=>Date.parse(x))}}
+const wsLim=(p,ms)=>{let t;return Promise.race([p,new Promise((_,no)=>{t=setTimeout(()=>no(new Error('slow')),ms)})]).finally(()=>clearTimeout(t))};
+/* the whole map at the detail of the model */
+async function wsGfs(d,T,put,say){
+  await wsLib();await wsLim(OmR.open('vendor/om_file_format.wasm'),30000);const [A,B]=await Promise.all([wsMeta(WSG.a.m),wsMeta(WSG.b.m)]);if(T.some(t=>A.t.indexOf(t)<0))throw new Error('hours');
+  const ga=WSG.a,gb=WSG.b,a=wsWin(ga,d.box),b=wsWin(gb,d.box),nx=a.x1-a.x0,ny=a.y1-a.y0,n=nx*ny,bx=b.x1-b.x0,by=b.y1-b.y0,f=t=>new Date(t).toISOString().slice(0,13)+'00.om',tb=t=>B.t.indexOf(t)>=0;
+  const get=async(F,g,w,v)=>{const r=await OmR.read(F,v,w.y0,w.y1,w.x0,w.x1);if(!r)throw new Error('no '+v);if(r.d.length!==2||r.d[0]!==g.ny||r.d[1]!==g.nx)throw new Error('grid');return r.v};let done=0;
+  const hour=async k=>{const t=T[k],[F,G]=await Promise.all([OmR.file(A.dir+f(t),OmR.cache()),tb(t)?OmR.file(B.dir+f(t),OmR.cache()):null]);
+    const [h,m,l,r,q,c]=await Promise.all(['cloud_cover_high','cloud_cover_mid','cloud_cover_low','precipitation','showers'].map(v=>get(F,ga,a,v)).concat(G?get(G,gb,b,'cape').catch(()=>null):null));
+    const cx=new Int32Array(nx),cy=new Int32Array(ny);for(let x=0;x<nx;x++)cx[x]=Math.max(0,Math.min(bx-1,Math.round((a.x0+x)*ga.dx/gb.dx)-b.x0));for(let y=0;y<ny;y++)cy[y]=Math.max(0,Math.min(by-1,Math.round((ga.la+(a.y0+y)*ga.dy-gb.la)/gb.dy)-b.y0));
+    await put(k,wsPack(n,i=>[h[i],m[i],l[i],r[i],q[i],c?c[cy[(i/nx)|0]*bx+cx[i%nx]]:null]));say('Forecast hour '+(++done)+' of '+T.length)};
+  for(let k=0;k<T.length;k+=2)await wsLim(Promise.all([hour(k),k+1<T.length?hour(k+1):null]),90000);
+  return {src:'gfs',run:A.run,nx,ny,x0:a.x0*ga.dx-180,y0:ga.la+a.y0*ga.dy,dx:ga.dx,dy:ga.dy,nm:7};
+}
+/* backup: few points, blended into a half-degree picture of the whole map */
+async function wsApi(d,T,put,say){
+  const g=wsPts(d),V=['cloud_cover_high','cloud_cover_mid','cloud_cover_low','precipitation','showers','cape'],h=t=>new Date(t).toISOString().slice(0,13)+':00',R=[];let pt=[];for(let y=0;y<g.ny;y++)for(let x=0;x<g.nx;x++)pt.push([Math.min(89.9,g.y0+y*g.st),g.x0+x*g.st]);say('Forecast, backup source');
+  for(let k=0;k<pt.length;k+=100){const p=pt.slice(k,k+100),r=await wsTimed('https://api.open-meteo.com/v1/forecast?latitude='+p.map(x=>+x[0].toFixed(2)).join(',')+'&longitude='+p.map(x=>+x[1].toFixed(2)).join(',')+'&hourly='+V.join(',')+'&start_hour='+h(T[0])+'&end_hour='+h(T[T.length-1])+'&timezone=GMT',{cache:'no-store'},45000);
     let j=null;try{j=await r.json()}catch(e){}if(j&&j.error)throw new Error('The forecast service refused: '+String(j.reason||'no reason given'));if(!r.ok||!j)throw new Error('The forecast service did not answer.');
     const L=Array.isArray(j)?j:[j];if(L.length!==p.length)throw new Error('The forecast answer was not complete.');
-    L.forEach(q=>{const H=q.hourly||{},ix=T.map(t=>(H.time||[]).findIndex(x=>Date.parse(x+':00Z')===t));WSV.forEach((v,m)=>V[m].push(ix.map(i=>{const x=i<0||!H[v]?null:H[v][i];return typeof x==='number'&&isFinite(x)?Math.round(x*(m===1||m===2?10:1))/(m===1||m===2?10:1):null})))})}
-  if(!V[0].some(r=>r.some(x=>x!=null)))throw new Error('The forecast answer had no values.');
-  return V;
+    L.forEach(q=>{const H=q.hourly||{},ix=T.map(t=>(H.time||[]).findIndex(x=>Date.parse(x+':00Z')===t));R.push(V.map(v=>ix.map(i=>{const x=i<0||!H[v]?null:H[v][i];return typeof x==='number'&&isFinite(x)?x:null})))})}
+  const s=.5,nx=Math.round((d.box[2]-d.box[0])/s)+1,ny=Math.round((d.box[3]-d.box[1])/s)+1;
+  for(let k=0;k<T.length;k++)await put(k,wsPack(nx*ny,i=>{const y=((i/nx)|0)*s/g.st,x=(i%nx)*s/g.st,a=Math.min(g.ny-2,y|0),b=Math.min(g.nx-2,x|0),fy=y-a,fx=x-b;return V.map((_,m)=>{let q=0;for(let u=0;u<2;u++)for(let w=0;w<2;w++){const v=R[(a+u)*g.nx+b+w][m][k];if(v==null)return null;q+=v*(u?fy:1-fy)*(w?fx:1-fx)}return q})}));
+  return {src:'api',run:null,nx,ny,x0:d.box[0],y0:d.box[1],dx:s,dy:s,nm:Math.round(g.st*60)};
 }
-/* the route first: without it there is no forecast. If only the rest of the map fails, the route is kept and it is said */
-async function wsFc(w,m,a,b,say){
-  const g=wsGrid(w),n=Math.round((b-a)/WSH)+1,t=Array.from({length:n},(_,k)=>a+k*WSH),out={st:g.st,pt:g.pt,t,v:await wsFcPt(g,t)},e=wsWide(m,g);let bad='';
-  if(e.pt.length){say('Forecast for the rest of the map');try{out.w={st:e.st,pt:e.pt,v:await wsFcPt(e,t)}}catch(x){bad='Forecast saved along the route only. '+(x.name==='AbortError'?'The forecast service took too long for the rest of the map.':/fetch|network|load/i.test(x.message||'')?'The connection was lost before the rest of the map.':x.message)}}
-  return {out,bad};
+async function wsFc(d,a,b,say){
+  const n=Math.round((b-a)/WSH)+1,T=Array.from({length:n},(_,k)=>a+k*WSH),id=rwNow().toString(36)+Math.random().toString(36).slice(2,6),c=await caches.open(WSC),P=[];
+  const put=async(k,p)=>{P[k]=p;await c.put(wsKey(id,k),new Response(p,{headers:{'Content-Type':'application/octet-stream'}}))};let g;
+  try{say('Forecast for the whole map');g=await wsGfs(d,T,put,say)}catch(e){try{console.warn('forecast files',e)}catch(_){}g=await wsApi(d,T,put,say)}
+  ws.fcm={id,P,st:'ok'};return Object.assign(g,{id,t:T});
+}
+/* the saved hours, read from the device into memory when a flight is opened */
+function wsMem(fc){
+  if(!fc||!fc.id)return null;if(ws.fcm&&ws.fcm.id===fc.id)return ws.fcm.st==='ok'?ws.fcm:null;
+  const m=ws.fcm={id:fc.id,P:[],st:'load'};(async()=>{try{const c=await caches.open(WSC);for(let k=0;k<fc.t.length;k++){const r=await c.match(wsKey(fc.id,k));if(!r)throw 0;const p=new Uint8Array(await r.arrayBuffer());if(p.length!==fc.nx*fc.ny*4)throw 0;m.P.push(p)}m.st='ok'}catch(e){m.st='lost'}if(ws.fcm===m){ws.cv='';renderRw()}})();return null;
 }
 async function wsDownload(){
   if(ws.busy)return;const s=S(),fk=gpsFk(s),w=s.pkg.rt.wp,sp=wsSpan(s),et=rwEt;let m=null;if(!RWM.s||!sp)return;
@@ -3566,46 +3698,43 @@ async function wsDownload(){
   try{const r=await wsSat(d,now,say);Object.assign(d,r)}catch(e){er.push(e.message||'No satellite pictures.');if(old.sat&&old.sat.length){d.box=old.box;d.px=old.px;d.sat=old.sat;d.rn=old.rn;d.sure=old.sure}}
   const h0=Math.floor(now/WSH)*WSH+WSH,b=Math.ceil(sp.b/WSH)*WSH,a=Math.max(h0,b-sp.a>30*WSH?h0:Math.floor(sp.a/WSH)*WSH-(sp.a-now<4*WSH?4*WSH:WSH));
   if(b<h0)er.push('This flight has already ended, so there is no forecast to download.');
-  else try{say('Forecast along the route');const r=await wsFc(w,m,Math.max(a,h0),Math.min(b,Math.max(a,h0)+14*WSH),say);d.fc=r.out;d.fd=rwNow();if(r.bad)er.push(r.bad)}catch(e){er.push(e.name==='AbortError'?'The forecast service took too long.':/fetch|network|load/i.test(e.message||'')?'No forecast: check the internet connection.':e.message);if(old.fc){d.fc=old.fc;d.fd=old.fd}}
+  else try{const r=await wsFc(d,Math.max(a,h0),Math.min(b,Math.max(a,h0)+14*WSH),say);d.fc=r;d.fd=rwNow()}catch(e){er.push(e.name==='AbortError'?'The forecast service took too long.':/fetch|network|load/i.test(e.message||'')?'No forecast: check the internet connection.':e.message);if(old.fc){d.fc=old.fc;d.fd=old.fd}}
   if(d.sat.length||d.fc){wsDb[fk]=d;wsSave();if(!er.length)wsTrim()}
   ws.busy='';if(er.length){ws.msg=er.join(' ')+(d.sat.length||d.fc?' What was already saved is kept.':'');ws.err=true}else if(!ws.msg)ws.msg='Saved for use without internet.';
   if(gpsFk(S())===fk){ws.i=null;ws.cv='';renderRw()}
 }
 /* drop pictures no saved flight uses */
-async function wsTrim(){try{const c=await caches.open(WSC),keep=new Set();Object.values(wsDb).forEach(d=>(d.sat||[]).forEach(t=>{keep.add(wsUrl(d,'ir108',t));keep.add(wsUrl(d,'h63',t))}));for(const r of await c.keys())if(!keep.has(r.url))await c.delete(r);for(const u of [...ws.img.keys()])if(!keep.has(u))ws.img.delete(u)}catch(e){}}
-/* forecast value at a place: between the four points around it; null when the points there have no value */
-function wsVal(fc,ix,m,k,la,lo){const y=la/fc.st,x=lo/fc.st,a=Math.floor(y),b=Math.floor(x);let sm=0,wt=0;for(let p=0;p<2;p++)for(let q=0;q<2;q++){const i=ix.get((a+p)*1000+b+q);if(i==null)continue;const v=fc.v[m][i][k];if(v==null)continue;const g=(p?y-a:1-y+a)*(q?x-b:1-x+b);sm+=v*g;wt+=g}return wt>=.5?sm/wt:null}
-/* the four points around a place, looked up once for all values; then [weighted sum, weight] of one value there */
-function wsC4(g,ix,la,lo,C){const y=la/g.st,x=lo/g.st,a=Math.floor(y),b=Math.floor(x);for(let p=0;p<2;p++)for(let q=0;q<2;q++){const i=ix.get((a+p)*1000+b+q),n=p*2+q;C.i[n]=i==null?-1:i;C.g[n]=(p?y-a:1-y+a)*(q?x-b:1-x+b)}return C}
-/* the fine grid where it reaches, turning gradually into the wider one at its edge; null when neither has a value */
-function wsMix(fc,F,W,m,k){let a=0,p=0,b=0,q=0;for(let n=0;n<4;n++){if(F.i[n]>=0){const v=fc.v[m][F.i[n]][k];if(v!=null){a+=v*F.g[n];p+=F.g[n]}}if(fc.w&&W.i[n]>=0){const v=fc.w.v[m][W.i[n]][k];if(v!=null){b+=v*W.g[n];q+=W.g[n]}}}
-  return q>=.5?a+(1-Math.min(1,p))*b/q:p>=.5?a/p:null}
-const wsIx=fc=>{if(!fc._ix){Object.defineProperty(fc,'_ix',{value:new Map(fc.pt.map((p,i)=>[p[0]*1000+p[1],i]))})}return fc._ix};
-/* the model gives showers and unstable air together: the app calls it possible CB. Not a CB forecast. */
-const wsCb=(sh,cp)=>sh!=null&&cp!=null&&sh>=.5&&cp>=500;
+async function wsTrim(){try{const c=await caches.open(WSC),keep=new Set();Object.values(wsDb).forEach(d=>{(d.sat||[]).forEach(t=>{keep.add(wsUrl(d,'ir108',t));keep.add(wsUrl(d,'h63',t))});if(d.fc&&d.fc.id)d.fc.t.forEach((_,k)=>keep.add(wsKey(d.fc.id,k)))});for(const r of await c.keys())if(!keep.has(r.url))await c.delete(r);for(const u of [...ws.img.keys()])if(!keep.has(u))ws.img.delete(u)}catch(e){}}
+/* forecast at a place: high cloud and rain between the four grid points around it, possible CB if any of them has it */
+function wsAt(fc,P,la,lo){const y=(la-fc.y0)/fc.dy,x=(lo-fc.x0)/fc.dx,a=Math.floor(y),b=Math.floor(x),n=fc.nx*fc.ny;if(a<0||b<0||a>fc.ny-2||b>fc.nx-2)return null;let h=0,r=0,cb=0;for(let p=0;p<2;p++)for(let q=0;q<2;q++){const i=(a+p)*fc.nx+b+q,g=(p?y-a:1-y+a)*(q?x-b:1-x+b);if(P[n+i]===255||P[2*n+i]===255)return null;h+=P[n+i]*g;r+=P[2*n+i]/20*g;if(P[3*n+i]===1)cb=1}return {h,r,cb}}
 const wsRainC=r=>r>=4?[33,102,190]:r>=1.5?[65,160,205]:r>=.5?[120,205,185]:[215,240,170];
-function wsDrawSat(c,m,d,l,t){
-  const o=ws.img.get(wsUrl(d,l,t));if(!o){wsLoad(wsUrl(d,l,t)).then(q=>{if(q.ok){ws.cv='';wsShow()}else{ws.cv='';ws.lost=true;wsShow()}});return false}if(!o.ok)return false;
-  const g=o.g,[x0,y0,x1,y1]=d.box,iw=g.naturalWidth,ih=g.naturalHeight,nx=Math.max(8,Math.ceil((x1-x0)/1.5)),ny=Math.max(8,Math.ceil((y1-y0)/1.5)),P=(u,v)=>m.f(rwP(m.pj,y1-(y1-y0)*v,x0+(x1-x0)*u)),sw=iw/nx,sh=ih/ny;
+/* a picture on a latitude and longitude grid, bent onto the map in small tiles */
+function wsWarp(c,m,[x0,y0,x1,y1],g,iw,ih,ex){
+  const nx=Math.max(8,Math.ceil((x1-x0)/1.5)),ny=Math.max(8,Math.ceil((y1-y0)/1.5)),P=(u,v)=>m.f(rwP(m.pj,y1-(y1-y0)*v,x0+(x1-x0)*u)),sw=iw/nx,sh=ih/ny;
   for(let a=0;a<nx;a++)for(let b=0;b<ny;b++){const p=P(a/nx,b/ny),q=P((a+1)/nx,b/ny),r=P(a/nx,(b+1)/ny),z=P((a+1)/nx,(b+1)/ny);if(Math.max(p[0],q[0],r[0],z[0])<0||Math.min(p[0],q[0],r[0],z[0])>m.W||Math.max(p[1],q[1],r[1],z[1])<0||Math.min(p[1],q[1],r[1],z[1])>m.H)continue;
     const ux=(q[0]-p[0]+z[0]-r[0])/2,uy=(q[1]-p[1]+z[1]-r[1])/2,vx=(r[0]-p[0]+z[0]-q[0])/2,vy=(r[1]-p[1]+z[1]-q[1])/2;
-    c.save();c.transform(ux/sw,uy/sw,vx/sh,vy/sh,p[0],p[1]);const ex=l==='ir108'?1:0,w=Math.min(sw+ex,iw-a*sw),h=Math.min(sh+ex,ih-b*sh);c.drawImage(g,a*sw,b*sh,w,h,0,0,w,h);c.restore()}
+    c.save();c.transform(ux/sw,uy/sw,vx/sh,vy/sh,p[0],p[1]);const w=Math.min(sw+ex,iw-a*sw),h=Math.min(sh+ex,ih-b*sh);c.drawImage(g,a*sw,b*sh,w,h,0,0,w,h);c.restore()}
+}
+function wsDrawSat(c,m,d,l,t){
+  const o=ws.img.get(wsUrl(d,l,t));if(!o){wsLoad(wsUrl(d,l,t)).then(q=>{if(q.ok){ws.cv='';wsShow()}else{ws.cv='';ws.lost=true;wsShow()}});return false}if(!o.ok)return false;
+  wsWarp(c,m,d.box,o.g,o.g.naturalWidth,o.g.naturalHeight,l==='ir108'?1:0);
   return true;
 }
-function wsDrawFc(c,m,fc,k){
-  const ix=wsIx(fc),iw=fc.w?wsIx(fc.w):null,A={i:[-1,-1,-1,-1],g:[0,0,0,0]},B={i:[-1,-1,-1,-1],g:[0,0,0,0]},st=3,j=m.F.f([0,0]),K=m.F.k,nx=Math.ceil(m.W/st),ny=Math.ceil(m.H/st),t=document.createElement('canvas');t.width=nx;t.height=ny;const g=t.getContext('2d'),D=g.createImageData(nx,ny),cb=[];
-  for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const p=rwInv(m.pj,[((x+.5)*st-j[0])/K,((y+.5)*st-j[1])/K]);wsC4(fc,ix,p[0],p[1],A);if(iw)wsC4(fc.w,iw,p[0],p[1],B);const hi=wsMix(fc,A,B,0,k),o=(y*nx+x)*4;let C;
-    if(hi==null)C=(x+y)%6<1?[70,76,84]:[38,42,48];else{const e=Math.max(0,Math.min(1,hi/100)),b=46+150*e;C=[b,b+3,b+8];const r=wsMix(fc,A,B,1,k);if(ws.rain&&r!=null&&r>=.2)C=wsRainC(r).map((q,n)=>q*.75+C[n]*.25);
-      if(wsCb(wsMix(fc,A,B,2,k),wsMix(fc,A,B,3,k)))C=(x+y)%4<2?[255,122,26]:C.map(q=>q*.6)}
-    D.data[o]=C[0];D.data[o+1]=C[1];D.data[o+2]=C[2];D.data[o+3]=255}
-  g.putImageData(D,0,0);c.imageSmoothingEnabled=true;c.drawImage(t,0,0,nx*st,ny*st);
+/* the forecast hour as a picture: cloud in grey as on the satellite, rain in the colours of the satellite rain, possible CB hatched */
+function wsDrawFc(c,m,fc,k,q){
+  const M=wsMem(fc);if(!M||!M.P[k])return false;const P=M.P[k],nx=fc.nx,ny=fc.ny,n=nx*ny,mk=()=>{const t=document.createElement('canvas');t.width=nx;t.height=ny;return t},A=mk(),B=mk(),ga=A.getContext('2d'),gb=B.getContext('2d'),I=ga.createImageData(nx,ny),J=gb.createImageData(nx,ny),X=I.data,Y=J.data;let cb=0;
+  for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const i=(ny-1-y)*nx+x,o=(y*nx+x)*4;if(P[i]===255){X[o]=38;X[o+1]=42;X[o+2]=48;X[o+3]=255;continue}
+    const b=34+P[i]*.83,r=P[2*n+i]===255?0:P[2*n+i]/20;let C=[b,b+2,b+6];if(ws.rain&&r>=.2)C=wsRainC(r).map((v,z)=>v*.85+C[z]*.15);X[o]=C[0];X[o+1]=C[1];X[o+2]=C[2];X[o+3]=255;if(P[3*n+i]===1){Y[o+3]=255;cb=1}}
+  ga.putImageData(I,0,0);const box=[fc.x0-fc.dx/2,fc.y0-fc.dy/2,fc.x0+(nx-.5)*fc.dx,fc.y0+(ny-.5)*fc.dy];c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';wsWarp(c,m,box,A,nx,ny,1);
+  if(cb){gb.putImageData(J,0,0);const t=document.createElement('canvas');t.width=Math.round(m.W*q);t.height=Math.round(m.H*q);const g=t.getContext('2d');g.scale(q,q);wsWarp(g,m,box,B,nx,ny,1);g.globalCompositeOperation='source-in';const h=document.createElement('canvas');h.width=t.width;h.height=t.height;const z=h.getContext('2d');z.scale(q,q);z.strokeStyle='#ff7a1a';z.lineWidth=2.6;z.beginPath();for(let x=-m.H;x<m.W;x+=6){z.moveTo(x,m.H);z.lineTo(x+m.H,0)}z.stroke();g.drawImage(h,0,0,m.W,m.H);c.drawImage(t,0,0,m.W,m.H)}
+  return true;
 }
 /* what the model gives where the aircraft is planned to be, at that time */
 function wsAlong(s,d){
-  const fc=d&&d.fc,sp=wsSpan(s);if(!fc||!sp)return null;const w=s.pkg.rt.wp,ix=wsIx(fc),end=w[w.length-1].t,o=rwOff(s),R=[];let miss=0,n=0;
-  for(let t=0;t<=end;t+=5){const T=flReal(s,t,o),p=flInt(w,t),x=(T-fc.t[0])/WSH,a=Math.max(0,Math.min(fc.t.length-1,Math.floor(x))),b=Math.min(fc.t.length-1,a+1),V=(m,k)=>wsVal(fc,ix,m,k,p.la,p.lo);n++;
-    if(x<-.5||x>fc.t.length-.5||V(0,a)==null&&V(0,b)==null){miss++;continue}
-    const cb=wsCb(V(2,a),V(3,a))||wsCb(V(2,b),V(3,b)),rn=Math.max(V(1,a)||0,V(1,b)||0),hi=Math.max(V(0,a)||0,V(0,b)||0),l=cb?3:rn>=1.5?2:hi>=70?1:0,q=R[R.length-1];if(q&&q.l===l&&t-q.b<=5)q.b=t;else R.push({l,a:t,b:t})}
+  const fc=d&&d.fc,sp=wsSpan(s),M=wsMem(fc);if(!fc||!sp||!M)return null;const w=s.pkg.rt.wp,end=w[w.length-1].t,o=rwOff(s),R=[];let miss=0,n=0;
+  for(let t=0;t<=end;t+=5){const T=flReal(s,t,o),p=flInt(w,t),x=(T-fc.t[0])/WSH,a=Math.max(0,Math.min(fc.t.length-1,Math.floor(x))),b=Math.min(fc.t.length-1,a+1),V=[wsAt(fc,M.P[a],p.la,p.lo),wsAt(fc,M.P[b],p.la,p.lo)].filter(Boolean);n++;
+    if(x<-.5||x>fc.t.length-.5||!V.length){miss++;continue}
+    const rn=Math.max(...V.map(v=>v.r)),hi=Math.max(...V.map(v=>v.h)),l=V.some(v=>v.cb)?3:rn>=1.5?2:hi>=70?1:0,q=R[R.length-1];if(q&&q.l===l&&t-q.b<=5)q.b=t;else R.push({l,a:t,b:t})}
   return {R:R.filter(q=>q.l),miss,n};
 }
 function wsHTML(i){
@@ -3616,13 +3745,14 @@ function wsHTML(i){
   RWM.s=Object.assign({},M,{lab:M.lab.filter(l=>l.f>=13),dots:M.dots.filter(q=>q.c!=='rwetp'),tap:null,gc:null,vk:'s|'+M.vk,noac:1,post:wsPost,geo:`<g class="wsl">${rwLand(rw,M.F)}</g><path d="${rwPath(w.map(p=>rwP(M.pj,p.la,p.lo)),M.f)}" class="rwcase"/><path d="${rwPath(w.map(p=>rwP(M.pj,p.la,p.lo)),M.f)}" class="rwline"/>`});
   const A=wsAlong(s,d),z=t=>attZ(flReal(s,t,rwOff(s))),near=t=>{const k=w.findIndex(q=>q.t>=t&&!/^(ETP-|TT\d)/.test(q.id));return k>=0?' near '+flName(w[k]):''},N=['','High cloud, 70 % or more','Rain or snow below you, 1.5 mm/h or more','Possible CB: showers and unstable air'];
   return head+`<div class="row"><button type="button" class="btn${d?'':' primary'}" data-act="ws" data-n="dl">${d?'Refresh satellite and forecast':'Download satellite and forecast'}</button></div><p class="flmsg${ws.err?'':' ok'}" id="wsMsg" role="status">${esc(ws.busy||ws.msg)}</p>`+
-   (d?'':'<p class="note">Needs internet, about 5 MB. It is then kept on this device for the flight.</p>')+
+   (d?'':'<p class="note">Needs internet, about 10 to 20 MB; Wi-Fi is best. It is then kept on this device for the flight.</p>')+
    `<div id="wsBadge" class="wsb" role="status"></div>${rwZBox('s')}`+
    (Fr.length?`<div class="wsp"><button type="button" class="btn sm" data-act="ws" data-n="prev" aria-label="Previous picture">‹</button><button type="button" class="btn sm" data-act="ws" data-n="play" id="wsPlay">Play</button><button type="button" class="btn sm" data-act="ws" data-n="next" aria-label="Next picture">›</button><input type="range" id="wsR" min="0" max="${Fr.length-1}" step="1" aria-label="Time of the weather picture"><button type="button" class="btn sm" data-act="ws" data-n="rain" aria-pressed="${ws.rain}">Rain</button></div>
-    <div class="rwk wsk"><span><i style="background:#c8cbd0"></i>${d.sat.length?'Cloud':'High cloud'}</span><span><i style="background:#d7f0aa"></i>Light rain</span><span><i style="background:#41a0cd"></i>Moderate</span><span><i style="background:#2166be"></i>Heavy</span>${d.fc?'<span><i class="wscb"></i>Possible CB (forecast)</span><span><i class="wsnd"></i>No forecast here</span>':''}</div>`:'')+
+    <div class="rwk wsk"><span><i style="background:#c8cbd0"></i>Cloud</span><span><i style="background:#d7f0aa"></i>Light rain</span><span><i style="background:#41a0cd"></i>Moderate</span><span><i style="background:#2166be"></i>Heavy</span>${d.fc?'<span><i class="wscb"></i>Possible CB (forecast)</span><span><i class="wsnd"></i>No forecast here</span>':''}</div>`:'')+
    (A?`<h4 class="wsh">Forecast weather along your route, at the time you pass. Not observed.</h4>${A.R.length?A.R.map(q=>`<div class="rwx ${q.l===3?'r':q.l===2?'a':'n'}"><span>${z(q.a)} to ${z(q.b)}</span><b>${N[q.l]}${esc(near(q.a))}</b></div>`).join(''):A.miss<A.n?'<p class="note">The model flags nothing on the part of the route it covers. That is not a clear route.</p>':''}${A.miss?`<p class="wxmarg">No forecast for ${Math.round(A.miss/A.n*100)} % of the flight. Refresh it.</p>`:''}`:'')+
-   `<p class="note">${d&&d.fc&&!d.fc.w?'This saved forecast covers only the route. Refresh it to see the whole map. ':''}Forecast points are about ${d&&d.fc?Math.round(d.fc.st*60):60} NM apart near the route${d&&d.fc&&d.fc.w?' and '+Math.round(d.fc.w.st*60)+' NM apart on the rest of the map':''}: single storms are smaller than that and can be missing. Possible CB is the app’s own rule: showers of 0.5 mm/h or more with CAPE of 500 J/kg or more. No turbulence or icing here. Use the SIGWX charts, SIGMET and your weather radar.${d&&d.sure===false?' The service did not confirm the time of the pictures, so they may be older than shown.':''}</p><p class="note">Satellite: © EUMETSAT ${new Date(rwNow()).getUTCFullYear()}, Meteosat, infrared and estimated rain. Forecast: Open-Meteo.com, CC BY 4.0.</p>`;
+   `<p class="note">${d&&d.fc&&d.fc.id?(d.fc.src==='gfs'?'Forecast: GFS global model, run '+wsDt(d.fc.run)+', points about 7 NM apart':'Backup forecast: points about '+d.fc.nm+' NM apart, so it looks smoother than it is. Refresh later for the detailed one'):'The forecast covers the whole map'}. A model places single storms only roughly and can miss them. Possible CB is the app’s own rule: showers of 0.5 mm/h or more with CAPE of 500 J/kg or more. No turbulence or icing here. Use the SIGWX charts, SIGMET and your weather radar.${d&&d.sure===false?' The service did not confirm the time of the pictures, so they may be older than shown.':''}</p><p class="note">Satellite: © EUMETSAT ${new Date(rwNow()).getUTCFullYear()}, Meteosat, infrared and estimated rain. Forecast: NOAA GFS through Open-Meteo.com, CC BY 4.0.</p>`;
 }
+const wsDt=x=>{const u=new Date(x);return pad(u.getUTCDate())+' '+['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][u.getUTCMonth()]+' '+attZ(x)};
 const wsAge=m=>m<90?Math.max(0,Math.round(m))+' min':Math.floor(m/60)+' h '+pad(Math.round(m%60));
 /* follows zoom and pan */
 function wsPost(z){const el=$('#rwZm-s');if(!el||!z.m)return;let c=$('canvas',el);if(!c){c=document.createElement('canvas');c.className='wsc';el.insertBefore(c,el.firstChild);ws.cv=''}const r=(el.clientWidth||z.m.W)/z.m.W;c.style.width=z.m.W*r+'px';c.style.height=z.m.H*r+'px';c.style.transform=`translate(${(z.x*r).toFixed(2)}px,${(z.y*r).toFixed(2)}px) scale(${z.k.toFixed(4)})`;wsShow()}
@@ -3631,11 +3761,11 @@ function wsShow(){
   if(ws.i==null||ws.i>=Fr.length)ws.i=d&&d.sat.length?d.sat.length-1:0;const f=Fr[ws.i],key=[ws.fk,m.W,ws.i,ws.rain,d&&d.dl].join('|');let lost=false;
   if(ws.cv!==key){ws.cv=key;const q=Math.min(2,window.devicePixelRatio||1);c.width=Math.round(m.W*q);c.height=Math.round(m.H*q);const x=c.getContext('2d');x.scale(q,q);x.fillStyle='#262a30';x.fillRect(0,0,m.W,m.H);
     if(f&&f.o){const ok=wsDrawSat(x,m,d,'ir108',f.t);if(!ok){ws.cv='';const o=ws.img.get(wsUrl(d,'ir108',f.t));lost=!o&&ws.lost}else{if(ws.rain&&(d.rn||[]).indexOf(f.t)>=0){x.globalAlpha=.85;wsDrawSat(x,m,d,'h63',f.t);x.globalAlpha=1}ws.lost=false}}
-    else if(f){wsDrawFc(x,m,d.fc,f.k);x.save();x.translate(m.W/2,m.H/2);x.rotate(-.35);x.font='700 '+Math.round(m.W/9)+'px sans-serif';x.textAlign='center';x.fillStyle='rgba(255,190,60,.17)';x.fillText('FORECAST',0,0);x.restore()}}
+    else if(f){if(!wsDrawFc(x,m,d.fc,f.k,q)){ws.cv='';lost=!!(ws.fcm&&ws.fcm.st==='lost')}x.save();x.translate(m.W/2,m.H/2);x.rotate(-.35);x.font='700 '+Math.round(m.W/9)+'px sans-serif';x.textAlign='center';x.fillStyle='rgba(255,190,60,.17)';x.fillText('FORECAST',0,0);x.restore()}}
   el.classList.toggle('fc',!!(f&&!f.o));
-  if(b){const now=rwNow(),dt=x=>{const u=new Date(x);return pad(u.getUTCDate())+' '+['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][u.getUTCMonth()]+' '+attZ(x)};let h='',k='';
+  if(b){const now=rwNow(),dt=wsDt;let h='',k='';
     if(!f)h='<b>No weather pictures yet</b>';else if(f.o){const a=(now-f.t)/60000;k=a>60?'old':'ob';h=`<b>OBSERVED, satellite ${dt(f.t)}</b><span>${lost?'This picture is no longer saved on this device':wsAge(a)+' old'+(a>60?'. The weather has moved since':'')}</span>`}
-    else{const g=(f.t-now)/60000,hr=(now-(d.fd||d.dl))/60000;k='fc';h=`<b>FORECAST WEATHER, NOT OBSERVED. Valid ${dt(f.t)}</b><span>${g>0?'in '+wsAge(g):wsAge(-g)+' ago'}, model data downloaded ${wsAge(hr)} ago</span>`}
+    else{const g=(f.t-now)/60000,hr=(now-(d.fd||d.dl))/60000;k='fc';h=`<b>FORECAST WEATHER, NOT OBSERVED. Valid ${dt(f.t)}</b><span>${lost?'This forecast is no longer saved on this device. Refresh it. ':''}${g>0?'in '+wsAge(g):wsAge(-g)+' ago'}, model data downloaded ${wsAge(hr)} ago</span>`}
     if(b._h!==h){b._h=h;b.className='wsb '+k;b.innerHTML=h}}
   const r=$('#wsR');if(r&&+r.value!==ws.i)r.value=ws.i;const pb=$('#wsPlay');if(pb){const t=ws.play?'Pause':'Play';if(pb.textContent!==t)pb.textContent=t}
   /* the aircraft where it is, or is planned to be, at the time of the picture */
@@ -5112,7 +5242,7 @@ document.addEventListener('click',e=>{
   if(a==='pofx-all'){const o=b.dataset.open==='1';$$('details.pt-x').forEach(d=>{d.open=o;state.open[d.dataset.seckey]=o});if(o)$$('details.sec[data-seckey^="pof."]').forEach(d=>{if(d.querySelector('details.pt-x')){d.open=true;state.open[d.dataset.seckey]=true}});save();return}
   if(a==='pof-all'){const o=b.dataset.open==='1';$$('details[data-seckey^="pof."]').forEach(d=>{d.open=o;state.open[d.dataset.seckey]=o});save();return}
   if(a==='rwz'){rwZAct(b.dataset.m,b.dataset.n);return}
-  if(a==='gps'){gpsAct(b.dataset.n);return}
+  if(a==='gps'){gpsAct(b.dataset.n);return}if(a==='rec'){recAct(b);return}
   if(a==='pf'){pfAct(b.dataset.n);return}
   if(a==='ws'){wsAct(b.dataset.n);return}
   if(a==='layout'){layOld=!layOld;try{localStorage.setItem(LAYKEY,layOld?'old':'new')}catch(e){}render();window.scrollTo(0,0);return}
