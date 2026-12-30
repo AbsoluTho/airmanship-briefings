@@ -289,6 +289,8 @@ table.fltbl tr.best td{color:var(--ok);font-weight:600}
 .recr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-left:4px solid var(--line);background:var(--surface);padding:8px 12px;margin:0 0 6px}.recr.on{border-left-color:var(--accent)}.recr>div{flex:1 1 180px}.recr b{display:block;font-size:15px}.recr span{font-size:13px;color:var(--ink2)}.gpsd.rect4{grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0}@media(max-width:520px){.gpsd.rect4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .recpf{display:block;width:100%;margin-top:10px}.recal{fill:none;stroke:var(--accent);stroke-width:2}.recgs{fill:none;stroke:var(--ok);stroke-width:1.6;opacity:.9}.reccu{stroke:var(--warn);stroke-width:2}.recgr{stroke:var(--line);stroke-width:1}.reco{color:var(--ink)}.recb{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:44px}
 .rwk i.k-ra{background:var(--accent)}.rwk i.k-rg{background:var(--ok)}.rwk i.k-rt{background:var(--ok)}.rwk i.k-rp{background:repeating-linear-gradient(90deg,var(--mag) 0 4px,transparent 4px 7px)}.rwk i.k-rx{background:repeating-linear-gradient(90deg,var(--ink3) 0 2px,transparent 2px 6px)}
+.mvsw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--accent)}.mvsw button{min-height:46px;padding:6px 4px;border:0;border-left:1px solid var(--accent);background:var(--surface);color:var(--accent);font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer}.mvsw button:first-child{border-left:0}.mvsw button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}.mvsw button:disabled{color:var(--ink3);cursor:default}
+.inf:not([data-mv="z"]) #infMap,.inf:not([data-mv="w"]) .mvw,.inf:not([data-mv="s"]) #wsBox{display:none}.inf #rwWx>.blk:first-of-type{margin-top:0}
 .wsb{border-left:4px solid var(--line);background:var(--surface);padding:8px 12px;margin:8px 0}.wsb b{display:block;font-size:15px}.wsb span{font-size:13px;color:var(--ink2)}.wsb.ob{border-left-color:var(--accent)}.wsb.old,.wsb.fc{border-left-color:var(--warn)}.wsb.fc b,.wsb.old span{color:var(--warn)}
 .wsp{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.wsp input{flex:1 1 140px;min-width:120px;min-height:44px;accent-color:var(--accent)}.wsk i.wscb{background:repeating-linear-gradient(45deg,#ff7a1a 0 3px,#444 3px 5px)}.wsk i.wsnd{background:repeating-linear-gradient(45deg,#464c54 0 1px,#262a30 1px 5px)}.wsh{font-size:15px;margin:12px 0 6px;color:var(--warn)}
 .rwzm{touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none;cursor:grab}.rwgeo path,.rwgeo polyline,.rwgeo rect{vector-effect:non-scaling-stroke}.rwm.rwz{overflow:hidden}
@@ -960,14 +962,14 @@ li.ntli{list-style:none;margin:4px 0 0 -16px;padding:4px 8px;background:var(--bg
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.87.0</span></div>
+    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.88.0</span></div>
   </header>
   <div class="nav"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav><div class="sectors" id="sectors" role="group" aria-label="Sector"></div></div>
   <div class="strip" id="strip" aria-live="polite"></div>
   <div class="cloudbox" id="cloudBox"></div>
   <div class="bar" id="bar"><span id="barMsg"></span><div class="row"><button class="btn sm" id="clrSec" data-act="clear-sec" type="button">Clear sector</button><button class="btn sm" id="clrAll" data-act="clear-all" type="button">Clear all</button></div></div>
   <main id="main"></main>
-  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.87.0.</footer>
+  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.88.0.</footer>
 </div>
 
 <script src="vendor/pdf.min.js"></script>
@@ -2916,7 +2918,7 @@ function rwWxHTML(i){
   const side=live?rwZBox('v'):`<svg viewBox="0 0 ${W} ${ph}" class="rwm" role="img" aria-label="Weather, terrain and flight level along the route"><rect width="${W}" height="${ph}" class="rwbg"/>${grid}${body}${boxT}${etp.map(e=>`<text x="${x(e.t).toFixed(1)}" y="12" text-anchor="middle" class="rwax rwtc">${e.id}</text>`).join('')}${hr.join('')}</svg>`;
   const has=k=>ars.some(k),key=(c,t)=>`<span><i class="${c}"></i>${t}</span>`;
   const warn=rw.warn.length?`<p class="wxmarg">Not everything on the charts was read: ${esc(rw.warn.join('; '))}.${esc(look)}</p>`:'';
-  return head+warn+map+(live?'<p class="note">Zoom in for the wind, level, ISA deviation, SAT and shear of each waypoint. Tap a waypoint to enter your actual time and fuel.</p>':'')+`<div class="rwk">${key('k-g','No area at your level')}${has(a=>a.k==='turb'&&a.s!==1)?key('k-s',ars.some(a=>a.k==='turb'&&a.s===0)?'Severe or not read':'Severe turbulence'):''}${has(a=>a.k==='turb'&&a.s===1)?key('k-m','Moderate turbulence'):''}${has(a=>a.k==='ice')?key('k-i','Icing'):''}${has(a=>a.k==='cb')?key('k-c','CB'):''}${C.jets.length?key('k-j','Jet stream'):''}${C.runs.some(q=>q.nc)?key('k-n','No chart for this time'):''}</div>
+  const one=rwLive();return (one?'':head)+warn+(one?'<div class="mvw">':'')+map+(live?'<p class="note">Zoom in for the wind, level, ISA deviation, SAT and shear of each waypoint. Tap a waypoint to enter your actual time and fuel.</p>':'')+`<div class="rwk">${key('k-g','No area at your level')}${has(a=>a.k==='turb'&&a.s!==1)?key('k-s',ars.some(a=>a.k==='turb'&&a.s===0)?'Severe or not read':'Severe turbulence'):''}${has(a=>a.k==='turb'&&a.s===1)?key('k-m','Moderate turbulence'):''}${has(a=>a.k==='ice')?key('k-i','Icing'):''}${has(a=>a.k==='cb')?key('k-c','CB'):''}${C.jets.length?key('k-j','Jet stream'):''}${C.runs.some(q=>q.nc)?key('k-n','No chart for this time'):''}</div>${one?'</div>':''}
    <h3 class="blk">Along the route</h3>${side}<div class="rwk">${key('k-f','Your flight level')}${rw.tr.length?key('k-t','Tropopause'):''}${key('k-mo','Grid MORA')}</div>
    <h3 class="blk">What to expect</h3>${C.runs.map(q=>`<div class="rwx ${q.nc?'n':RWCL[q.l]}"><span>${z(q.a)} to ${z(q.b)}</span><b>${esc(q.t)}</b><ul>${q.li.map(y=>`<li>${esc(y)}</li>`).join('')}</ul></div>`).join('')}
    <p class="note">Read from the charts valid ${esc(rw.ch.map(c=>attZ(c.at)).join(' and '))}, PDF page${rw.ch.length>1?'s':''} ${esc(rw.ch.map(c=>c.pg).join(' and '))}, for take-off at ${z(0)}. Each part of the route uses the chart nearest in time. The charts cover FL${pad3(rw.ch[0].lo)} to FL${pad3(rw.ch[0].hi)}. Climb and descent levels are estimated. Check it against the original charts.</p>`;
@@ -3390,13 +3392,22 @@ function infHTML(){
   const s=S(),ok=s.pkg&&s.pkg.rt&&s.pkg.rt.wp&&s.pkg.rt.wp.length>2,old=ok&&!s.pkg.rt.wp.some(w=>w.gs);
   const head='<div class="mhead"><h1>In-flight data</h1><p class="lead">Your position on every map, from the GPS of this device or estimated from the departure time and the updates you enter.</p></div>';
   if(!ok||old)return head+`<p class="note">${old?'Load the flight package again in Dispatch: this tab needs data that the older version did not keep.':'Load the flight package in Dispatch for this sector first.'}</p><div class="inf"><div id="recBox"></div></div>`;
-  return head+'<p class="wxmarg">Situational awareness only. Not for navigation.</p><div class="inf"><div id="gpsBar"></div><div id="gpsData"></div><div id="pfPan"></div><div id="flPred"></div><div id="infMap"></div><div id="flStat"></div><div id="flPan"></div><div id="rwWx" hidden></div><div id="wsBox" hidden></div><div id="rwFuel" hidden></div><div id="etpWx"></div><div id="recBox"></div></div>';
+  return head+'<p class="wxmarg">Situational awareness only. Not for navigation.</p><div class="inf"><div id="gpsBar"></div><div id="gpsData"></div><div id="pfPan"></div><div id="flPred"></div><div id="mapSw"></div><div id="infMap"></div><div id="wsBox" hidden></div><div id="rwWx" hidden></div><div id="flStat"></div><div id="flPan"></div><div id="rwFuel" hidden></div><div id="etpWx"></div><div id="recBox"></div></div>';
+}
+/* one plan view, three pictures of it: the route with the ETPs, the weather of the charts, the satellite. The profile below stays. */
+const MVKEY='line-brief.mapview.v1',MVN=[['z','Route / ETOPS'],['w','Route WX'],['s','Satellite / forecast']];let mapV='w';try{const x=localStorage.getItem(MVKEY);if(MVN.some(q=>q[0]===x))mapV=x}catch(e){}
+const mvHas=k=>k!=='w'||!!(S().pkg&&S().pkg.full&&S().pkg.rw&&!S().pkg.rw.err),mvNow=()=>mvHas(mapV)?mapV:'z';
+function mvShow(){const v=mvNow(),e=$('.inf'),h=MVN.map(([k,t])=>`<button type="button" data-act="mv" data-n="${k}" aria-pressed="${k===v}"${mvHas(k)?'':' disabled title="No weather charts were read for this flight"'}>${t}</button>`).join(''),b=$('#mapSw');if(e)e.dataset.mv=v;if(b&&b._h!==h){b._h=h;b.innerHTML=`<div class="mvsw" role="group" aria-label="Map view">${h}</div>`}}
+/* the new picture opens at the same place and the same scale as the one before */
+function mvAct(n){const a=mvNow();if(n===a||!mvHas(n))return;mapV=n;try{localStorage.setItem(MVKEY,n)}catch(e){}if(a==='s')wsStop();const A=RWV[a],B=RWV[n],ma=A.m,mb=B.m;mvShow();
+  if(ma&&mb){B.fol=A.fol;if(A.k>1.01&&A.c){B.k=Math.max(1,Math.min(60,A.k*ma.px/mb.px));const q=mb.f(rwP(mb.pj,A.c[0],A.c[1]));B.x=mb.W/2-q[0]*B.k;B.y=mb.H/2-q[1]*B.k}else{B.k=1;B.x=B.y=0}
+    if(n==='s')ws.cv='';rwZDraw(n);const f=$(`[data-act="rwz"][data-m="${n}"][data-n="ac"]`);if(f)f.setAttribute('aria-pressed',B.fol);rwTick()}
 }
 /* parts that hold typed text are redrawn only when their own content changes */
 function renderInf(){
   if(rwLive()&&!$('#infMap'))recRender();if(!rwLive()||!$('#infMap'))return;const put=(q,h,k)=>{const e=$(q);if(e&&e._h!==k){e._h=k;e.innerHTML=h;return true}return false},s=S(),i=state.sec,ev=JSON.stringify(flEv(s)),et=s.pkg.rt.etp.length&&s.pkg.rt.ed;
   RWK.forEach(k=>{RWM[k]=null});
-  put('#infMap',rwZBox('z',et),i+'|'+rwEt+'|'+!!et+'|'+(flEv(s).length>0)+gps.on);RWM.z=rwRouteModel(i);
+  put('#infMap',rwZBox('z',et),i+'|'+rwEt+'|'+!!et+'|'+(flEv(s).length>0)+gps.on);RWM.z=rwRouteModel(i);mvShow();
   {const k=i+'|'+JSON.stringify(s.pf||0)+'|'+pfMsg+(s.fltbl?1:0);if(!($('#pfPan')||{})._h||$('#pfPan')._h!==k)put('#pfPan',pfHTML(i),k)}{const h=flPredHTML(i);put('#flPred',h,h)}
   put('#flPan',flPanel(i),i+'|'+ev+'|'+flMode);{const h=etpWxHTML(i);put('#etpWx',h,h)}
   renderRw.in=1;try{renderRw()}finally{renderRw.in=0}
@@ -3738,7 +3749,7 @@ function wsAlong(s,d){
   return {R:R.filter(q=>q.l),miss,n};
 }
 function wsHTML(i){
-  const s=state.secs[i],pk=s.pkg||{},w=pk.rt&&pk.rt.wp;if(!w||w.length<3)return '';const head='<h3 class="blk">Satellite and forecast weather</h3>',sp=wsSpan(s);
+  const s=state.secs[i],pk=s.pkg||{},w=pk.rt&&pk.rt.wp;if(!w||w.length<3)return '';const head=rwLive()?'':'<h3 class="blk">Satellite and forecast weather</h3>',sp=wsSpan(s);
   if(!sp)return head+'<p class="note">Set the date, ETD and flight time first.</p>';
   if(ws.fk!==gpsFk(s)){ws.fk=gpsFk(s);ws.i=null;ws.cv='';ws.msg='';ws.lost=false;wsStop()}
   const d=wsGet(s),M=rwRouteModel(i),rw=pk.rw&&pk.rw.pj?pk.rw:null,v=s.v,Fr=wsFrames(d);
@@ -3757,7 +3768,7 @@ const wsAge=m=>m<90?Math.max(0,Math.round(m))+' min':Math.floor(m/60)+' h '+pad(
 /* follows zoom and pan */
 function wsPost(z){const el=$('#rwZm-s');if(!el||!z.m)return;let c=$('canvas',el);if(!c){c=document.createElement('canvas');c.className='wsc';el.insertBefore(c,el.firstChild);ws.cv=''}const r=(el.clientWidth||z.m.W)/z.m.W;c.style.width=z.m.W*r+'px';c.style.height=z.m.H*r+'px';c.style.transform=`translate(${(z.x*r).toFixed(2)}px,${(z.y*r).toFixed(2)}px) scale(${z.k.toFixed(4)})`;wsShow()}
 function wsShow(){
-  const el=$('#rwZm-s'),m=RWV.s.m,s=S();if(!el||!m||!m.noac)return;const d=wsGet(s),Fr=wsFrames(d),c=$('canvas',el),b=$('#wsBadge');if(!c)return;
+  const el=$('#rwZm-s'),m=RWV.s.m,s=S();if(!el||!m||!m.noac||rwLive()&&mvNow()!=='s')return;const d=wsGet(s),Fr=wsFrames(d),c=$('canvas',el),b=$('#wsBadge');if(!c)return;
   if(ws.i==null||ws.i>=Fr.length)ws.i=d&&d.sat.length?d.sat.length-1:0;const f=Fr[ws.i],key=[ws.fk,m.W,ws.i,ws.rain,d&&d.dl].join('|');let lost=false;
   if(ws.cv!==key){ws.cv=key;const q=Math.min(2,window.devicePixelRatio||1);c.width=Math.round(m.W*q);c.height=Math.round(m.H*q);const x=c.getContext('2d');x.scale(q,q);x.fillStyle='#262a30';x.fillRect(0,0,m.W,m.H);
     if(f&&f.o){const ok=wsDrawSat(x,m,d,'ir108',f.t);if(!ok){ws.cv='';const o=ws.img.get(wsUrl(d,'ir108',f.t));lost=!o&&ws.lost}else{if(ws.rain&&(d.rn||[]).indexOf(f.t)>=0){x.globalAlpha=.85;wsDrawSat(x,m,d,'h63',f.t);x.globalAlpha=1}ws.lost=false}}
@@ -5242,7 +5253,7 @@ document.addEventListener('click',e=>{
   if(a==='pofx-all'){const o=b.dataset.open==='1';$$('details.pt-x').forEach(d=>{d.open=o;state.open[d.dataset.seckey]=o});if(o)$$('details.sec[data-seckey^="pof."]').forEach(d=>{if(d.querySelector('details.pt-x')){d.open=true;state.open[d.dataset.seckey]=true}});save();return}
   if(a==='pof-all'){const o=b.dataset.open==='1';$$('details[data-seckey^="pof."]').forEach(d=>{d.open=o;state.open[d.dataset.seckey]=o});save();return}
   if(a==='rwz'){rwZAct(b.dataset.m,b.dataset.n);return}
-  if(a==='gps'){gpsAct(b.dataset.n);return}if(a==='rec'){recAct(b);return}
+  if(a==='gps'){gpsAct(b.dataset.n);return}if(a==='rec'){recAct(b);return}if(a==='mv'){mvAct(b.dataset.n);return}
   if(a==='pf'){pfAct(b.dataset.n);return}
   if(a==='ws'){wsAct(b.dataset.n);return}
   if(a==='layout'){layOld=!layOld;try{localStorage.setItem(LAYKEY,layOld?'old':'new')}catch(e){}render();window.scrollTo(0,0);return}
