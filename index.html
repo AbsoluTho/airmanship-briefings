@@ -956,14 +956,14 @@ li.ntli{list-style:none;margin:4px 0 0 -16px;padding:4px 8px;background:var(--bg
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.84.2</span></div>
+    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.84.3</span></div>
   </header>
   <div class="nav"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav><div class="sectors" id="sectors" role="group" aria-label="Sector"></div></div>
   <div class="strip" id="strip" aria-live="polite"></div>
   <div class="cloudbox" id="cloudBox"></div>
   <div class="bar" id="bar"><span id="barMsg"></span><div class="row"><button class="btn sm" id="clrSec" data-act="clear-sec" type="button">Clear sector</button><button class="btn sm" id="clrAll" data-act="clear-all" type="button">Clear all</button></div></div>
   <main id="main"></main>
-  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.84.2.</footer>
+  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.84.3.</footer>
 </div>
 
 <script src="vendor/pdf.min.js"></script>
@@ -2900,7 +2900,8 @@ function rwWxHTML(i){
   if(live){const A=wpAct(s);RWM.w={W,H:F.H,F,pj:rw.pj,f,B:C.X.map(f),wp,defs:pat,geo,two:w=>rwWxTwo(w,C,sw===w),blk:1,gc:k=>A[k]?A[k].g:'',tap:wpaOpen,px:rwNmPx(f,rw.pj,wp),vk:'w|'+i+'|'+W+'|'+(v.flt||'')+(v.date||''),lab:lab.map(l=>({p:[l.x,l.y],s:l.s,c:l.c,f:l.f,nw:l.nw})),dots:etp.map(e=>({p:f(C.at(e.t)),c:'rwetp',r:4})).concat(mw?[{p:f(C.at(mw.t)),c:'rwend',r:3}]:[],sw&&sw!==mw?[{p:f(C.at(sw.t)),c:'rwend',r:3}]:[],[{p:f(C.at(0)),c:'rwend',r:5.5},{p:f(C.at(C.alt.end)),c:'rwend',r:5.5}])}}
   const map=live?rwZBox('w'):`<svg viewBox="0 0 ${W} ${F.H}" class="rwm" role="img" aria-label="Weather areas along the route"><defs>${pat}</defs><rect width="${W}" height="${F.H}" class="rws"/>${geo}${etp.map(e=>dot(e.t,'rwetp',4)).join('')}${mw?dot(mw.t,'rwend',3):''}${sw&&sw!==mw?dot(sw.t,'rwend',3):''}${dot(0,'rwend',5.5)}${dot(C.alt.end,'rwend',5.5)}${rwLabels(lab,W,F.H,C.min.map(m=>f(m.p)))}</svg>`;
   /* side view */
-  const ph=live?Math.round(Math.max(270,Math.min(360,W*.42))):Math.round(Math.max(200,Math.min(300,W*.42))),l=30,r=8,t0=24,b0=24,end=C.alt.end||1,x=t=>l+(W-l-r)*t/end,y=q=>ph-b0-(ph-b0-t0)*Math.min(q,470)/470;
+  /* Keep rotated TROP and MORA labels inside the profile at every horizontal zoom. Extend the vertical canvas instead of clipping labels at the altitude boundaries. */
+  const ph=live?Math.round(Math.max(270,Math.min(360,W*.42)))+110:Math.round(Math.max(200,Math.min(300,W*.42)))+110,l=30,r=8,t0=79,b0=79,end=C.alt.end||1,x=t=>l+(W-l-r)*t/end,y=q=>ph-b0-(ph-b0-t0)*Math.min(q,470)/470;
   let box='',boxT='';const kinds={},boxes=[];C.min.forEach(m=>[...m.hit,...m.oth].forEach(a=>{const k=a.k+a.s+a.lo+a.hi+a.tx;const g=(kinds[k]=kinds[k]||{a,r:[]}).r,u=g[g.length-1];if(u&&m.t-u[1]<=1)u[1]=m.t;else g.push([m.t,m.t])}));
   Object.values(kinds).sort((p,q)=>ord(p.a)-ord(q.a)).forEach(g=>g.r.forEach(u=>{const a=g.a,xa=x(Math.max(u[0]-.5,0)),w=Math.max(x(Math.min(u[1]+.5,end))-xa,2),ya=y(a.hi===999?470:a.hi),c=a.k==='turb'?(a.s!==1?'sev':'mod'):a.k,tx=a.k==='turb'?(a.s===2?'SEV':a.s===1?'MOD':'TURB'):a.k==='ice'?(a.s===2?'SEV ICE':'ICE'):'CB';
     boxes.push({x:xa,w,y:ya+(a.k==='ice'||c==='sev'?13:a.k==='turb'?-4:12),c,tx});box+=`<rect x="${xa.toFixed(1)}" y="${ya.toFixed(1)}" width="${w.toFixed(1)}" height="${(y(a.lo)-ya).toFixed(1)}" class="rwb-${c}"/>`;boxT+=(w>tx.length*6?`<text x="${(xa+w/2).toFixed(1)}" y="${(ya+(a.k==='ice'||c==='sev'?13:a.k==='turb'?-4:12)).toFixed(1)}" text-anchor="middle" class="rwt rwt-${c}" font-size="10.5">${tx}</text>`:'')}));
