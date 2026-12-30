@@ -956,14 +956,14 @@ li.ntli{list-style:none;margin:4px 0 0 -16px;padding:4px 8px;background:var(--bg
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.85.0</span></div>
+    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.86.0</span></div>
   </header>
   <div class="nav"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav><div class="sectors" id="sectors" role="group" aria-label="Sector"></div></div>
   <div class="strip" id="strip" aria-live="polite"></div>
   <div class="cloudbox" id="cloudBox"></div>
   <div class="bar" id="bar"><span id="barMsg"></span><div class="row"><button class="btn sm" id="clrSec" data-act="clear-sec" type="button">Clear sector</button><button class="btn sm" id="clrAll" data-act="clear-all" type="button">Clear all</button></div></div>
   <main id="main"></main>
-  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.85.0.</footer>
+  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.86.0.</footer>
 </div>
 
 <script src="vendor/pdf.min.js"></script>
@@ -3497,7 +3497,8 @@ let flAllOpen=false;document.addEventListener('toggle',e=>{if(e.target&&e.target
 /* ---------- satellite and forecast weather ----------
    One map with a time bar: the last three hours of satellite pictures (observed), then hourly model forecast up to
    the arrival. The two never share a frame, and every frame says which one it is and for what time.
-   Satellite: EUMETSAT EUMETView, Meteosat over the Indian Ocean. Forecast: Open-Meteo, on points along the route.
+   Satellite: EUMETSAT EUMETView, Meteosat over the Indian Ocean. Forecast: Open-Meteo, on a fine grid along the
+   route and a wider grid over the rest of the map.
    Everything is downloaded with the button and kept on this device, so it works without internet; it never goes to
    Cloud sync. Points without a value are hatched, not shown as clear. */
 const WSKEY='line-brief.ws.v1',WSC='airmanship-wximg',WSU='https://view.eumetsat.int/geoserver/',WSH=3600000;
@@ -3519,6 +3520,12 @@ function wsBoxOf(m){const j=m.F.f([0,0]),K=m.F.k,b=[999,999,-999,-999];for(let x
 function wsGrid(w){const la=w.map(p=>p.la),lo=w.map(p=>p.lo);for(let st=1;;st+=.25){const R=Math.max(130,st*100),pt=[];
   for(let a=Math.floor((Math.min(...la)-3)/st);a*st<=Math.max(...la)+3;a++)for(let b=Math.floor((Math.min(...lo)-4)/st);b*st<=Math.max(...lo)+4;b++)if(gpsPlan(w,{la:a*st,lo:b*st},null).d<=R)pt.push([a,b]);
   if(pt.length<=220||st>=4)return {st,pt}}}
+/* the rest of the map: a wider square grid, only where the fine one does not reach, as fine as 580 points
+   for both grids allow: the service gives 600 a minute */
+function wsWide(m,g){const j=m.F.f([0,0]),K=m.F.k,N=90,has=new Set(g.pt.map(p=>p[0]*1000+p[1])),q=[];
+  for(let x=0;x<=N;x++)for(let y=0;y<=N;y++){const p=rwInv(m.pj,[(m.W*x/N-j[0])/K,(m.H*y/N-j[1])/K]),a=Math.floor(p[0]/g.st),b=Math.floor(p[1]/g.st);if(!(has.has(a*1000+b)&&has.has(a*1000+b+1)&&has.has(a*1000+1000+b)&&has.has(a*1000+1001+b)))q.push(p)}
+  for(let st=1;;st+=.25){const c=new Map();for(const p of q){const a=Math.floor(p[0]/st),b=Math.floor(p[1]/st);for(let u=0;u<2;u++)for(let v=0;v<2;v++)c.set((a+u)*1000+b+v,[a+u,b+v])}
+    if(c.size<=580-g.pt.length||st>=5)return {st,pt:[...c.values()]}}}
 async function wsTimed(u,o,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await fetch(u,Object.assign({signal:c.signal},o))}finally{clearTimeout(t)}}
 /* latest picture the service really has; asking for a later time would silently return an older picture */
 async function wsLatest(l){const r=await wsTimed(WSU+'msg_iodc/'+l+'/ows?service=WMS&version=1.3.0&request=GetCapabilities',{cache:'no-store'},20000),x=await r.text(),m=x.match(/<Dimension[^>]*name="time"[^>]*default="([^"]+)"/i);const t=m?Date.parse(m[1]):NaN;if(!isFinite(t))throw 0;return t}
@@ -3535,23 +3542,31 @@ async function wsSat(d,now,say){
   return {sat:got.map(x=>x[0]),rn:got.filter(x=>x[1]).map(x=>x[0]),sure};
 }
 const WSV=['cloud_cover_high','precipitation','showers','cape'];
-async function wsFc(w,a,b){
-  const g=wsGrid(w),h=t=>new Date(t).toISOString().slice(0,13)+':00',n=Math.round((b-a)/WSH)+1,out={st:g.st,pt:g.pt,t:Array.from({length:n},(_,k)=>a+k*WSH),v:WSV.map(()=>[])};
-  for(let k=0;k<g.pt.length;k+=110){const p=g.pt.slice(k,k+110),r=await wsTimed('https://api.open-meteo.com/v1/forecast?latitude='+p.map(x=>+(x[0]*g.st).toFixed(2)).join(',')+'&longitude='+p.map(x=>+(x[1]*g.st).toFixed(2)).join(',')+'&hourly='+WSV.join(',')+'&start_hour='+h(a)+'&end_hour='+h(b)+'&timezone=GMT',{cache:'no-store'},45000);
+async function wsFcPt(g,T){
+  const h=t=>new Date(t).toISOString().slice(0,13)+':00',V=WSV.map(()=>[]);
+  for(let k=0;k<g.pt.length;k+=110){const p=g.pt.slice(k,k+110),r=await wsTimed('https://api.open-meteo.com/v1/forecast?latitude='+p.map(x=>+(x[0]*g.st).toFixed(2)).join(',')+'&longitude='+p.map(x=>+(x[1]*g.st).toFixed(2)).join(',')+'&hourly='+WSV.join(',')+'&start_hour='+h(T[0])+'&end_hour='+h(T[T.length-1])+'&timezone=GMT',{cache:'no-store'},45000);
     let j=null;try{j=await r.json()}catch(e){}if(j&&j.error)throw new Error('The forecast service refused: '+String(j.reason||'no reason given'));if(!r.ok||!j)throw new Error('The forecast service did not answer.');
     const L=Array.isArray(j)?j:[j];if(L.length!==p.length)throw new Error('The forecast answer was not complete.');
-    L.forEach(q=>{const H=q.hourly||{},ix=out.t.map(t=>(H.time||[]).findIndex(x=>Date.parse(x+':00Z')===t));WSV.forEach((v,m)=>out.v[m].push(ix.map(i=>{const x=i<0||!H[v]?null:H[v][i];return typeof x==='number'&&isFinite(x)?Math.round(x*(m===1||m===2?10:1))/(m===1||m===2?10:1):null})))})}
-  if(!out.v[0].some(r=>r.some(x=>x!=null)))throw new Error('The forecast answer had no values.');
-  return out;
+    L.forEach(q=>{const H=q.hourly||{},ix=T.map(t=>(H.time||[]).findIndex(x=>Date.parse(x+':00Z')===t));WSV.forEach((v,m)=>V[m].push(ix.map(i=>{const x=i<0||!H[v]?null:H[v][i];return typeof x==='number'&&isFinite(x)?Math.round(x*(m===1||m===2?10:1))/(m===1||m===2?10:1):null})))})}
+  if(!V[0].some(r=>r.some(x=>x!=null)))throw new Error('The forecast answer had no values.');
+  return V;
+}
+/* the route first: without it there is no forecast. If only the rest of the map fails, the route is kept and it is said */
+async function wsFc(w,m,a,b,say){
+  const g=wsGrid(w),n=Math.round((b-a)/WSH)+1,t=Array.from({length:n},(_,k)=>a+k*WSH),out={st:g.st,pt:g.pt,t,v:await wsFcPt(g,t)},e=wsWide(m,g);let bad='';
+  if(e.pt.length){say('Forecast for the rest of the map');try{out.w={st:e.st,pt:e.pt,v:await wsFcPt(e,t)}}catch(x){bad='Forecast saved along the route only. '+(x.name==='AbortError'?'The forecast service took too long for the rest of the map.':/fetch|network|load/i.test(x.message||'')?'The connection was lost before the rest of the map.':x.message)}}
+  return {out,bad};
 }
 async function wsDownload(){
-  if(ws.busy)return;const s=S(),fk=gpsFk(s),w=s.pkg.rt.wp,m=RWM.s,sp=wsSpan(s);if(!m||!sp)return;
+  if(ws.busy)return;const s=S(),fk=gpsFk(s),w=s.pkg.rt.wp,sp=wsSpan(s),et=rwEt;let m=null;if(!RWM.s||!sp)return;
+  /* always for the larger map with the ETOPS circles, so switching them on later leaves no gap */
+  rwEt=true;try{m=rwRouteModel(state.sec)}finally{rwEt=et}
   const say=x=>{ws.busy=x;const e=$('#wsMsg');if(e){e.className='flmsg';e.textContent=x}},now=rwNow(),old=wsDb[fk]||{},er=[];
   ws.msg='';ws.err=false;say('Asking for the latest satellite picture');const box=wsBoxOf(m),wd=Math.min(1100,Math.round((box[2]-box[0])*24)),d={dl:now,box,px:[wd,Math.max(50,Math.round(wd*(box[3]-box[1])/Math.max(1,box[2]-box[0])))],sat:[],rn:[],fc:null};
   try{const r=await wsSat(d,now,say);Object.assign(d,r)}catch(e){er.push(e.message||'No satellite pictures.');if(old.sat&&old.sat.length){d.box=old.box;d.px=old.px;d.sat=old.sat;d.rn=old.rn;d.sure=old.sure}}
   const h0=Math.floor(now/WSH)*WSH+WSH,b=Math.ceil(sp.b/WSH)*WSH,a=Math.max(h0,b-sp.a>30*WSH?h0:Math.floor(sp.a/WSH)*WSH-(sp.a-now<4*WSH?4*WSH:WSH));
   if(b<h0)er.push('This flight has already ended, so there is no forecast to download.');
-  else try{say('Forecast along the route');d.fc=await wsFc(w,Math.max(a,h0),Math.min(b,Math.max(a,h0)+14*WSH));d.fd=rwNow()}catch(e){er.push(e.name==='AbortError'?'The forecast service took too long.':/fetch|network|load/i.test(e.message||'')?'No forecast: check the internet connection.':e.message);if(old.fc){d.fc=old.fc;d.fd=old.fd}}
+  else try{say('Forecast along the route');const r=await wsFc(w,m,Math.max(a,h0),Math.min(b,Math.max(a,h0)+14*WSH),say);d.fc=r.out;d.fd=rwNow();if(r.bad)er.push(r.bad)}catch(e){er.push(e.name==='AbortError'?'The forecast service took too long.':/fetch|network|load/i.test(e.message||'')?'No forecast: check the internet connection.':e.message);if(old.fc){d.fc=old.fc;d.fd=old.fd}}
   if(d.sat.length||d.fc){wsDb[fk]=d;wsSave();if(!er.length)wsTrim()}
   ws.busy='';if(er.length){ws.msg=er.join(' ')+(d.sat.length||d.fc?' What was already saved is kept.':'');ws.err=true}else if(!ws.msg)ws.msg='Saved for use without internet.';
   if(gpsFk(S())===fk){ws.i=null;ws.cv='';renderRw()}
@@ -3560,6 +3575,11 @@ async function wsDownload(){
 async function wsTrim(){try{const c=await caches.open(WSC),keep=new Set();Object.values(wsDb).forEach(d=>(d.sat||[]).forEach(t=>{keep.add(wsUrl(d,'ir108',t));keep.add(wsUrl(d,'h63',t))}));for(const r of await c.keys())if(!keep.has(r.url))await c.delete(r);for(const u of [...ws.img.keys()])if(!keep.has(u))ws.img.delete(u)}catch(e){}}
 /* forecast value at a place: between the four points around it; null when the points there have no value */
 function wsVal(fc,ix,m,k,la,lo){const y=la/fc.st,x=lo/fc.st,a=Math.floor(y),b=Math.floor(x);let sm=0,wt=0;for(let p=0;p<2;p++)for(let q=0;q<2;q++){const i=ix.get((a+p)*1000+b+q);if(i==null)continue;const v=fc.v[m][i][k];if(v==null)continue;const g=(p?y-a:1-y+a)*(q?x-b:1-x+b);sm+=v*g;wt+=g}return wt>=.5?sm/wt:null}
+/* the four points around a place, looked up once for all values; then [weighted sum, weight] of one value there */
+function wsC4(g,ix,la,lo,C){const y=la/g.st,x=lo/g.st,a=Math.floor(y),b=Math.floor(x);for(let p=0;p<2;p++)for(let q=0;q<2;q++){const i=ix.get((a+p)*1000+b+q),n=p*2+q;C.i[n]=i==null?-1:i;C.g[n]=(p?y-a:1-y+a)*(q?x-b:1-x+b)}return C}
+/* the fine grid where it reaches, turning gradually into the wider one at its edge; null when neither has a value */
+function wsMix(fc,F,W,m,k){let a=0,p=0,b=0,q=0;for(let n=0;n<4;n++){if(F.i[n]>=0){const v=fc.v[m][F.i[n]][k];if(v!=null){a+=v*F.g[n];p+=F.g[n]}}if(fc.w&&W.i[n]>=0){const v=fc.w.v[m][W.i[n]][k];if(v!=null){b+=v*W.g[n];q+=W.g[n]}}}
+  return q>=.5?a+(1-Math.min(1,p))*b/q:p>=.5?a/p:null}
 const wsIx=fc=>{if(!fc._ix){Object.defineProperty(fc,'_ix',{value:new Map(fc.pt.map((p,i)=>[p[0]*1000+p[1],i]))})}return fc._ix};
 /* the model gives showers and unstable air together: the app calls it possible CB. Not a CB forecast. */
 const wsCb=(sh,cp)=>sh!=null&&cp!=null&&sh>=.5&&cp>=500;
@@ -3573,10 +3593,10 @@ function wsDrawSat(c,m,d,l,t){
   return true;
 }
 function wsDrawFc(c,m,fc,k){
-  const ix=wsIx(fc),st=3,j=m.F.f([0,0]),K=m.F.k,nx=Math.ceil(m.W/st),ny=Math.ceil(m.H/st),t=document.createElement('canvas');t.width=nx;t.height=ny;const g=t.getContext('2d'),D=g.createImageData(nx,ny),cb=[];
-  for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const p=rwInv(m.pj,[((x+.5)*st-j[0])/K,((y+.5)*st-j[1])/K]),hi=wsVal(fc,ix,0,k,p[0],p[1]),o=(y*nx+x)*4;let C;
-    if(hi==null)C=(x+y)%6<1?[70,76,84]:[38,42,48];else{const e=Math.max(0,Math.min(1,hi/100)),b=46+150*e;C=[b,b+3,b+8];const r=wsVal(fc,ix,1,k,p[0],p[1]);if(ws.rain&&r!=null&&r>=.2)C=wsRainC(r).map((q,n)=>q*.75+C[n]*.25);
-      if(wsCb(wsVal(fc,ix,2,k,p[0],p[1]),wsVal(fc,ix,3,k,p[0],p[1])))C=(x+y)%4<2?[255,122,26]:C.map(q=>q*.6)}
+  const ix=wsIx(fc),iw=fc.w?wsIx(fc.w):null,A={i:[-1,-1,-1,-1],g:[0,0,0,0]},B={i:[-1,-1,-1,-1],g:[0,0,0,0]},st=3,j=m.F.f([0,0]),K=m.F.k,nx=Math.ceil(m.W/st),ny=Math.ceil(m.H/st),t=document.createElement('canvas');t.width=nx;t.height=ny;const g=t.getContext('2d'),D=g.createImageData(nx,ny),cb=[];
+  for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const p=rwInv(m.pj,[((x+.5)*st-j[0])/K,((y+.5)*st-j[1])/K]);wsC4(fc,ix,p[0],p[1],A);if(iw)wsC4(fc.w,iw,p[0],p[1],B);const hi=wsMix(fc,A,B,0,k),o=(y*nx+x)*4;let C;
+    if(hi==null)C=(x+y)%6<1?[70,76,84]:[38,42,48];else{const e=Math.max(0,Math.min(1,hi/100)),b=46+150*e;C=[b,b+3,b+8];const r=wsMix(fc,A,B,1,k);if(ws.rain&&r!=null&&r>=.2)C=wsRainC(r).map((q,n)=>q*.75+C[n]*.25);
+      if(wsCb(wsMix(fc,A,B,2,k),wsMix(fc,A,B,3,k)))C=(x+y)%4<2?[255,122,26]:C.map(q=>q*.6)}
     D.data[o]=C[0];D.data[o+1]=C[1];D.data[o+2]=C[2];D.data[o+3]=255}
   g.putImageData(D,0,0);c.imageSmoothingEnabled=true;c.drawImage(t,0,0,nx*st,ny*st);
 }
@@ -3601,7 +3621,7 @@ function wsHTML(i){
    (Fr.length?`<div class="wsp"><button type="button" class="btn sm" data-act="ws" data-n="prev" aria-label="Previous picture">‹</button><button type="button" class="btn sm" data-act="ws" data-n="play" id="wsPlay">Play</button><button type="button" class="btn sm" data-act="ws" data-n="next" aria-label="Next picture">›</button><input type="range" id="wsR" min="0" max="${Fr.length-1}" step="1" aria-label="Time of the weather picture"><button type="button" class="btn sm" data-act="ws" data-n="rain" aria-pressed="${ws.rain}">Rain</button></div>
     <div class="rwk wsk"><span><i style="background:#c8cbd0"></i>${d.sat.length?'Cloud':'High cloud'}</span><span><i style="background:#d7f0aa"></i>Light rain</span><span><i style="background:#41a0cd"></i>Moderate</span><span><i style="background:#2166be"></i>Heavy</span>${d.fc?'<span><i class="wscb"></i>Possible CB (forecast)</span><span><i class="wsnd"></i>No forecast here</span>':''}</div>`:'')+
    (A?`<h4 class="wsh">Forecast weather along your route, at the time you pass. Not observed.</h4>${A.R.length?A.R.map(q=>`<div class="rwx ${q.l===3?'r':q.l===2?'a':'n'}"><span>${z(q.a)} to ${z(q.b)}</span><b>${N[q.l]}${esc(near(q.a))}</b></div>`).join(''):A.miss<A.n?'<p class="note">The model flags nothing on the part of the route it covers. That is not a clear route.</p>':''}${A.miss?`<p class="wxmarg">No forecast for ${Math.round(A.miss/A.n*100)} % of the flight. Refresh it.</p>`:''}`:'')+
-   `<p class="note">Forecast points are about ${d&&d.fc?Math.round(d.fc.st*60):60} NM apart: single storms are smaller than that and can be missing. Possible CB is the app’s own rule: showers of 0.5 mm/h or more with CAPE of 500 J/kg or more. No turbulence or icing here. Use the SIGWX charts, SIGMET and your weather radar.${d&&d.sure===false?' The service did not confirm the time of the pictures, so they may be older than shown.':''}</p><p class="note">Satellite: © EUMETSAT ${new Date(rwNow()).getUTCFullYear()}, Meteosat, infrared and estimated rain. Forecast: Open-Meteo.com, CC BY 4.0.</p>`;
+   `<p class="note">${d&&d.fc&&!d.fc.w?'This saved forecast covers only the route. Refresh it to see the whole map. ':''}Forecast points are about ${d&&d.fc?Math.round(d.fc.st*60):60} NM apart near the route${d&&d.fc&&d.fc.w?' and '+Math.round(d.fc.w.st*60)+' NM apart on the rest of the map':''}: single storms are smaller than that and can be missing. Possible CB is the app’s own rule: showers of 0.5 mm/h or more with CAPE of 500 J/kg or more. No turbulence or icing here. Use the SIGWX charts, SIGMET and your weather radar.${d&&d.sure===false?' The service did not confirm the time of the pictures, so they may be older than shown.':''}</p><p class="note">Satellite: © EUMETSAT ${new Date(rwNow()).getUTCFullYear()}, Meteosat, infrared and estimated rain. Forecast: Open-Meteo.com, CC BY 4.0.</p>`;
 }
 const wsAge=m=>m<90?Math.max(0,Math.round(m))+' min':Math.floor(m/60)+' h '+pad(Math.round(m%60));
 /* follows zoom and pan */
