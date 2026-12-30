@@ -956,14 +956,14 @@ li.ntli{list-style:none;margin:4px 0 0 -16px;padding:4px 8px;background:var(--bg
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.84.0</span></div>
+    <div class="brand"><span class="mark">Airmanship Briefings</span><span class="appver" id="appVer">version: 1.84.1</span></div>
   </header>
   <div class="nav"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav><div class="sectors" id="sectors" role="group" aria-label="Sector"></div></div>
   <div class="strip" id="strip" aria-live="polite"></div>
   <div class="cloudbox" id="cloudBox"></div>
   <div class="bar" id="bar"><span id="barMsg"></span><div class="row"><button class="btn sm" id="clrSec" data-act="clear-sec" type="button">Clear sector</button><button class="btn sm" id="clrAll" data-act="clear-all" type="button">Clear all</button></div></div>
   <main id="main"></main>
-  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.84.0.</footer>
+  <footer class="foot">Airmanship Briefings is an unofficial preparation aid built on Airbus FCTM concepts. It does not replace the FCOM, FCTM, the operator's OM-A or any company procedure, and it is not affiliated with any airline. Verify every figure against approved sources. Everything you type stays on this device; nothing is uploaded unless you sign in with Cloud sync. Version 1.84.1.</footer>
 </div>
 
 <script src="vendor/pdf.min.js"></script>
@@ -4444,7 +4444,11 @@ function sumDsp(i){
   add('Flight time',v.ftime);
   add('Alternate',apNm(v.alt_icao,v.alt_iata));
   add('Alt flight time',v.alt_time);
-  if(v.dep_icao&&v.dest_icao){const A=attCheck(i);if(A.red.length||A.amb.length){L.push('');L.push(ttl('ATTENTION'));A.red.forEach(x=>L.push(redT('  CHECK: '+x.t)));A.amb.forEach(x=>L.push(amb('  Review: '+x.t)))}}
+  // Reuse the Attention assessment for the category summaries; do not alter the Attention block.
+  const summaryAttention=(v.dep_icao&&v.dest_icao)?attCheck(i):{red:[],amb:[],nt:null};
+  const summaryAlerts=sec=>[...summaryAttention.red.map(x=>({x,hot:true})),...summaryAttention.amb.map(x=>({x,hot:false}))].filter(o=>o.x.sec===sec);
+  const appendAlerts=sec=>{const seen=new Set();summaryAlerts(sec).forEach(({x,hot})=>{const key=x.t.trim().toLowerCase();if(seen.has(key))return;seen.add(key);L.push((hot?redT:amb)('  '+(hot?'CHECK: ':'Review: ')+x.t))})};
+  if(v.dep_icao&&v.dest_icao){const A=summaryAttention;if(A.red.length||A.amb.length){L.push('');L.push(ttl('ATTENTION'));A.red.forEach(x=>L.push(redT('  CHECK: '+x.t)));A.amb.forEach(x=>L.push(amb('  Review: '+x.t)))}}
   L.push('');L.push(ttl('AIRCRAFT TECHNICAL CONDITIONS'));
   add('  Aircraft',[v.reg,v.acft].filter(Boolean).join(' '));
   add('  Type',v.ceoneo);
@@ -4465,6 +4469,7 @@ function sumDsp(i){
   add('  SIGMET',v.sigmet);
   aptLines(v,c).forEach(x=>L.push('  '+x));
   L.push('');L.push(ttl('WEATHER'));
+  appendAlerts('dsp.wx');
   let wxFirst=true;
   [['dep','DEP'],['arr','ARR'],['alt','ALTN']].forEach(x=>{
     const icao=v[x[0]==='dep'?'dep_icao':x[0]==='arr'?'dest_icao':'alt_icao']||'';
@@ -4484,11 +4489,14 @@ function sumDsp(i){
     if(v['wx_'+x[0]+'_tempo'])line('tempo','    '+v['wx_'+x[0]+'_tempo'].split('\n').join('\n    '));
   });
   L.push('');L.push(ttl('NOTAM'));
+  appendAlerts('dsp.notam');
   const nt=s.nt;
   if(nt&&nt.secs){
     let ntFirst=true;
     nt.secs.forEach((sc,si)=>{
-      const sel=sc.items.filter(it=>ntInc(nt,si,it));
+      // Include both pilot-selected NOTAMs and those automatically picked by Attention.
+      const picked=summaryAttention.nt&&summaryAttention.nt.set;
+      const sel=sc.items.filter(it=>ntInc(nt,si,it)||(picked&&picked.has(it)));
       if(sel.length){
         if(!ntFirst)L.push('');
         ntFirst=false;
